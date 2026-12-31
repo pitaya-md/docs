@@ -74,7 +74,6 @@ All workspace methods require `workspace:tabs`.
 ```ts
 ctx.workspace.openFile("Projects/Plan.md", { target: "right", newTab: true })
 ctx.workspace.openView("dashboard", { target: "active" })
-ctx.workspace.openMarkdownTab({ title: "Plugin Report", content: "# Report\n\nGenerated." })
 ```
 
 `target` is `active` for the active pane, or `left`, `right`, `top` or `bottom` for a new pane at that
@@ -82,5 +81,7 @@ side of it. What already has a tab shows there instead, unless `openFile` gets `
 the window has no room for another pane, the next one is used.
 
 `openView` accepts only this plugin's declared view ids. `target` is for views in tabs, as sidebars
-and dialogs have their own place. `openMarkdownTab` shows generated Markdown
-in an ephemeral tab without writing to the vault.
+and dialogs have their own place.
+
+`openMarkdownTab` is in the API, but the app does not open that tab yet. To show generated text, use a
+view of your plugin, or write a note and open it with `openFile`.

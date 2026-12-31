@@ -15,9 +15,9 @@ Plugins podem contribuir com comandos, regras de Markdown, tipos de propriedade,
 
 ```text
 <vault>/.pitaya/plugins/<plugin-id>/
-  manifest.json     # id, name, version, main, permissions, ...
+  pitaya.json       # id, name, version, main, permissions, ...
   dist/index.js     # exportação padrão: definePlugin({...})
-  styles.css        # opcional, exige contributes.markdown
+  styles.css        # opcional, indicado em `styles`
 ```
 
 O Pitaya observa essa pasta e recarrega os plugins ligados quando os arquivos mudam.

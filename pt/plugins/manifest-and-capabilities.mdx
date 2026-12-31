@@ -3,7 +3,7 @@ title: Manifesto e permissões
 description: Defina a identidade do plugin, o caminho do pacote e as permissões que ele usa.
 ---
 
-Todo plugin da comunidade tem um `manifest.json` na raiz. A entrada do plugin o importa e o passa para `definePlugin`, então o Pitaya e o pacote sempre concordam sobre o id.
+Todo plugin da comunidade tem um `pitaya.json` na raiz. A entrada do plugin o importa e o passa para `definePlugin`, então o Pitaya e o pacote sempre concordam sobre o id.
 
 ## Formato do manifesto
 
@@ -12,9 +12,9 @@ Todo plugin da comunidade tem um `manifest.json` na raiz. A entrada do plugin o 
 	"id": "example-plugin",
 	"name": "Example Plugin",
 	"version": "0.1.0",
-	"minAppVersion": "0.1.0",
+	"requires": "0.1.0",
 	"author": "Your Name",
-	"authorUrl": "https://example.com",
+	"website": "https://example.com",
 	"description": "Adds a sample command and sidebar view.",
 	"icon": "puzzle",
 	"main": "dist/index.js",
@@ -24,7 +24,7 @@ Todo plugin da comunidade tem um `manifest.json` na raiz. A entrada do plugin o 
 
 ```ts
 import { definePlugin, type PluginManifest } from "@pitaya.md/api"
-import manifest from "../manifest.json"
+import manifest from "../pitaya.json"
 
 export default definePlugin({
 	manifest: manifest as PluginManifest,
@@ -36,15 +36,15 @@ export default definePlugin({
 | `id` | Sim | Id estável e único no cofre. Precisa ser igual no pacote e no Marketplace. |
 | `name` | Sim | Nome que as pessoas veem; também dá título à página de configurações do plugin. |
 | `version` | Sim | `MAJOR.MINOR.PATCH` simples. Sufixos de pré-lançamento atrapalham a busca por atualizações. |
-| `minAppVersion` | Sim | Versão mínima do Pitaya que o plugin espera. |
+| `requires` | Sim | Versão mínima do Pitaya que o plugin espera. |
 | `author` | Sim | Aparece nas telas de plugins e no Marketplace. |
-| `authorUrl` | Não | Endereço público da pessoa ou da organização. |
+| `website` | Não | Página do plugin ou de quem o fez. |
+| `publisher` | Não | Usuário do GitHub que pode publicar o plugin quando o repositório não é dele, como o de uma organização. |
 | `description` | Sim | Resumo curto para a instalação e a revisão. |
 | `icon` | Sim | Nome de um ícone do Lucide. O Pitaya desenha o ícone do próprio conjunto que o representa. |
 | `main` | Sim | Caminho relativo seguro do pacote, em geral `dist/index.js`. |
+| `styles` | Não | Caminho relativo seguro da folha de estilo, como `styles.css`. Exige `contributes.markdown`. |
 | `permissions` | Não | APIs que o plugin chama. Valores desconhecidos impedem o carregamento. |
-
-Quando você empacota uma versão, a CLI copia `permissions` para um campo `capabilities` do `manifest.json` publicado. Não mantenha esse campo à mão.
 
 ## Contribuições
 

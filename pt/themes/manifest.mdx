@@ -3,7 +3,7 @@ title: Manifesto do tema
 description: Defina a família do tema, os dados que aparecem para as pessoas e os caminhos das folhas de estilo.
 ---
 
-Todo tema da comunidade precisa de um `manifest.json` na raiz. `pitaya create <nome> --theme` cria um, e `pitaya check` o valida.
+Todo tema da comunidade precisa de um `pitaya.json` na raiz. `pitaya create <nome> --theme` cria um, e `pitaya check` o valida.
 
 ## Formato
 
@@ -14,9 +14,9 @@ Todo tema da comunidade precisa de um `manifest.json` na raiz. `pitaya create <n
 	"displayName": "Warm Notes",
 	"description": "Warm paper by day, embers by night.",
 	"author": "Your Name",
-	"authorUrl": "https://example.com",
+	"website": "https://example.com",
 	"version": "0.1.0",
-	"minAppVersion": "0.1.0",
+	"requires": "0.1.0",
 	"colorschemes": {
 		"light": "light.css",
 		"dark": "dark.css"
@@ -31,9 +31,10 @@ Todo tema da comunidade precisa de um `manifest.json` na raiz. `pitaya create <n
 | `displayName` | Sim | Nome que as pessoas veem. |
 | `description` | Não | Um texto curto para o Marketplace. `pitaya check` avisa quando ele falta. |
 | `author` | Sim | Aparece nas telas de temas e no Marketplace. |
-| `authorUrl` | Não | Endereço válido da pessoa ou da organização. |
+| `website` | Não | Página do tema ou de quem o fez. |
+| `publisher` | Não | Usuário do GitHub que pode publicar o tema quando o repositório não é dele, como o de uma organização. |
 | `version` | Sim | `MAJOR.MINOR.PATCH` simples. Sufixos de pré-lançamento atrapalham a busca por atualizações. |
-| `minAppVersion` | Não | Versão mínima do Pitaya que o tema espera. |
+| `requires` | Não | Versão mínima do Pitaya que o tema espera. |
 | `colorschemes.light` | Sim | Caminho relativo seguro do CSS claro. |
 | `colorschemes.dark` | Sim | Caminho relativo seguro do CSS escuro. |
 | `screenshots` | Não | Até seis endereços `https` de imagens para o Marketplace. |

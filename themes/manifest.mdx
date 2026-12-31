@@ -3,7 +3,7 @@ title: Theme Manifest
 description: Define a community theme family, display metadata, and safe light and dark stylesheet paths.
 ---
 
-Every community theme needs a root `manifest.json`. `pitaya create <name> --theme` scaffolds one,
+Every community theme needs a root `pitaya.json`. `pitaya create <name> --theme` scaffolds one,
 and `pitaya check` validates it.
 
 ## Shape
@@ -15,9 +15,9 @@ and `pitaya check` validates it.
 	"displayName": "Warm Notes",
 	"description": "Warm paper by day, embers by night.",
 	"author": "Your Name",
-	"authorUrl": "https://example.com",
+	"website": "https://example.com",
 	"version": "0.1.0",
-	"minAppVersion": "0.1.0",
+	"requires": "0.1.0",
 	"colorschemes": {
 		"light": "light.css",
 		"dark": "dark.css"
@@ -32,9 +32,10 @@ and `pitaya check` validates it.
 | `displayName` | Yes | User-facing family name. |
 | `description` | No | A short text for the Marketplace. `pitaya check` warns when it is missing. |
 | `author` | Yes | Displayed in theme and reviewed listing surfaces. |
-| `authorUrl` | No | Valid URL for the author or organization. |
+| `website` | No | Web page of the theme or its author. |
+| `publisher` | No | GitHub user who may publish the theme when the repository is not theirs, such as one of an organization. |
 | `version` | Yes | Plain `MAJOR.MINOR.PATCH`. Pre-release suffixes break update checks. |
-| `minAppVersion` | No | Minimum Pitaya version expected by the theme. |
+| `requires` | No | Minimum Pitaya version expected by the theme. |
 | `colorschemes.light` | Yes | Safe relative path to the light CSS file. |
 | `colorschemes.dark` | Yes | Safe relative path to the dark CSS file. |
 | `screenshots` | No | Up to six `https` addresses of pictures for the Marketplace. |

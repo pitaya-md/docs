@@ -7,7 +7,7 @@ A plugin bundle default-exports the result of `definePlugin(...)` from `@pitaya.
 
 ## Lifecycle
 
-1. **Discover.** Pitaya reads `manifest.json`, evaluates the bundle, and validates the exported
+1. **Discover.** Pitaya reads `pitaya.json`, evaluates the bundle, and validates the exported
    `definePlugin` object (manifest id, known permissions).
 2. **Enable.** Pitaya loads plugin settings, then registers every static contribution in one batch:
    commands, views, sidebar/status bar/context menu items, the settings page, Markdown rules,

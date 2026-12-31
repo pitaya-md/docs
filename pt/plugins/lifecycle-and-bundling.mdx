@@ -7,7 +7,7 @@ O pacote de um plugin exporta por padrão o resultado de `definePlugin(...)`, de
 
 ## Ciclo de vida
 
-1. **Descobrir.** O Pitaya lê `manifest.json`, avalia o pacote e valida o objeto exportado (id do manifesto e permissões conhecidas).
+1. **Descobrir.** O Pitaya lê `pitaya.json`, avalia o pacote e valida o objeto exportado (id do manifesto e permissões conhecidas).
 2. **Ligar.** O Pitaya carrega as configurações do plugin e registra de uma vez todas as contribuições: comandos, telas, itens da barra lateral, da barra de status e dos menus, a página de configurações, regras de Markdown, tipos de propriedade e dobras de texto. Nenhum código de `activate` ou `load` roda.
 3. **Ativar (sob demanda).** Na primeira execução de um comando, na primeira vez que uma tela aparece ou logo de início com `activation: "startup"`, o Pitaya espera `load()`, se houver, e depois `activate(ctx)` da definição e da implementação carregada.
 4. **Desligar.** Todos os registros, as inscrições (`onChange`, `onFileEvent`, ...) e a limpeza devolvida por `activate` são descartados juntos.

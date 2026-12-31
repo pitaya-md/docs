@@ -70,9 +70,10 @@ Todos os métodos de `workspace` precisam de `workspace:tabs`.
 ```ts
 ctx.workspace.openFile("Projects/Plan.md", { target: "right", newTab: true })
 ctx.workspace.openView("dashboard", { target: "active" })
-ctx.workspace.openMarkdownTab({ title: "Plugin Report", content: "# Report\n\nGenerated." })
 ```
 
 `target` é `active` para o painel ativo, ou `left`, `right`, `top` ou `bottom` para um painel novo naquele lado. O que já tem uma aba aparece nela, a não ser que `openFile` receba `newTab: true`. Quando a janela não tem espaço para outro painel, o próximo é usado.
 
-`openView` aceita só ids de telas declaradas neste plugin. `target` vale para telas em abas, porque barras laterais e diálogos têm lugar próprio. `openMarkdownTab` mostra Markdown gerado em uma aba temporária, sem gravar no cofre.
+`openView` aceita só ids de telas declaradas neste plugin. `target` vale para telas em abas, porque barras laterais e diálogos têm lugar próprio.
+
+`openMarkdownTab` está na API, mas o app ainda não abre essa aba. Para mostrar um texto gerado, use uma tela do seu plugin, ou grave uma nota e abra com `openFile`.

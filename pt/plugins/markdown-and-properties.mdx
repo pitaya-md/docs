@@ -99,7 +99,11 @@ O registro mais recente vence. Desligar o plugin traz de volta a definição ant
 
 ## `styles.css` do plugin
 
-Um plugin só pode trazer um `styles.css` na raiz quando declara `contributes.markdown`. Sem isso, o plugin não carrega.
+Um plugin só pode trazer uma folha de estilo quando declara `contributes.markdown`. Sem isso, o plugin não carrega. Indique o arquivo em `pitaya.json`, ou o Pitaya não o lê:
+
+```json
+"styles": "styles.css"
+```
 
 O CSS do plugin vale só dentro de `.markdown-surface`. O app acrescenta esse prefixo aos seletores que não o têm e recusa os que escapam dele com combinadores de irmãos.
 

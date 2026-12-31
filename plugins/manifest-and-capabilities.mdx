@@ -3,7 +3,7 @@ title: Manifest and Capabilities
 description: Define plugin identity, bundle paths, and runtime permissions for reviewed extension behavior.
 ---
 
-Every community plugin has a `manifest.json` at the plugin root. The plugin entry imports it and
+Every community plugin has a `pitaya.json` at the plugin root. The plugin entry imports it and
 passes it to `definePlugin`, so the loader and the bundle always agree on the id.
 
 ## Manifest Shape
@@ -13,9 +13,9 @@ passes it to `definePlugin`, so the loader and the bundle always agree on the id
 	"id": "example-plugin",
 	"name": "Example Plugin",
 	"version": "0.1.0",
-	"minAppVersion": "0.1.0",
+	"requires": "0.1.0",
 	"author": "Your Name",
-	"authorUrl": "https://example.com",
+	"website": "https://example.com",
 	"description": "Adds a sample command and sidebar view.",
 	"icon": "puzzle",
 	"main": "dist/index.js",
@@ -25,7 +25,7 @@ passes it to `definePlugin`, so the loader and the bundle always agree on the id
 
 ```ts
 import { definePlugin, type PluginManifest } from "@pitaya.md/api"
-import manifest from "../manifest.json"
+import manifest from "../pitaya.json"
 
 export default definePlugin({
 	manifest: manifest as PluginManifest,
@@ -37,16 +37,15 @@ export default definePlugin({
 | `id` | Yes | Stable id unique inside a vault. Must match the bundle and the Marketplace entry. |
 | `name` | Yes | User-facing name; also labels the plugin settings page. |
 | `version` | Yes | Plain `MAJOR.MINOR.PATCH`. Pre-release suffixes break update checks. |
-| `minAppVersion` | Yes | Minimum Pitaya version the plugin expects. |
+| `requires` | Yes | Minimum Pitaya version the plugin expects. |
 | `author` | Yes | Displayed in plugin and Marketplace surfaces. |
-| `authorUrl` | No | Public URL for the author or organization. |
+| `website` | No | Web page of the plugin or its author. |
+| `publisher` | No | GitHub user who may publish the plugin when the repository is not theirs, such as one of an organization. |
 | `description` | Yes | Short install/review summary. |
 | `icon` | Yes | Lucide icon name. Pitaya draws the icon of its own set that stands for it. |
 | `main` | Yes | Safe relative path to the bundle, usually `dist/index.js`. |
+| `styles` | No | Safe relative path to the stylesheet, such as `styles.css`. Requires `contributes.markdown`. |
 | `permissions` | No | Runtime context APIs the plugin calls. Unknown values fail the load. |
-
-When you release, the CLI mirrors `permissions` into a `capabilities` field of the release
-`manifest.json` automatically. Do not maintain it by hand.
 
 ## Contributions
 

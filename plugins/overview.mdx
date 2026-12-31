@@ -24,9 +24,9 @@ listing.
 
 ```text
 <vault>/.pitaya/plugins/<plugin-id>/
-  manifest.json     # id, name, version, main, permissions, ...
+  pitaya.json       # id, name, version, main, permissions, ...
   dist/index.js     # default export: definePlugin({...})
-  styles.css        # optional, requires contributes.markdown
+  styles.css        # optional, named by `styles`
 ```
 
 Pitaya watches the vault plugin directory and reloads enabled community plugins when plugin files

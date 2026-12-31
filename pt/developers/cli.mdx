@@ -1,11 +1,11 @@
 ---
 title: Pitaya CLI
-description: Crie, teste, confira e empacote plugins, temas e modelos, e dê a agentes acesso a um cofre.
+description: Crie, teste, confira e publique plugins, temas e modelos, e dê a agentes acesso a um cofre.
 ---
 
 O comando `pitaya` ajuda você a fazer plugins, temas e modelos. Ele também permite que um agente trabalhe com as notas que você autorizar.
 
-Ele funciona no seu computador. Não entra no GitHub, não faz commit, não cria tags nem publica: você faz isso com as ferramentas que já usa.
+Ele funciona no seu computador. Só `pitaya publish` faz commit, cria a tag e envia tudo, depois de perguntar. Ele usa o seu próprio `git` e a CLI do GitHub, e nunca pede senha nem token.
 
 ## Instalar
 
@@ -22,7 +22,8 @@ pitaya version
 | `pitaya dev` | Copia o projeto para um cofre e repete a cada mudança |
 | `pitaya check` | Roda as verificações do Marketplace |
 | `pitaya pack` | Escreve os arquivos de uma versão |
-| `pitaya status` | Mostra a página pública, os votos e os downloads do projeto |
+| `pitaya publish [versão]` | Lança uma versão e pede a entrada no Marketplace |
+| `pitaya status` | Mostra o que o Marketplace tem do seu projeto |
 
 Os outros comandos leem `pitaya.json` para saber o que o projeto é.
 
@@ -68,10 +69,12 @@ Ele monta o projeto, carrega-o como o Pitaya faz e confere ids, versões, permis
 ## Empacotar e publicar
 
 ```sh
-pitaya pack
+pitaya publish         # a versão de pitaya.json, na primeira vez
+pitaya publish minor   # depois: patch, minor, major ou uma versão
+pitaya pack            # só escreve os arquivos da versão
 ```
 
-Os arquivos da versão ficam em `dist/pitaya-build/assets`. Veja como publicar um [plugin](/pt/plugins/publishing-and-review) ou um [tema](/pt/themes/publishing-and-review).
+`pack` escreve os arquivos em `dist/pitaya-build/assets`. Veja como publicar um [plugin](/pt/plugins/publishing-and-review) ou um [tema](/pt/themes/publishing-and-review).
 
 ## Dar a um agente acesso às notas
 
@@ -95,5 +98,5 @@ Em uma máquina sem o cofre, crie um acesso no app e coloque a linha dele em `PI
 
 ## Veja também
 
-- [Plugins da comunidade](/pt/plugins/overview)
-- [Temas da comunidade](/pt/themes/overview)
+- [Plugins](/pt/plugins/overview)
+- [Temas](/pt/themes/overview)

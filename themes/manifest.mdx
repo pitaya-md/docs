@@ -1,9 +1,9 @@
 ---
 title: Theme Manifest
-description: Define a community theme family, display metadata, and safe light and dark stylesheet paths.
+description: Define a theme family, display metadata, and safe light and dark stylesheet paths.
 ---
 
-Every community theme needs a root `pitaya.json`. `pitaya create <name> --theme` scaffolds one,
+Every theme needs a root `pitaya.json`. `pitaya create <name> --theme` scaffolds one,
 and `pitaya check` validates it.
 
 ## Shape
@@ -38,7 +38,7 @@ and `pitaya check` validates it.
 | `requires` | No | Minimum Pitaya version expected by the theme. |
 | `colorschemes.light` | Yes | Safe relative path to the light CSS file. |
 | `colorschemes.dark` | Yes | Safe relative path to the dark CSS file. |
-| `screenshots` | No | Up to six `https` addresses of pictures for the Marketplace. |
+| `screenshots` | No | Up to six `https` addresses of pictures of the theme. The Marketplace does not show them yet. |
 | `options` | No | What people can adjust. See [Theme Options](/themes/options). |
 
 ## Safe Stylesheet Paths

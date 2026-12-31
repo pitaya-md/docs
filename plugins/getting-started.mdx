@@ -111,7 +111,7 @@ pitaya dev --vault ~/Notes
 
 `pitaya dev` builds the plugin and copies it into `<vault>/.pitaya/plugins/hello-pitaya`, then
 rebuilds on every change. Pitaya reloads the plugin automatically. Enable it once in
-**Settings > Plugins**, where you also have to allow community plugins. Pitaya shows its permissions first. Prefer `pitaya dev` over symlinking the project folder: the hot-reload watcher
+**Settings > Plugins**, where you also have to turn on **Allow plugins from other people**. Pitaya shows its permissions first. Prefer `pitaya dev` over symlinking the project folder: the hot-reload watcher
 does not follow symlinks.
 
 - `--once` installs and exits.
@@ -123,8 +123,8 @@ does not follow symlinks.
 pitaya check
 ```
 
-`pitaya check` builds the plugin, loads the bundle exactly like Pitaya does, and runs the checks the
-Marketplace registry applies.
+`pitaya check` builds the plugin, loads the bundle exactly like Pitaya does, and runs the checks of the
+Marketplace.
 
 ## Related
 

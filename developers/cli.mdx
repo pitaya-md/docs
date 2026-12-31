@@ -1,11 +1,11 @@
 ---
 title: Pitaya CLI
-description: Create, try, check, and pack plugins, themes, and templates, and give agents access to a vault.
+description: Create, try, check, and publish plugins, themes, and templates, and give agents access to a vault.
 ---
 
 The `pitaya` command helps you make plugins, themes, and templates. It also lets an agent work with the notes that you allow.
 
-It works on your machine. It does not sign in to GitHub, commit, tag, or publish: you do that with the tools you already use.
+It works on your machine. Only `pitaya publish` commits, tags, and pushes, after it asks you. It uses your own `git` and GitHub CLI, and never asks for a password or a token.
 
 ## Install
 
@@ -22,7 +22,8 @@ pitaya version
 | `pitaya dev` | Copies the project to a vault and does it again on every change |
 | `pitaya check` | Runs the checks of the Marketplace |
 | `pitaya pack` | Writes the files of a release |
-| `pitaya status` | Shows the public listing, votes, and downloads of your project |
+| `pitaya publish [version]` | Releases a version and asks the Marketplace to list it |
+| `pitaya status` | Shows what the Marketplace has of your project |
 
 The other commands read `pitaya.json` to know what the project is.
 
@@ -68,10 +69,12 @@ It builds the project, loads it as Pitaya does, and looks at ids, versions, perm
 ## Pack and publish
 
 ```sh
-pitaya pack
+pitaya publish         # the version in pitaya.json, the first time
+pitaya publish minor   # later: patch, minor, major, or a version
+pitaya pack            # only write the files of a release
 ```
 
-The files of the release go to `dist/pitaya-build/assets`. See how to publish a [plugin](/plugins/publishing-and-review) or a [theme](/themes/publishing-and-review).
+`pack` writes the files to `dist/pitaya-build/assets`. See how to publish a [plugin](/plugins/publishing-and-review) or a [theme](/themes/publishing-and-review).
 
 ## Give an agent access to notes
 
@@ -95,5 +98,5 @@ On a machine without the vault, create an access in the app and put its line in 
 
 ## Related
 
-- [Community Plugins](/plugins/overview)
-- [Community Themes](/themes/overview)
+- [Plugins](/plugins/overview)
+- [Themes](/themes/overview)

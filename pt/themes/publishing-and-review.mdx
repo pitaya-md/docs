@@ -1,25 +1,37 @@
 ---
 title: Publicação e revisão
-description: Empacote um tema, publique-o como uma versão no GitHub e peça a entrada no Marketplace.
+description: Publique um tema no Marketplace com um comando e lance versões novas dele.
 ---
 
-O Pitaya instala um tema a partir da versão mais recente publicada no repositório dele no GitHub. O Marketplace lista os repositórios que foram revisados.
+O seu tema fica no seu próprio repositório no GitHub. O [Marketplace](https://github.com/pitaya-md/marketplace) guarda só uma lista: qual versão foi conferida e o SHA-256 de cada arquivo dela.
 
-## Publique uma versão
+## Publique a primeira versão
 
-1. Rode `pitaya check --strict` e corrija o que ele encontrar.
-2. Escreva a versão nova em `pitaya.json` e em `package.json`, quando o tema tiver um. Use `MAJOR.MINOR.PATCH` simples, porque sufixos como `-beta` atrapalham a busca por atualizações.
-3. Faça o commit, crie a tag `v<version>` e envie os dois.
+O repositório precisa ser público, com todas as mudanças em commits e com o workflow `release.yml` que `pitaya create` criou.
 
 ```bash
-git commit -am "Release 1.0.0"
-git tag v1.0.0
-git push origin HEAD v1.0.0
+pitaya publish
 ```
 
-O workflow de publicação que `pitaya create` criou roda `pitaya pack` e publica a versão no GitHub. Ele precisa da CLI: veja [Pitaya CLI](/pt/developers/cli#criar). Você também pode rodar `pitaya pack` e anexar os arquivos de `dist/pitaya-build/assets` a uma versão.
+O comando confere o projeto, pergunta se pode seguir e envia a versão de `pitaya.json` com a tag dela. O workflow cria a versão no GitHub, e o comando abre um pedido no Marketplace com a CLI do GitHub. Sem a CLI do GitHub, ele dá o endereço de um formulário já preenchido.
 
-## Arquivos da versão
+Um robô responde no pedido. Ele mostra cada verificação, onde parou e o que corrigir. Depois, um mantenedor olha o tema e o aprova.
+
+Se o pedido foi recusado, corrija o projeto e publique a versão seguinte. O mesmo pedido é conferido de novo.
+
+## Publique uma versão nova
+
+```bash
+pitaya publish patch    # ou minor, major ou uma versão como 1.2.0
+```
+
+Não é preciso outro pedido. O Marketplace encontra a versão em até uma hora e a oferece como atualização.
+
+## Publique sem o comando
+
+1. Escreva a versão nova em `pitaya.json`. Use `MAJOR.MINOR.PATCH` simples, sem sufixos como `-beta`.
+2. Crie uma versão no GitHub com a tag `v<version>` e os arquivos abaixo. `pitaya pack` os escreve em `dist/pitaya-build/assets`.
+3. Na primeira vez, [preencha o formulário](https://github.com/pitaya-md/marketplace/issues/new?template=publish.yml) com o nome do repositório.
 
 ```text
 pitaya.json
@@ -27,36 +39,36 @@ light.css
 dark.css
 ```
 
-Um tema com [fontes](/pt/themes/fonts), [ícones](/pt/themes/icons) ou [imagens](/pt/themes/background-pictures) também precisa de todos os arquivos que o CSS cita, e `pitaya pack` os inclui. Os arquivos de uma versão não têm pastas, então `fonts/warm.ttf` vira `warm.ttf`, e cada arquivo precisa de um nome próprio.
+Os arquivos de uma versão não têm pastas, então `fonts/warm.ttf` vira `warm.ttf`, e cada arquivo precisa de um nome próprio. Um tema com [fontes](/pt/themes/fonts), [ícones](/pt/themes/icons) ou [imagens](/pt/themes/background-pictures) também precisa de todos os arquivos que o CSS cita. `pitaya pack` os inclui.
 
-Para cada folha de estilo, o Pitaya procura o caminho de `colorschemes`, depois só o nome do arquivo e depois `light.css` ou `dark.css`.
+Só o dono do repositório pode pedir a primeira versão. Quando ele é de uma organização, escreva o seu usuário do GitHub em `publisher`, no `pitaya.json`.
 
-## Peça a entrada na lista
+## O que o robô confere
 
-O Marketplace lê um registro público, e o pedido é um pull request nele. O registro está de mudança para o endereço definitivo, que esta página vai informar quando estiver aberto.
+- O repositório é público e tem uma versão publicada.
+- `pitaya.json` é válido, e a versão tem todos os arquivos que ele indica. Cada arquivo tem no máximo 5 MB, e todos juntos, 25 MB.
+- O `id` está livre ou é do seu repositório. Um id nunca passa para outro repositório.
+- A versão é mais nova que a do Marketplace.
+- Nenhum mantenedor bloqueou o tema.
 
-Cada entrada tem `id`, `name`, `repo`, `author`, `description` e, se você quiser, `authorUrl`, `coverImageUrl` e `screenshots`. Ela não tem versão, então você só a altera quando um desses campos muda. As versões seguintes chegam às pessoas sem outro pedido.
+O robô só lê os arquivos. Ele nunca os executa.
 
 ## O que o Pitaya confere ao instalar
 
-- `pitaya.json` é válido, o `id` é o da entrada e `name` é igual a `id`.
-- Os caminhos das duas folhas de estilo ficam dentro da pasta do tema.
-- As duas folhas de estilo existem.
+O Pitaya baixa os arquivos da sua versão no GitHub e recusa o que não for exatamente o que o robô conferiu. Por isso, não mude os arquivos de uma versão: publique outra.
 
-O Pitaya prepara a versão nova ao lado da antiga. Se algo falhar, a antiga fica.
+Ele prepara a versão nova ao lado da antiga. Se algo falhar, a antiga fica.
 
-## Depois da entrada
+## Depois de publicar
 
-- **Votos e downloads** aparecem na página do tema. `pitaya status` os mostra no terminal.
-- **A revisão automática** olha as versões novas com as mesmas regras de `pitaya check`.
-- **Verificado** marca o que os mantenedores olharam pessoalmente.
-- Uma versão retirada deixa de ser oferecida. As cópias já instaladas ficam até a pessoa removê-las.
+- `pitaya status` mostra no terminal o que o Marketplace tem.
+- Se você apagar a versão ou o repositório, o Marketplace deixa de oferecer o tema. As cópias já instaladas continuam funcionando.
+- Um mantenedor pode bloquear uma versão, ou o tema inteiro. O Pitaya então deixa de instalá-lo e mostra o motivo.
 
 ## Antes de publicar
 
 1. `pitaya check --strict` passa.
 2. O manifesto tem uma `description`, e as duas folhas de estilo estão lá.
-3. Os caminhos são relativos e não têm `..`.
-4. Você testou o tema nos modos claro, escuro e do sistema.
-5. Você tentou remover o tema enquanto ele estava ligado.
-6. A versão é a mesma em `pitaya.json` e na tag.
+3. Você testou o tema nos modos claro, escuro e do sistema.
+4. Você tentou remover o tema enquanto ele estava ligado.
+5. O repositório tem um README, porque o Marketplace o mostra.

@@ -1,61 +1,76 @@
 ---
 title: Publishing and Review
-description: Pack a plugin, publish it as a GitHub release, and ask for a listing in the Marketplace.
+description: Publish a plugin in the Marketplace with one command, and release new versions of it.
 ---
 
-Pitaya installs a plugin from the latest GitHub release of its repository. The Marketplace lists the repositories that were reviewed.
+Your plugin stays in your own repository on GitHub. The [Marketplace](https://github.com/pitaya-md/marketplace) keeps only a list: which version was checked, and the SHA-256 of each of its files.
 
-## Release a version
+## Publish the first version
 
-1. Run `pitaya check --strict` and fix what it finds.
-2. Set the new version in `pitaya.json` and in `package.json`. Use plain `MAJOR.MINOR.PATCH`, because suffixes such as `-beta` break the search for updates.
-3. Commit, create the tag `v<version>`, and push both.
+The repository must be public, with all changes committed and the workflow `release.yml` that `pitaya create` made.
 
 ```bash
-git commit -am "Release 1.0.0"
-git tag v1.0.0
-git push origin HEAD v1.0.0
+pitaya publish
 ```
 
-The release workflow that `pitaya create` made runs `pitaya pack` and publishes the GitHub release. It needs the CLI: see [Pitaya CLI](/developers/cli#create). You can also run `pitaya pack` yourself and attach the files of `dist/pitaya-build/assets` to a release.
+The command checks the project, asks you, and pushes the version of `pitaya.json` with its tag. The workflow makes the release on GitHub, and the command opens a request in the Marketplace with the GitHub CLI. Without the GitHub CLI, it gives you the address of a form that is already filled in.
 
-## Release assets
+A robot answers in the request. It shows each check, where it stopped, and what to fix. Then a maintainer looks at the plugin and approves it.
+
+If the request was refused, fix the project and publish the next version. The same request gets a second look.
+
+## Publish a new version
+
+```bash
+pitaya publish patch    # or minor, major, or a version such as 1.2.0
+```
+
+You need no new request. The Marketplace finds the release within the hour and offers it as an update.
+
+An update that asks for more permissions than the version in the Marketplace waits for a maintainer too, in a request that the robot opens. Until then, people keep the version that they have.
+
+## Publish without the command
+
+1. Set the new version in `pitaya.json`. Use plain `MAJOR.MINOR.PATCH`, without suffixes such as `-beta`.
+2. Make a release with the tag `v<version>` and the files below. `pitaya pack` writes them to `dist/pitaya-build/assets`.
+3. The first time, [fill in the form](https://github.com/pitaya-md/marketplace/issues/new?template=publish.yml) with the name of the repository.
 
 ```text
 pitaya.json
-dist/index.js      # what `main` names
+index.js           # what `main` names, without its folder
 styles.css         # optional, what `styles` names
 ```
 
-Pitaya reads `pitaya.json`, then downloads the files that `main` and `styles` name, by their whole paths or by their file names.
+Pitaya looks for the files that `main` and `styles` name by their file names, because release assets have no folders.
 
-If a release lacks a file, Pitaya looks for it in the source archive of the release. Do not count on that for a published plugin.
+Only the owner of the repository can ask for the first version. When an organization owns it, write your GitHub user name in `publisher` in `pitaya.json`.
 
-## Ask for a listing
+## What the robot checks
 
-The Marketplace reads a public registry, and you ask for a listing with a pull request there. The registry is moving to its final address, which this page will name when it is open.
+- The repository is public and has a release with a version.
+- `pitaya.json` is valid, and the release has every file that it names. A file has at most 5 MB, and all of them together 25 MB.
+- The `id` is free, or belongs to your repository. An id is never given to another repository.
+- The version is newer than the one in the Marketplace.
+- No maintainer blocked it.
 
-An entry has `id`, `name`, `repo`, `author`, `description`, and optionally `authorUrl`, `coverImageUrl`, and `screenshots`. It has no version, so you change it only when one of those changes. Later releases reach people without another request.
+The robot only reads the files. It never runs them.
 
 ## What Pitaya checks when it installs
 
-- `pitaya.json` is valid and its `id` is the one of the entry.
-- `main` is present and stays inside the folder of the plugin.
-- The bundle loads, and the id that it passes to `definePlugin` is the same.
+Pitaya downloads the files from your release and refuses one that is not exactly what the robot checked. So do not change the files of a release: publish a new version.
 
-Pitaya prepares the new version beside the old one. If anything fails, the old one stays. The person sees the permissions of the plugin before it runs.
+It prepares the new version beside the old one. If anything fails, the old one stays. The person sees the permissions of the plugin before it runs.
 
-## After the listing
+## After you publish
 
-- **Votes and downloads** show on the page of the plugin. `pitaya status` shows them in the terminal.
-- **Automatic review** looks at new releases with the same rules as `pitaya check`.
-- **Verified** marks plugins that maintainers looked at by hand.
-- A version that is taken back is not offered any more. Copies that people installed stay until they remove them.
+- `pitaya status` shows in the terminal what the Marketplace has.
+- If you delete the release or the repository, the Marketplace no longer offers the plugin. Copies that people installed keep working.
+- A maintainer can block a version, or the whole plugin, when it harms people. Pitaya then stops it where it is installed and shows the reason.
 
-## Release checklist
+## Before you publish
 
 1. `pitaya check --strict` passes.
 2. The plugin asks only for the permissions that it uses.
 3. `styles` is there only when the plugin declares `contributes.markdown`.
 4. You tried to install, turn off, and remove it in a test vault with `pitaya dev --vault`.
-5. The version is the same in `pitaya.json`, `package.json`, and the tag.
+5. The repository has a README, because the Marketplace shows it.

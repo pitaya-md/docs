@@ -23,6 +23,11 @@
 			"dark": "#1b1a18"
 		}
 	},
+	"seo": {
+		"metatags": {
+			"canonical": "https://docs.pitaya.software"
+		}
+	},
 	"navigation": {
 		"languages": [
 			{

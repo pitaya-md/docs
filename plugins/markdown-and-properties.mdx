@@ -111,8 +111,12 @@ Later registrations win. Disabling the plugin restores the previous definition.
 
 ## Plugin `styles.css`
 
-A plugin may ship a root `styles.css` only when it declares `contributes.markdown`. Otherwise the
-plugin fails to load.
+A plugin may ship a stylesheet only when it declares `contributes.markdown`. Otherwise the plugin
+fails to load. Name the file in `pitaya.json`, or Pitaya does not read it:
+
+```json
+"styles": "styles.css"
+```
 
 Plugin CSS is scoped to `.markdown-surface`. Selectors that do not already target
 `.markdown-surface` are prefixed by the host. Selectors that escape the Markdown surface with

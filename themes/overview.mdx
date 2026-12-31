@@ -4,14 +4,14 @@ description: Build vault-scoped Pitaya themes with paired light and dark CSS fil
 ---
 
 Community themes are vault-scoped CSS themes. Pitaya discovers theme folders in the active vault,
-parses each `manifest.json`, registers a light/dark theme family, and loads only the active CSS
+parses each `pitaya.json`, registers a light/dark theme family, and loads only the active CSS
 variant on demand.
 
 ## Install location
 
 ```text
 <vault>/.pitaya/themes/<theme-id>/
-  manifest.json
+  pitaya.json
   light.css
   dark.css
 ```

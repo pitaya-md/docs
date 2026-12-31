@@ -8,7 +8,7 @@ Pitaya installs a plugin from the latest GitHub release of its repository. The M
 ## Release a version
 
 1. Run `pitaya check --strict` and fix what it finds.
-2. Set the new version in `manifest.json` and in `package.json`. Use plain `MAJOR.MINOR.PATCH`, because suffixes such as `-beta` break the search for updates.
+2. Set the new version in `pitaya.json` and in `package.json`. Use plain `MAJOR.MINOR.PATCH`, because suffixes such as `-beta` break the search for updates.
 3. Commit, create the tag `v<version>`, and push both.
 
 ```bash
@@ -22,12 +22,12 @@ The release workflow that `pitaya create` made runs `pitaya pack` and publishes 
 ## Release assets
 
 ```text
-manifest.json
-dist/index.js      # what manifest.main names
-styles.css         # optional, requires contributes.markdown
+pitaya.json
+dist/index.js      # what `main` names
+styles.css         # optional, what `styles` names
 ```
 
-Pitaya reads `manifest.json`, then downloads the file that `main` names, by its whole path or by its file name. `pitaya pack` copies `permissions` to a `capabilities` field of the released manifest. Do not write that field by hand.
+Pitaya reads `pitaya.json`, then downloads the files that `main` and `styles` name, by their whole paths or by their file names.
 
 If a release lacks a file, Pitaya looks for it in the source archive of the release. Do not count on that for a published plugin.
 
@@ -39,7 +39,7 @@ An entry has `id`, `name`, `repo`, `author`, `description`, and optionally `auth
 
 ## What Pitaya checks when it installs
 
-- `manifest.json` is valid and its `id` is the one of the entry.
+- `pitaya.json` is valid and its `id` is the one of the entry.
 - `main` is present and stays inside the folder of the plugin.
 - The bundle loads, and the id that it passes to `definePlugin` is the same.
 
@@ -56,6 +56,6 @@ Pitaya prepares the new version beside the old one. If anything fails, the old o
 
 1. `pitaya check --strict` passes.
 2. The plugin asks only for the permissions that it uses.
-3. `styles.css` is there only when the plugin declares `contributes.markdown`.
+3. `styles` is there only when the plugin declares `contributes.markdown`.
 4. You tried to install, turn off, and remove it in a test vault with `pitaya dev --vault`.
-5. The version is the same in `manifest.json`, `package.json`, and the tag.
+5. The version is the same in `pitaya.json`, `package.json`, and the tag.

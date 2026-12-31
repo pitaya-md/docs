@@ -17,7 +17,7 @@ initializes git and installs dependencies.
 
 ```text
 hello-pitaya/
-  manifest.json
+  pitaya.json
   package.json
   tsconfig.json
   src/index.ts
@@ -25,16 +25,16 @@ hello-pitaya/
   .github/workflows/
 ```
 
-## manifest.json
+## pitaya.json
 
-`manifest.json` is the single source of truth for the plugin identity:
+`pitaya.json` is the single source of truth for the plugin identity:
 
 ```json
 {
 	"id": "hello-pitaya",
 	"name": "Hello Pitaya",
 	"version": "0.1.0",
-	"minAppVersion": "0.1.0",
+	"requires": "0.1.0",
 	"author": "Your Name",
 	"description": "Adds a sample command.",
 	"icon": "sparkles",
@@ -43,8 +43,8 @@ hello-pitaya/
 }
 ```
 
-The loader reads only `id` and `main` from this file; everything else comes from the manifest the
-bundle passes to `definePlugin`, and the two ids must match.
+Pitaya reads this file before it runs any code of the plugin: which files to load, and what to ask the
+person to allow. The bundle passes the same manifest to `definePlugin`, and the two ids must match.
 
 `main` must be a safe relative path inside the plugin directory. Absolute paths, drive-letter paths,
 empty paths, and paths containing `..` are rejected. Versions are plain `MAJOR.MINOR.PATCH`;
@@ -81,7 +81,7 @@ The bundle is CommonJS for the browser. Only `@pitaya.md/api` may stay external;
 
 ```ts
 import { definePlugin, type PluginManifest } from "@pitaya.md/api"
-import manifest from "../manifest.json"
+import manifest from "../pitaya.json"
 
 export default definePlugin({
 	manifest: manifest as PluginManifest,
@@ -99,7 +99,7 @@ export default definePlugin({
 })
 ```
 
-Importing `manifest.json` keeps the bundle's manifest id identical to the file the loader reads, so
+Importing `pitaya.json` keeps the bundle's manifest id identical to the file the loader reads, so
 ids never drift. The command appears in the palette, hotkey settings, and Vim command line as soon
 as the plugin is enabled; `run` executes only when invoked.
 

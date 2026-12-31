@@ -1,0 +1,99 @@
+---
+title: Pitaya CLI
+description: Create, try, check, and pack plugins, themes, and templates, and give agents access to a vault.
+---
+
+The `pitaya` command helps you make plugins, themes, and templates. It also lets an agent work with the notes that you allow.
+
+It works on your machine. It does not sign in to GitHub, commit, tag, or publish: you do that with the tools you already use.
+
+## Install
+
+```sh
+npm install -g @pitaya.md/cli
+pitaya version
+```
+
+## Commands for extensions
+
+| Command | What it does |
+| --- | --- |
+| `pitaya create [name]` | Creates a project with `--plugin`, `--theme`, or `--template` |
+| `pitaya dev` | Copies the project to a vault and does it again on every change |
+| `pitaya check` | Runs the checks of the Marketplace |
+| `pitaya pack` | Writes the files of a release |
+| `pitaya status` | Shows the public listing, votes, and downloads of your project |
+
+The other commands read `manifest.json` to know what the project is.
+
+## Create
+
+```sh
+pitaya create word-count --plugin
+pitaya create sunset --theme
+pitaya create daily --template
+```
+
+A new project loads in Pitaya as it is. It comes with a git repository, installed dependencies, and GitHub workflows. Use `--no-git` and `--no-install` to leave them out, and `--id`, `--description`, `--author`, and `--dir` to fill in the rest.
+
+The workflows call `pitaya`, so they need it installed. Add this step before the others in each workflow:
+
+```yaml
+- run: npm install -g @pitaya.md/cli
+```
+
+## Try it in a vault
+
+```sh
+pitaya dev --vault ~/Notes
+pitaya dev --once    # install once and exit
+pitaya dev --clean   # remove the copy that this command made
+```
+
+A plugin goes to `<vault>/.pitaya/plugins/<id>`, a theme to `<vault>/.pitaya/themes/<id>`, and Pitaya loads it again by itself. Without `--vault`, the command uses `PITAYA_VAULT`, the vault that holds the current folder, or the last one you used. The settings and data of a plugin are never replaced.
+
+## Check
+
+```sh
+pitaya check
+pitaya check --strict   # warnings fail too
+pitaya check --json     # a report for other programs
+```
+
+It builds the project, loads it as Pitaya does, and looks at ids, versions, permissions, stylesheets, and sizes:
+
+- The bundle of a plugin fails above 5 MB and warns above 1 MB. `eval` and `new Function` fail.
+- A stylesheet fails above 200 KB and warns above 50 KB. `@import` and addresses on the internet fail.
+
+## Pack and publish
+
+```sh
+pitaya pack
+```
+
+The files of the release go to `dist/pitaya-build/assets`. See how to publish a [plugin](/plugins/publishing-and-review) or a [theme](/themes/publishing-and-review).
+
+## Give an agent access to notes
+
+An agent can use the same command to read what you allow, remember things between conversations, and change notes.
+
+| Command | What it does |
+| --- | --- |
+| `pitaya recall [query]` | Finds the passages that matter |
+| `pitaya read <path>` | Reads a note |
+| `pitaya remember` | Stores a memory. `revise` and `retire` change it |
+| `pitaya suggest` and `suggest-note` | Propose a change that you accept or refuse in Pitaya |
+| `pitaya mcp` | Serves the same tools over the Model Context Protocol |
+
+Each of them needs `--agent` with the name of the agent:
+
+```sh
+pitaya recall "launch plan" --agent codex --vault ~/Notes
+```
+
+On a machine without the vault, create an access in the app and put its line in `PITAYA_AGENT`. The command then works with the vault on the sync server, only in the folders that the access reaches. When the access allows edits, the agent also has `list`, `write`, `edit`, `move`, and `delete`. That line is a secret: keep it out of repositories and logs.
+
+## Related
+
+- [Community Plugins](/plugins/overview)
+- [Community Themes](/themes/overview)

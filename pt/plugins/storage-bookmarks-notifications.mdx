@@ -1,0 +1,81 @@
+---
+title: Dados, notas fixadas e notificações
+description: Guarde dados do plugin e use notas fixadas, metadados, tema, avisos e notificações.
+---
+
+Estas APIs ligam o plugin a dados do app, notas fixadas, metadados, temas e notificações do sistema. Cada uma precisa de uma permissão em `manifest.permissions`.
+
+## Dados do plugin
+
+Os dados pertencem ao cofre e ficam na pasta do plugin:
+
+```text
+<vault>/.pitaya/plugins/<plugin-id>/data/
+```
+
+```ts
+await ctx.data.write("cache.json", JSON.stringify({ lastRun: Date.now() }))
+const cached = await ctx.data.read("cache.json")
+await ctx.data.delete("cache.json")
+```
+
+Precisa de `data`. Os nomes de arquivo não podem conter `..` nem começar com `/` ou `\`.
+
+Use esses arquivos para o estado e os caches do plugin. Use as APIs do cofre para notas que a pessoa vê. As configurações são separadas e não precisam de permissão (veja [Telas, configurações e interface](/pt/plugins/views-settings-and-ui)).
+
+`localStorage` e `indexedDB` também funcionam. O Pitaya os guarda neste aparelho, em `.pitaya/plugin-data/<plugin-id>/`, e os remove junto com o plugin.
+
+## Metadados
+
+As APIs de metadados precisam de `vault:read`:
+
+```ts
+const frontmatter = await ctx.metadata.getFrontmatter("Projects/Plan.md")
+const tags = await ctx.metadata.getTags("Projects/Plan.md")
+const allTags = ctx.metadata.getAllTags()
+```
+
+Os caminhos são de notas Markdown, relativos ao cofre.
+
+## Notas fixadas
+
+O app mostra os `bookmarks` da API como notas fixadas.
+
+```ts
+const bookmarks = ctx.bookmarks.list()
+await ctx.bookmarks.toggle("Projects/Plan.md")
+const isBookmarked = ctx.bookmarks.isBookmarked("Projects/Plan.md")
+```
+
+Leituras precisam de `bookmarks:read`, e mudanças de `bookmarks:write`. Os caminhos são de notas Markdown, relativos ao cofre.
+
+## Leitura do tema
+
+```ts
+const activeTheme = ctx.theme.getActiveThemeName()
+ctx.theme.onThemeChange((name) => console.log("Theme changed", name))
+```
+
+Precisa de `theme:read`. Plugins sabem o nome do tema ativo, mas não mudam temas. A inscrição termina sozinha quando o plugin é desligado.
+
+## Notificações e avisos
+
+```ts
+const result = await ctx.notifications.send({
+	title: "Task complete",
+	body: "Your plugin finished processing notes.",
+	kind: "success",
+})
+
+if (!result.delivered) {
+	console.warn(result.reason)
+}
+```
+
+Precisa de `notifications`; sem ela, `send` devolve `{ delivered: false, reason: "missing-capability" }`. Plugins não podem pedir ao sistema a permissão de notificações; o Pitaya cuida disso.
+
+`ctx.ui.showNotice(message)` também precisa de `notifications` e usa o caminho de avisos do app.
+
+O app para computador mostra `title` e `body`, e uma notificação nova substitui a anterior com o mesmo `id`. No macOS, `silent` tira o som. O app ignora `kind`, `icon`, `sound`, `tag` e `urgency`, e o ícone é sempre o do Pitaya.
+
+Há um limite de notificações por plugin. Envie só o que importa para a pessoa e evite repetir mensagens de estado.

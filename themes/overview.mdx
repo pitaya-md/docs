@@ -1,0 +1,43 @@
+---
+title: Community Themes
+description: Build vault-scoped Pitaya themes with paired light and dark CSS files.
+---
+
+Community themes are vault-scoped CSS themes. Pitaya discovers theme folders in the active vault,
+parses each `manifest.json`, registers a light/dark theme family, and loads only the active CSS
+variant on demand.
+
+## Install location
+
+```text
+<vault>/.pitaya/themes/<theme-id>/
+  manifest.json
+  light.css
+  dark.css
+```
+
+## Start here
+
+- [Getting Started With Themes](/themes/getting-started): Create a minimal theme with manifest, light.css, and dark.css.
+- [Theme Manifest](/themes/manifest): Define theme identity and safe stylesheet paths.
+- [CSS Variables](/themes/css-variables): Use Pitaya tokens before reaching for selectors.
+- [Stable Hooks and Selectors](/themes/stable-hooks-and-selectors): Target documented hooks when variables are not enough.
+
+## Mental Model
+
+- The manifest describes identity and stylesheet paths.
+- The CSS files define variables and targeted rules.
+- The desktop app reads the CSS itself, without a browser. It follows the order and strength of the rules, and writes what has no effect to its log.
+- Theme CSS should be scoped to `body.theme-<theme-name>-light` and
+  `body.theme-<theme-name>-dark`.
+
+## Deeper references
+
+- [Markdown and Callouts](/themes/markdown-and-callouts): Style Markdown surfaces, code, headings, and callout colors safely.
+- [Light, Dark, and System Modes](/themes/light-dark-and-system): Pair theme variants with user appearance settings.
+- [Theme Options](/themes/options): Let people adjust your theme with switches, choices, colors, and numbers.
+- [Fonts](/themes/fonts): Bring font files with your theme.
+- [Icons](/themes/icons): Replace the icons of tasks, lists, callouts, files, and folders.
+- [Background Pictures](/themes/background-pictures): Put a picture behind the window, the sidebar, or the notes.
+- [Publishing and Review](/themes/publishing-and-review): Prepare theme assets for reviewed community listing.
+- [Theme Best Practices](/themes/best-practices): Keep contrast, performance, and user overrides healthy.

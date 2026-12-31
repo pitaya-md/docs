@@ -1,0 +1,82 @@
+---
+title: Ícones
+description: Troque os ícones de tarefas, listas, callouts, arquivos e pastas por arquivos SVG do tema ou por ícones do Pitaya.
+---
+
+Um tema pode trazer os próprios ícones para alguns lugares das notas e da barra lateral. O app para computador os usa enquanto você edita e no modo de leitura. Páginas exportadas e PDFs mantêm os ícones do Pitaya.
+
+## Lugares
+
+Cada lugar tem uma variável:
+
+| Variável | Lugar |
+| --- | --- |
+| `--task-checkbox-icon` | a caixa de uma tarefa aberta, que fica vazia sem ela |
+| `--task-checkbox-checked-icon` | a caixa de uma tarefa feita |
+| `--list-bullet-icon` | o marcador de uma lista sem números |
+| `--callout-<tipo>-icon` | o título de um callout, como `--callout-tip-icon` |
+| `--file-tree-folder-icon` | uma pasta na lista de notas |
+| `--file-tree-folder-open-icon` | uma pasta aberta, que sem ela usa o ícone acima |
+| `--file-tree-file-icon` | todos os arquivos da lista, de qualquer tipo |
+| `--tree-arrow-icon` | a seta antes de uma linha que contém outras: pastas, tags, a estrutura de um PDF |
+| `--tree-arrow-open-icon` | a mesma seta com a linha aberta. Sem ela, a de cima gira 90 graus |
+
+Um callout pode ter qualquer tipo, até um que o Pitaya não conhece, como `idea`. Um tipo que é outro nome de um do app, como `caution` para `warning`, usa o ícone dele, a não ser que você dê um próprio.
+
+## Acrescente os arquivos
+
+Ponha os ícones na pasta do tema. Sugerimos `icons/`:
+
+```text
+warm-notes/
+  manifest.json
+  light.css
+  dark.css
+  icons/
+    done.svg
+    idea.svg
+```
+
+Indique cada arquivo na variável dele. O caminho começa na pasta da folha de estilo:
+
+```css
+body.theme-warm-notes-light {
+	--task-checkbox-checked-icon: url("icons/done.svg");
+	--callout-idea-icon: url("icons/idea.svg");
+}
+```
+
+Um lugar sem a variável, ou com `none`, mantém o ícone do Pitaya. As folhas clara e escura podem indicar ícones diferentes, e uma [opção](/pt/themes/options) também pode.
+
+## Use um ícone do Pitaya
+
+Uma variável também pode indicar um ícone que o Pitaya já tem, pelo nome no [Lucide](https://lucide.dev/icons) com `lucide-` antes. O Pitaya desenha o ícone do próprio conjunto que representa esse nome, então ele combina com o resto do app e não precisa de arquivo:
+
+```css
+body.theme-warm-notes-light {
+	--callout-tip-icon: lucide-lightbulb;
+	--callout-idea-icon: lucide-star;
+}
+```
+
+O Pitaya tem os nomes mais comuns, não o Lucide inteiro. Um nome que ele não tem deixa o ícone do Pitaya no lugar.
+
+## O que funciona
+
+Estas regras são para os arquivos do seu tema:
+
+- **Forma:** um ícone é só uma forma. O Pitaya o desenha em uma cor, a do lugar, para que sirva aos dois modos. As cores do arquivo não contam, mas as partes transparentes sim.
+- **Tamanho:** cada lugar tem um tamanho, e o ícone fica centralizado em um quadrado. Desenhe-o para ser lido em 12 pixels e preencha o `viewBox`.
+- **Conteúdo:** caminhos, formas básicas, grupos e traços. O Pitaya ignora um ícone com texto, imagens, filtros, máscaras ou padrões. Converta o texto em caminhos antes.
+- **Lugares:** arquivos `.svg` dentro da pasta do tema. O Pitaya ignora endereços da internet, endereços `data:` e arquivos fora do tema.
+- **Limites:** até 64 KB por ícone e até 64 ícones por tema.
+
+Um ícone que não segue essas regras fica de fora, e o lugar mantém o do Pitaya.
+
+## Deixe as tarefas claras
+
+As pessoas precisam ver de relance quais tarefas estão feitas. Se você mudar só um dos dois ícones, confira se ele é diferente do outro. Leitores de tela dizem o estado da tarefa com qualquer ícone.
+
+## Licenças
+
+Você publica os ícones junto com o tema. Confira se a licença permite isso e inclua o texto dela no repositório.

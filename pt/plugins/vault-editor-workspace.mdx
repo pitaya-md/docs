@@ -1,0 +1,78 @@
+---
+title: APIs do cofre, do editor e das abas
+description: Use os arquivos do cofre, o editor ativo, dobras de texto e abas a partir de um plugin.
+---
+
+As funções recebem `ctx`. Estas APIs precisam de permissões em `manifest.permissions`.
+
+## Caminhos do cofre
+
+As APIs do cofre usam caminhos relativos ao cofre, com barras normais:
+
+```ts
+const content = await ctx.vault.readFile("Projects/Plan.md")
+await ctx.vault.writeFile("Projects/Plan.md", `${content}\n\nUpdated by plugin.`)
+```
+
+Não passe caminhos absolutos, `..` nem separadores de um sistema específico. O app valida os caminhos antes de tocar no disco. Leituras precisam de `vault:read`, gravações de `vault:write` e exclusões de `vault:delete`.
+
+## Eventos do cofre
+
+```ts
+activation: "startup",
+activate(ctx) {
+	ctx.vault.onFileEvent((event) => {
+		if (event.path.endsWith(".md")) console.log(event.type, event.path)
+	})
+},
+```
+
+Precisa de `vault:watch`. Cada evento traz `create | modify | delete | rename` e um caminho relativo ao cofre. A inscrição termina sozinha quando o plugin é desligado.
+
+## Ler e escrever no editor
+
+```ts
+const filePath = ctx.editor.getActiveFilePath()
+const content = ctx.editor.getActiveFileContent()
+if (filePath && content !== null) ctx.editor.replaceSelection("**important**")
+```
+
+Use `editor:read` para leituras e `editor:write` para `insertAtCursor` e `replaceSelection`.
+
+## Dobras de texto
+
+As dobras trabalham por linha e não dão acesso ao editor nem ao DOM. Elas leem o texto da nota, então precisam de `vault:read` em `manifest.permissions` e não fazem nada sem essa permissão.
+
+O Pitaya pergunta de novo pouco depois de cada edição, para cada linha da nota. Mantenha `getFoldRange` rápido.
+
+```ts
+contributes: {
+	foldProviders: [
+		{
+			id: "spoiler-blocks",
+			label: "Spoiler blocks",
+			getFoldRange: (context) => {
+				if (context.lineText !== ":::spoiler") return null
+				for (let line = context.lineNumber + 1; line <= context.lineCount; line += 1) {
+					if (context.getLine(line) === ":::") return { toLine: line, placeholder: "spoiler" }
+				}
+				return null
+			},
+		},
+	],
+},
+```
+
+## Abas
+
+Todos os métodos de `workspace` precisam de `workspace:tabs`.
+
+```ts
+ctx.workspace.openFile("Projects/Plan.md", { target: "right", newTab: true })
+ctx.workspace.openView("dashboard", { target: "active" })
+ctx.workspace.openMarkdownTab({ title: "Plugin Report", content: "# Report\n\nGenerated." })
+```
+
+`target` é `active` para o painel ativo, ou `left`, `right`, `top` ou `bottom` para um painel novo naquele lado. O que já tem uma aba aparece nela, a não ser que `openFile` receba `newTab: true`. Quando a janela não tem espaço para outro painel, o próximo é usado.
+
+`openView` aceita só ids de telas declaradas neste plugin. `target` vale para telas em abas, porque barras laterais e diálogos têm lugar próprio. `openMarkdownTab` mostra Markdown gerado em uma aba temporária, sem gravar no cofre.

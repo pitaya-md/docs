@@ -1,0 +1,55 @@
+---
+title: Imagens de fundo
+description: Ponha uma imagem do tema atrás da janela, da barra lateral ou das notas.
+---
+
+Um tema pode trazer imagens e colocá-las atrás de partes do app para computador. Páginas exportadas e PDFs não as mostram.
+
+## Lugares
+
+| Seletor | O que fica sobre a imagem |
+| --- | --- |
+| `.app-shell` | a janela inteira |
+| `.app-sidebar` | a barra lateral esquerda |
+| `.app-main` | tudo ao lado dela: abas, notas, barra lateral direita e barra de status |
+| `.markdown-surface` | o texto de uma nota, na edição e na leitura |
+
+A imagem da janela aparece na barra lateral e atrás das notas enquanto o tema não dá a elas um fundo próprio. Um `background-color` translúcido ali dá um tom a ela.
+
+## Acrescente os arquivos
+
+Ponha as imagens na pasta do tema. Sugerimos `images/`. Indique cada uma em `background-image` ou `background`, com um caminho que começa na pasta da folha de estilo:
+
+```css
+body.theme-warm-notes-dark .app-shell {
+	background: #1b1a20 url("images/dusk.jpg") center / cover no-repeat;
+}
+```
+
+`background-size` pode ser:
+
+- `cover`: a imagem preenche o lugar, e o que sobra é cortado. É também o que acontece sem um tamanho.
+- `contain`: a imagem inteira aparece, com a cor de fundo em volta.
+- `100% 100%`: a imagem é esticada.
+
+A imagem fica sempre no meio, não se move quando a nota rola e nunca se repete. Uma imagem com outro tamanho, ou em qualquer outro seletor, não tem efeito.
+
+## O texto vem primeiro
+
+O Pitaya compara as cores da imagem com as do texto, dos links e da linha que mostra o foco do teclado. Onde algo ficaria difícil de ver, ele cobre a imagem inteira com a cor de fundo do lugar, só o quanto a leitura pede. Por isso a cor de fundo importa: uma imagem escura em um tema claro fica pálida.
+
+Para uma imagem forte, escolha uma escura no modo escuro e uma clara no modo claro, com pouco contraste nela mesma. Cada folha de estilo pode indicar a sua, e uma [opção](/pt/themes/options) também pode, o que permite desligar a imagem.
+
+Sobre essas imagens, a linha selecionada da barra lateral ganha um contorno, e a caixa de uma tarefa aberta usa a cor do texto discreto.
+
+## O que funciona
+
+- **Arquivos:** PNG, JPEG e WebP sem animação, e SVG. O Pitaya ignora um SVG com texto, imagens, filtros ou padrões.
+- **Lugares:** arquivos dentro da pasta do tema. O Pitaya ignora endereços da internet, endereços `data:` e arquivos fora do tema.
+- **Limites:** até 32 MB e 16 milhões de pixels por imagem, 8.192 pixels em cada lado e 1 MB para um SVG. Um tema pode ter 8 imagens e 64 MB no total.
+
+As pessoas baixam as imagens com o tema, então use arquivos pequenos. Uma imagem com 2.560 pixels de largura basta para quase todas as janelas. Enquanto ela carrega, ou quando não segue essas regras, aparece a cor de fundo do lugar.
+
+## Licenças
+
+Você publica as imagens junto com o tema. Confira se a licença permite isso e inclua o texto dela no repositório.

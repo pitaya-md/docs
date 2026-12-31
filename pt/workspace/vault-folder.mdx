@@ -1,0 +1,59 @@
+---
+title: A pasta .pitaya
+description: O que o Pitaya guarda na pasta oculta .pitaya de cada cofre, o que sincroniza e o que você pode apagar.
+---
+
+As suas notas são arquivos simples na pasta do cofre. O Pitaya guarda o próprio estado em uma pasta oculta `.pitaya`, na raiz do cofre, que outros editores e gerenciadores de arquivos ignoram.
+
+## O que há nela
+
+```text
+.pitaya/
+  vault.json            # identidade do cofre: id, nome, data de criação
+  local.json            # só deste aparelho: cores de tags, histórico de busca, plugins ligados, painéis
+  sync.json             # só deste aparelho: ligação e escolhas da sincronização
+  app.json              # configurações do cofre (aparência, editor, arquivos, ...)
+  hotkeys.json          # atalhos que você mudou
+  workspace.json        # abas abertas, painéis e barras laterais
+  bookmarks.json        # notas fixadas
+  schema/properties.json
+  inbox.md              # caixa de entrada das tarefas
+  comments/             # um arquivo por nota com comentários
+  templates/            # modelos de notas
+  plugins/              # plugins da comunidade instalados neste cofre
+  themes/               # temas da comunidade instalados neste cofre
+  plugin-data/          # o que os plugins guardam neste aparelho
+  memory/               # o que agentes lembram, mudaram e sugerem
+  agent/                # as suas conversas com o Pip
+  history/              # versões anteriores das notas, sem criptografia
+  trash/                # notas apagadas
+  recovered/            # textos salvos depois de uma gravação interrompida
+  sync.db               # estado da sincronização
+  cache/                # índices que podem ser refeitos
+```
+
+`vault.json` identifica o cofre. Não o edite à mão: se ele não puder ser lido, o Pitaya se recusa a abrir o cofre em vez de dar a ele uma identidade nova.
+
+## O que sincroniza
+
+| Sempre | Quando a opção está ligada | Nunca |
+| --- | --- | --- |
+| `schema/properties.json` | `app.json` (Settings) | `vault.json` |
+| `inbox.md` | `hotkeys.json` (Keyboard Shortcuts) | `local.json` |
+| `comments/` | `workspace.json` (Open Tabs and Layout) | `sync.json` |
+| | `bookmarks.json` (Bookmarks) | `cache/`, `history/`, `sync.db` |
+| | | `plugins/`, `themes/`, `templates/`, `plugin-data/` |
+| | | `agent/`, `trash/`, `recovered/` |
+
+As opções ficam em **Settings > Sync > What Syncs**. Plugins e temas não sincronizam: instale-os em cada computador. Veja [Configurações da sincronização](/pt/sync/settings).
+
+## O que você pode apagar
+
+`cache/` só tem índices que o Pitaya refaz: busca, tags, links, tarefas e linhas de bancos de dados. Apague com o Pitaya fechado, e a próxima abertura refaz tudo. Em cofres grandes, isso demora mais.
+
+Apagar `history/` remove as versões anteriores que este computador guarda. Apagar `trash/` ou `recovered/` remove textos que não existem em outro lugar. Apagar `plugin-data/` remove o que os plugins guardaram, e eles não conseguem refazer. Apagar `sync.db` faz a próxima sincronização comparar todos os arquivos de novo.
+
+## Veja também
+
+- [Markdown local](/pt/workspace/local-markdown)
+- [Configurações da sincronização](/pt/sync/settings)

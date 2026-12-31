@@ -1,0 +1,61 @@
+---
+title: Publicação e revisão
+description: Empacote um plugin, publique-o como uma versão no GitHub e peça a entrada no Marketplace.
+---
+
+O Pitaya instala um plugin a partir da versão mais recente publicada no repositório dele no GitHub. O Marketplace lista os repositórios que foram revisados.
+
+## Publique uma versão
+
+1. Rode `pitaya check --strict` e corrija o que ele encontrar.
+2. Escreva a versão nova em `manifest.json` e em `package.json`. Use `MAJOR.MINOR.PATCH` simples, porque sufixos como `-beta` atrapalham a busca por atualizações.
+3. Faça o commit, crie a tag `v<version>` e envie os dois.
+
+```bash
+git commit -am "Release 1.0.0"
+git tag v1.0.0
+git push origin HEAD v1.0.0
+```
+
+O workflow de publicação que `pitaya create` criou roda `pitaya pack` e publica a versão no GitHub. Ele precisa da CLI: veja [Pitaya CLI](/pt/developers/cli#criar). Você também pode rodar `pitaya pack` e anexar os arquivos de `dist/pitaya-build/assets` a uma versão.
+
+## Arquivos da versão
+
+```text
+manifest.json
+dist/index.js      # o que manifest.main indica
+styles.css         # opcional, exige contributes.markdown
+```
+
+O Pitaya lê `manifest.json` e depois baixa o arquivo que `main` indica, pelo caminho inteiro ou só pelo nome. `pitaya pack` copia `permissions` para um campo `capabilities` do manifesto publicado. Não escreva esse campo à mão.
+
+Se faltar um arquivo na versão, o Pitaya o procura no código-fonte dela. Não conte com isso em um plugin publicado.
+
+## Peça a entrada na lista
+
+O Marketplace lê um registro público, e o pedido é um pull request nele. O registro está de mudança para o endereço definitivo, que esta página vai informar quando estiver aberto.
+
+Cada entrada tem `id`, `name`, `repo`, `author`, `description` e, se você quiser, `authorUrl`, `coverImageUrl` e `screenshots`. Ela não tem versão, então você só a altera quando um desses campos muda. As versões seguintes chegam às pessoas sem outro pedido.
+
+## O que o Pitaya confere ao instalar
+
+- `manifest.json` é válido e o `id` é o da entrada.
+- `main` existe e fica dentro da pasta do plugin.
+- O pacote carrega, e o id que ele passa para `definePlugin` é o mesmo.
+
+O Pitaya prepara a versão nova ao lado da antiga. Se algo falhar, a antiga fica. A pessoa vê as permissões do plugin antes que ele rode.
+
+## Depois da entrada
+
+- **Votos e downloads** aparecem na página do plugin. `pitaya status` os mostra no terminal.
+- **A revisão automática** olha as versões novas com as mesmas regras de `pitaya check`.
+- **Verificado** marca o que os mantenedores olharam pessoalmente.
+- Uma versão retirada deixa de ser oferecida. As cópias já instaladas ficam até a pessoa removê-las.
+
+## Antes de publicar
+
+1. `pitaya check --strict` passa.
+2. O plugin pede só as permissões que usa.
+3. `styles.css` só existe quando o plugin declara `contributes.markdown`.
+4. Você instalou, desligou e removeu o plugin em um cofre de teste com `pitaya dev --vault`.
+5. A versão é a mesma em `manifest.json`, em `package.json` e na tag.

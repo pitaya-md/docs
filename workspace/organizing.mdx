@@ -1,0 +1,47 @@
+---
+title: Organizing Notes
+description: Use folders, tags, pinned notes, icons, and properties together while the vault stays readable as files.
+---
+
+Organization in Pitaya comes in layers. A folder holds the broad shape, tags connect ideas, pinned notes keep active work close, and properties record light state.
+
+## Folders
+
+Folders are the structure that survives everywhere. Use them for areas, projects, archives, and anything that should be visible in the file system.
+
+## Tags
+
+Tags are useful when a note belongs to more than one context. Use `/` to nest them, as in `#project/pitaya`. See [Markdown Syntax](/workspace/markdown#tags) for the exact rule.
+
+```md
+---
+status: draft
+area: product
+---
+
+# Plugin API notes
+
+#plugin #markdown #review
+```
+
+## Pinned notes
+
+**Pin or Unpin Note** in the command palette, or in the menu of a note, keeps the note in the **Pinned** section at the top of the left sidebar. Pin what you need while a project is active, and unpin it afterwards.
+
+## Icons
+
+A note can have an emoji as its icon. Choose **Add Icon** above the title of the note, or run **Change Icon…** from the command palette. The icon shows above the title, in the list of notes, in the Quick Finder, and in links to the note.
+
+Pitaya stores it in the `icon` property, so you can also write it by hand:
+
+```md
+---
+icon: 🌱
+---
+```
+
+Only one emoji counts as an icon. Any other text in `icon` stays an ordinary property.
+
+## Properties
+
+Properties make repeated kinds of notes easier to scan. Press `⌘;` to add one. Keep them simple enough that the raw file still says the same thing. A folder of notes that share properties can become a [database](/workspace/databases).

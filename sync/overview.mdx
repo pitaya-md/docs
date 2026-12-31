@@ -1,0 +1,51 @@
+---
+title: Sync Overview
+description: Sync is optional. You choose who keeps the key of each vault, and you can host the server yourself.
+---
+
+Pitaya works without an account. Sync keeps a vault the same on your computers and lets you share it with other people. The files on your disk stay the notes; the server holds a copy.
+
+## Choose how a vault is protected
+
+You choose this when you start to sync a vault:
+
+| | Standard | Private |
+| --- | --- | --- |
+| Who can read the notes | You, the people you share with, and whoever runs the server | Only you and the people you share with |
+| If you forget the password | You choose a new one and keep the vault | You need the recovery key |
+| Where the key is | On the server, so that it can open the vault for you | Only on your devices. The server stores what it cannot read |
+
+Notes travel over an encrypted connection in both. In a **Private** vault they are also encrypted on your device before they leave it.
+
+<Warning>
+**Keep the recovery key of a private vault.** Without your password and without the recovery key, nobody can open a private vault, and that includes us.
+</Warning>
+
+To change the protection of a vault later, Pitaya makes a new vault on the server and sends the notes again.
+
+## Versions and conflicts
+
+**Version History…** shows earlier versions of a note and brings one back. **Deleted Notes…** brings back a deleted note.
+
+When a note changes on two computers at once, Pitaya joins the changes. If it cannot, it keeps both and **Resolve Sync Conflicts…** shows both.
+
+## Follow what happens
+
+The status bar shows the state of sync. These commands are in the palette:
+
+- **Sync Now**
+- **Pause or Resume Sync**
+- **Sync Log…**
+
+## Your own server
+
+You can run the sync server yourself. Choose **Use my own server** when you first open Pitaya, or set the address in **Settings > Sync > Own Server**. Your own server needs no paid plan.
+
+## What syncs
+
+Notes sync, except what you exclude. Settings, layout, and pinned notes sync only when you turn them on. See [Sync Settings](/sync/settings).
+
+## Related
+
+- [Sync Settings](/sync/settings)
+- [Local Markdown](/workspace/local-markdown)

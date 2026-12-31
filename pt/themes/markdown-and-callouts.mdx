@@ -1,0 +1,67 @@
+---
+title: Markdown e callouts
+description: Dê estilo ao texto das notas, aos blocos de código, aos títulos e às cores dos callouts.
+---
+
+O estilo do Markdown vale para o Live Preview, o modo de leitura e o Markdown que os plugins mostram. O tema deve manter os três parecidos.
+
+## Variáveis de layout
+
+```css
+body.theme-warm-notes-light {
+	--markdown-content-width: 760px;
+	--markdown-content-gutter: 40px;
+	--markdown-block-radius: 8px;
+	--markdown-block-spacing: 1em;
+}
+```
+
+Evite regras que mudam a altura de uma linha enquanto alguém escreve. Prefira variáveis, cores e fundos.
+
+## Código
+
+```css
+body.theme-warm-notes-light {
+	--markdown-code-font-family: Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+	--markdown-code-font-size: 14px;
+	--markdown-code-padding-inline: 16px;
+	--markdown-code-padding-block: 8px;
+	--bg-code: #f2efe8;
+}
+```
+
+Blocos de código usam `--markdown-code-font-family`. Código no meio do texto usa `--font-mono` em 0.86em, sem caixa, com a cor de `--markdown-inline-code-color`. Links para notas e para a internet ficam sobre um traço com a cor de `--markdown-link-mark-color`, e `==destaques==` usam `--markdown-highlight-color`. As `#tags` aparecem como `.markdown-tag` no modo de leitura e `.cm-tag` no Live Preview.
+
+## Títulos
+
+```css
+body.theme-warm-notes-light {
+	--heading-font-weight: 650;
+	--h1-font-size: 1.4em;
+	--h2-font-size: 1.22em;
+	--h3-font-size: 1.08em;
+	--h1-color: var(--text-primary);
+	--h2-color: var(--text-primary);
+}
+```
+
+Os temas que vêm com o app mantêm os títulos em `--text-primary`. Use uma escala contida, para que a edição continue calma e densa.
+
+## Callouts
+
+As variáveis dos callouts seguem este padrão:
+
+```css
+body.theme-warm-notes-light {
+	--callout-note-color: var(--accent);
+	--callout-note-bg: var(--accent-subtle);
+	--callout-warning-color: var(--status-warning);
+	--callout-warning-bg: var(--warning-bg);
+}
+```
+
+Os tipos do app são `note`, `abstract`, `info`, `todo`, `tip`, `success`, `question`, `warning`, `failure`, `danger`, `bug`, `example` e `quote`.
+
+Cada tipo tem um ícone com a cor de `--callout-color`, que um tema pode [trocar](/pt/themes/icons). O fundo é `--callout-<tipo>-bg`, com uma linha fina que mistura a cor do callout.
+
+Plugins podem registrar ou substituir tipos. As cores que um plugin define vencem as do tema para esses tipos.

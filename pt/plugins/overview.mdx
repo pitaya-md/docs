@@ -1,0 +1,48 @@
+---
+title: Plugins da comunidade
+description: Crie plugins revisados, instalados por cofre, com a API pública do Pitaya, sem prender as notas ao app.
+---
+
+Plugins da comunidade estendem o Pitaya pelo pacote público `@pitaya.md/api`. Um plugin é um objeto `definePlugin({...})` exportado por padrão: um manifesto, um esquema de configurações e as contribuições declaradas. O Pitaya registra as contribuições sem rodar o código do plugin, roda `activate` ou `load` no primeiro uso e descarta tudo junto quando o plugin é desligado.
+
+## O que um plugin pode acrescentar
+
+Plugins podem contribuir com comandos, regras de Markdown, tipos de propriedade, dobras de texto, telas, configurações, itens da barra lateral, itens da barra de status e menus de contexto. Declarar uma contribuição já a autoriza, então contribuições não precisam de permissão. A exceção são as regras de Markdown que leem o texto das notas, que precisam de `vault:read`. As APIs que tocam em dados da pessoa ou no app, como arquivos do cofre, editor ativo, abas, notas fixadas, dados do plugin e notificações, precisam de `permissions` explícitas no manifesto, para que possam ser revisadas antes da publicação.
+
+## Onde ele é instalado
+
+`pitaya dev` monta o plugin e o copia para esta pasta; as instalações do Marketplace vão para o mesmo lugar:
+
+```text
+<vault>/.pitaya/plugins/<plugin-id>/
+  manifest.json     # id, name, version, main, permissions, ...
+  dist/index.js     # exportação padrão: definePlugin({...})
+  styles.css        # opcional, exige contributes.markdown
+```
+
+O Pitaya observa essa pasta e recarrega os plugins ligados quando os arquivos mudam.
+
+## Comece aqui
+
+- [Primeiros passos](/pt/plugins/getting-started): crie um plugin com a CLI e rode-o em um cofre local.
+- [Manifesto e permissões](/pt/plugins/manifest-and-capabilities): declare a identidade do plugin, o caminho do pacote e as APIs que ele chama.
+- [Ciclo de vida e empacotamento](/pt/plugins/lifecycle-and-bundling): entenda a ativação sob demanda, a limpeza e o formato do pacote.
+- [Pitaya CLI](/pt/developers/cli): instale a CLI e trabalhe em um cofre local.
+
+## Regras práticas
+
+- Importe só de `@pitaya.md/api` e do seu próprio código empacotado.
+- Declare contribuições como dados; mantenha as funções pequenas ou leve-as para `load()`.
+- Liste só as `permissions` que o seu código realmente usa.
+- Use caminhos relativos ao cofre, com barras normais.
+- Use telas declarativas em vez de React ou DOM, e mantenha o estado delas serializável.
+- Devolva uma função de limpeza em `activate` para temporizadores e recursos externos.
+
+## Referências
+
+- [Comandos e atalhos](/pt/plugins/commands-and-hotkeys): declare ações da paleta e atalhos padrão.
+- [APIs do cofre, do editor e das abas](/pt/plugins/vault-editor-workspace): leia arquivos, edite a nota ativa e abra abas.
+- [Markdown e propriedades](/pt/plugins/markdown-and-properties): estenda o Markdown, os callouts e os tipos de propriedade.
+- [Telas, configurações e interface](/pt/plugins/views-settings-and-ui): crie interfaces que o próprio app desenha.
+- [Dados, notas fixadas e notificações](/pt/plugins/storage-bookmarks-notifications): use dados do plugin e integrações visíveis para a pessoa.
+- [Publicação e revisão](/pt/plugins/publishing-and-review): publique uma versão e peça a entrada no Marketplace.

@@ -1,0 +1,149 @@
+---
+title: Markdown e propriedades
+description: Estenda o Markdown, os callouts, os estilos do plugin e os tipos de propriedade das notas.
+---
+
+Regras de Markdown, callouts e tipos de propriedade são declarados em `contributes`. As regras que leem o texto das notas (`inline` e `semantic`) precisam de `vault:read` em `manifest.permissions` e não fazem nada sem essa permissão. Callouts e tipos de propriedade não precisam de permissão. Tudo é registrado quando o plugin é ligado, porque o app precisa das regras antes de qualquer comando, e removido quando ele é desligado.
+
+## Substituições no texto
+
+```ts
+settings: {
+	replaceTickets: { type: "boolean", label: "Link tickets", default: true },
+},
+contributes: {
+	markdown: {
+		inline: [
+			{
+				id: "ticket",
+				pattern: "APP-(\\d+)",
+				flags: "g",
+				when: "replaceTickets",
+				replacement: { type: "text", content: (match) => `Ticket ${match[1]}` },
+			},
+		],
+	},
+},
+```
+
+`pattern` é uma expressão regular em texto, sem delimitadores. `when` dá o nome de uma configuração booleana: a regra só vale enquanto ela é `true` e muda na hora com ela. Essas regras são leves e valem no editor e na leitura.
+
+Uma substituição `mark` mantém o texto e dá a ele classes do [`styles.css`](#styles-css-do-plugin) do plugin:
+
+```ts
+replacement: { type: "mark", className: "ticket" },
+```
+
+## Transformações semânticas
+
+Uma regra semântica recebe um texto simples da nota e devolve o que aparece ali, como nós portáteis, ou `null` para deixar o texto como está. Ela vale no Live Preview, no modo de leitura e na exportação, e `surface` diz qual deles está pedindo. Páginas públicas contam como exportação. A nota não muda.
+
+```ts
+markdown: {
+	semantic: [
+		{
+			id: "ticket-links",
+			selector: { type: "text" },
+			priority: 10,
+			transform: ({ node }) => {
+				if (node.type !== "text" || !node.value.includes("APP-")) return null
+				return node.value.split(/(APP-\d+)/).map((part) =>
+					part.startsWith("APP-")
+						? {
+								type: "link",
+								href: `https://tickets.example.com/${part}`,
+								children: [{ type: "text", value: part }],
+							}
+						: { type: "text", value: part },
+				)
+			},
+		},
+	],
+},
+```
+
+Devolva o texto inteiro: o que faltar no resultado não aparece. O app compara os dois e troca só as partes diferentes, então o resto continua quebrando linha e podendo ser editado. Com o cursor em uma parte trocada, aparece o que a nota tem ali.
+
+| Nó | No app para computador |
+| --- | --- |
+| `text` | aparece como é |
+| `span` | dá aos filhos as classes de `className`, como em [`styles.css`](#styles-css-do-plugin) |
+| `link` | abre `href` pelas regras dos links das notas |
+| `code` | aparece como código no texto; `language` não tem efeito |
+| `container` | só junta os filhos |
+| `image` | mostra o texto de `alt` |
+
+- Uma regra com `priority` maior roda antes, e a seguinte recebe os textos que ela deixou.
+- O texto nunca é código, fórmula, endereço ou tag.
+- `transform` não pode ser `async`. Se ela gerar um erro, o texto fica como está.
+- Um texto pode ter até 1000 nós, com até 20 níveis. Uma parte trocada não quebra linha. Quando ela tem mais de 200 caracteres, aparece o que a nota tem ali.
+- Uma nota exportada só tem links para endereços `http`, `https` e `mailto`.
+
+## Tipos de callout
+
+```ts
+markdown: {
+	callouts: [
+		{
+			type: "decision",
+			aliases: ["decide"],
+			label: "Decision",
+			color: "var(--accent)",
+			backgroundColor: "var(--accent-subtle)",
+		},
+	],
+},
+```
+
+O registro mais recente vence. Desligar o plugin traz de volta a definição anterior.
+
+## `styles.css` do plugin
+
+Um plugin só pode trazer um `styles.css` na raiz quando declara `contributes.markdown`. Sem isso, o plugin não carrega.
+
+O CSS do plugin vale só dentro de `.markdown-surface`. O app acrescenta esse prefixo aos seletores que não o têm e recusa os que escapam dele com combinadores de irmãos.
+
+Regras `@` permitidas:
+
+- `@container`
+- `@layer`
+- `@media`
+- `@supports`
+
+Entre as recusadas estão `@font-face`, `@import`, `@keyframes`, `@namespace` e `@page`.
+
+O app para computador desenha as notas sem um navegador. Ali, uma classe muda a aparência do próprio texto e nada em volta:
+
+- `color` e `background-color`, também com variáveis do tema
+- `font-weight` e `font-style`
+- `text-decoration` com `underline` ou `line-through`, um por vez
+- `border-radius` do fundo, igual em todos os cantos
+
+O que moveria o texto ou mudaria a altura de uma linha não tem efeito, como `font-size`, `padding`, `border`, `display` e `position`. Também não têm efeito fontes, sombras, animações, `url()`, `:hover`, `::before`, `::after`, `@container` e regras para outros elementos da nota. Uma nota exportada tem a mesma aparência, no tema claro.
+
+## Tipos de propriedade
+
+```ts
+contributes: {
+	propertyTypes: [
+		{
+			type: "rating",
+			baseType: "number",
+			displayName: "Rating",
+			icon: "star",
+			deserialize: (value) => Number(value ?? 0),
+			serialize: (value) => Number(value ?? 0),
+			validate: (value) => ({
+				valid: typeof value === "number" && value >= 0 && value <= 5,
+				message: "Rating must be between 0 and 5",
+			}),
+		},
+	],
+},
+```
+
+O Pitaya registra o id do tipo como `<plugin-id>:<type>`.
+
+Quando alguém define um valor, `validate` o confere e `serialize` o transforma no que a nota guarda. As duas funções rodam na thread do próprio plugin. A `message` de um valor inválido aparece ao lado das propriedades, e a nota não muda. `serialize` precisa devolver o que `baseType` guarda: um número, `true` ou `false`, ou texto. Uma propriedade com vários valores passa um por vez. O app para computador mostra o valor guardado e ainda não chama `deserialize`.
+
+Com o plugin desligado, as notas mantêm os valores, e a propriedade não pode ser alterada.

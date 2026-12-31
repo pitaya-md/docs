@@ -1,0 +1,40 @@
+---
+title: Temas da comunidade
+description: Crie temas do Pitaya com um par de arquivos CSS, claro e escuro, instalados por cofre.
+---
+
+Temas da comunidade são temas em CSS que pertencem a um cofre. O Pitaya encontra as pastas de temas do cofre aberto, lê cada `manifest.json`, registra um par claro e escuro e carrega só a folha de estilo em uso.
+
+## Onde ele é instalado
+
+```text
+<vault>/.pitaya/themes/<theme-id>/
+  manifest.json
+  light.css
+  dark.css
+```
+
+## Comece aqui
+
+- [Primeiros passos com temas](/pt/themes/getting-started): crie um tema mínimo com manifesto, `light.css` e `dark.css`.
+- [Manifesto do tema](/pt/themes/manifest): defina a identidade e os caminhos das folhas de estilo.
+- [Variáveis de CSS](/pt/themes/css-variables): use as variáveis do Pitaya antes de escrever seletores.
+- [Seletores estáveis](/pt/themes/stable-hooks-and-selectors): use os seletores documentados quando as variáveis não bastam.
+
+## Como funciona
+
+- O manifesto descreve a identidade e os caminhos das folhas de estilo.
+- Os arquivos CSS definem variáveis e algumas regras.
+- O app para computador lê o CSS por conta própria, sem um navegador. Ele segue a ordem e a força das regras e escreve no log o que não tem efeito.
+- O CSS do tema deve valer dentro de `body.theme-<nome>-light` e `body.theme-<nome>-dark`.
+
+## Referências
+
+- [Markdown e callouts](/pt/themes/markdown-and-callouts): dê estilo ao texto, ao código, aos títulos e às cores dos callouts.
+- [Modos claro, escuro e do sistema](/pt/themes/light-dark-and-system): ligue as duas variantes às configurações de aparência.
+- [Opções do tema](/pt/themes/options): deixe as pessoas ajustarem o tema com chaves, escolhas, cores e números.
+- [Fontes](/pt/themes/fonts): inclua arquivos de fonte no tema.
+- [Ícones](/pt/themes/icons): troque os ícones de tarefas, listas, callouts, arquivos e pastas.
+- [Imagens de fundo](/pt/themes/background-pictures): ponha uma imagem atrás da janela, da barra lateral ou das notas.
+- [Publicação e revisão](/pt/themes/publishing-and-review): prepare os arquivos para a lista da comunidade.
+- [Boas práticas](/pt/themes/best-practices): cuide do contraste, do desempenho e das escolhas de cada pessoa.

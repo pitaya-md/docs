@@ -1,0 +1,103 @@
+---
+title: Sintaxe do Markdown
+description: O Markdown que o Pitaya mostra no Live Preview e no modo de leitura, com tags, destaques, callouts, fórmulas e blocos de código.
+---
+
+O Pitaya lê o Markdown padrão, com tabelas e listas de tarefas como as do GitHub, e algumas extensões comuns. O Live Preview esconde a marcação enquanto o cursor está em outro lugar e a mostra quando você edita aquele trecho. O modo de leitura segue as mesmas regras.
+
+## Tags
+
+Escreva `#tag` em qualquer lugar da nota. Tags aceitam letras de qualquer idioma, números, `_`, `-` e `/` para criar níveis (`#projeto/pitaya`). O primeiro caractere depois de `#` precisa ser uma letra ou `_`, então `#2024` não é uma tag.
+
+Um `#` só começa uma tag no início da linha ou depois de um espaço, `(`, `*`, `~`, `>` ou aspas. Texto dentro de código, endereços e âncoras de links, como `[topo](#intro)`, nunca é uma tag.
+
+A mesma regra decide o que é indexado, renomeado e destacado, então toda tag que você vê também está na tela Tags. As tags também podem ficar na propriedade `tags`:
+
+```md
+---
+tags: [writing, local-first]
+---
+
+Drafting the #writing/essays plan.
+```
+
+## Destaques
+
+Coloque o texto entre `==` para destacá-lo: `==esta parte importa==`. Não pode haver espaço logo depois do primeiro par nem logo antes do último.
+
+## Callouts
+
+Uma citação que começa com `[!tipo]` vira um callout. Acrescente `-` para que ele comece fechado, ou `+` para que comece aberto e possa ser fechado.
+
+```md
+> [!warning] Antes de publicar
+> Sufixos como `1.2.0-beta` atrapalham a busca por atualizações.
+
+> [!question]- O que acontece com as cópias instaladas?
+> Elas ficam até você remover.
+```
+
+| Tipo | Outros nomes |
+| --- | --- |
+| `note` | |
+| `abstract` | `summary`, `tldr` |
+| `info` | |
+| `todo` | |
+| `tip` | `hint`, `important` |
+| `success` | `check`, `done` |
+| `question` | `help`, `faq` |
+| `warning` | `caution`, `attention` |
+| `failure` | `fail`, `missing` |
+| `danger` | `error` |
+| `bug` | |
+| `example` | |
+| `quote` | `cite` |
+
+Cada tipo tem um ícone e uma cor. Os tipos são os mesmos do Obsidian, então notas importadas mantêm os callouts. Um tipo desconhecido aparece como `note`.
+
+## Blocos de código
+
+Blocos de código mostram o nome da linguagem e um botão que copia o código. Escreva a linguagem depois das crases para colorir o código:
+
+````md
+```ts
+const vault = "~/Notes"
+```
+````
+
+Código no meio do texto usa uma fonte monoespaçada.
+
+## Fórmulas e diagramas
+
+Escreva uma fórmula entre sinais `$` no meio da linha, ou entre `$$` em um bloco próprio. Um bloco de código com a linguagem `mermaid` aparece como um diagrama.
+
+````md
+A área é $\pi r^2$.
+
+```mermaid
+graph LR
+  Ideia --> Rascunho --> Nota
+```
+````
+
+## Links
+
+- `[[Nome da nota]]` leva a outra nota do cofre, e `[[Nome da nota|texto]]` muda o texto que aparece.
+- Clique em um link para abrir a nota na aba atual, ou segure `Cmd` (`Ctrl` no Windows e no Linux) ao clicar para abrir em uma aba nova. Para editar um link, clique ao lado dele ou arraste sobre ele para selecionar o texto.
+- Segure `Cmd` ou `Ctrl` com o ponteiro sobre um link para ver uma prévia da nota.
+- `[texto](https://example.com)` abre no navegador e mostra uma pequena seta.
+- Menções como `@[[Nome]]` funcionam em notas e em comentários.
+
+## Conteúdo incorporado e comentários
+
+- `![[Nome da nota]]` mostra outra nota dentro desta, e `![[foto.png]]` mostra uma imagem.
+- `![[foto.png|300]]` define a largura da imagem, e `![[foto.png|300x200]]` também a altura.
+- `%%texto%%` é um comentário para você.
+- `[^1]` cria uma nota de rodapé.
+
+Digite `/` em uma nota para escolher em um menu o que inserir.
+
+## Veja também
+
+- [Como organizar as notas](/pt/workspace/organizing)
+- [Markdown e callouts](/pt/themes/markdown-and-callouts)

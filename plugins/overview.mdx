@@ -1,0 +1,58 @@
+---
+title: Community Plugins
+description: Build reviewed, vault-scoped Pitaya plugins with the public API while keeping notes portable.
+---
+
+Community plugins extend Pitaya through the public `@pitaya.md/api` package. A plugin is one
+default-exported `definePlugin({...})` object: a manifest, a settings schema, and declared
+contributions. Pitaya registers the contributions without running plugin code, runs `activate` or
+`load` on first use, and disposes everything together when the plugin is disabled.
+
+## Extension surfaces
+
+Plugins can contribute commands, Markdown rendering, property types, fold
+providers, portable views, settings, sidebar entries, status bar items, and context menus. Declaring
+a contribution is the grant, so contributions need no permission, except the Markdown rules that read
+the text of notes, which need `vault:read`. Runtime APIs that touch user data
+or the host, such as vault files, the active editor, workspace tabs, bookmarks, plugin data, and
+notifications, require explicit `permissions` in the manifest so they can be reviewed before
+listing.
+
+## Install location
+
+`pitaya dev` builds the plugin and copies it here; Marketplace installs land in the same place:
+
+```text
+<vault>/.pitaya/plugins/<plugin-id>/
+  manifest.json     # id, name, version, main, permissions, ...
+  dist/index.js     # default export: definePlugin({...})
+  styles.css        # optional, requires contributes.markdown
+```
+
+Pitaya watches the vault plugin directory and reloads enabled community plugins when plugin files
+change.
+
+## Start here
+
+- [Getting Started](/plugins/getting-started): Scaffold a plugin with the CLI and run it against a local vault.
+- [Manifest and Permissions](/plugins/manifest-and-capabilities): Declare plugin identity, the bundle path, and the runtime APIs the plugin calls.
+- [Lifecycle and Bundling](/plugins/lifecycle-and-bundling): Understand lazy activation, cleanup, and the bundle contract.
+- [Pitaya CLI](/developers/cli): Install the CLI and run plugin work against a local vault.
+
+## Rules of thumb
+
+- Import only from `@pitaya.md/api` and your own bundled code.
+- Declare contributions as data; keep handlers small or move them behind `load()`.
+- List only the runtime `permissions` your handlers actually call.
+- Use vault-relative paths with forward slashes.
+- Use declarative views instead of React or DOM APIs; keep view state serializable.
+- Return a cleanup function from `activate` for timers or external resources.
+
+## Deeper references
+
+- [Commands and Hotkeys](/plugins/commands-and-hotkeys): Declare command palette actions and default shortcuts.
+- [Vault, Editor, and Workspace APIs](/plugins/vault-editor-workspace): Read files, edit active notes, and open workspace tabs.
+- [Markdown and Properties](/plugins/markdown-and-properties): Extend Markdown rendering, callouts, and note property types.
+- [Views, Settings, and UI](/plugins/views-settings-and-ui): Build portable host-rendered plugin interfaces.
+- [Storage, Bookmarks, and Notifications](/plugins/storage-bookmarks-notifications): Use plugin-owned data and user-visible host integrations.
+- [Publishing and Review](/plugins/publishing-and-review): Release with the CLI and list the plugin in the Marketplace.

@@ -1,0 +1,114 @@
+---
+title: Telas, configurações e interface
+description: Crie telas, configurações, itens da barra lateral, da barra de status e de menus que o próprio app desenha.
+---
+
+Telas, itens da barra lateral, da barra de status e dos menus de contexto e configurações são dados declarados. O Pitaya os desenha com os próprios componentes; plugins nunca levam código de React ou DOM. Nada disso precisa de permissão.
+
+## Declare uma tela
+
+```ts
+type CounterState = { count: number }
+
+contributes: {
+	views: [
+		{
+			id: "counter",
+			label: "Counter",
+			icon: "plus",
+			location: "sidebar-left",
+			initialState: { count: 0 },
+			render: (state: CounterState) => ({
+				type: "stack",
+				gap: "md",
+				children: [
+					{ type: "heading", value: "Counter" },
+					{ type: "text", value: `Count: ${state.count}` },
+					{ type: "button", label: "Increment", action: "increment", variant: "primary" },
+					{ type: "button", label: "Insert", action: "insert" },
+				],
+			}),
+			reduce: (state: CounterState, action) =>
+				action === "increment" ? { count: state.count + 1 } : state,
+			onAction(ctx, action, _payload, state) {
+				if (action === "insert") ctx.editor.insertAtCursor(String(state.count))
+			},
+		},
+	],
+},
+```
+
+- `render(state, ctx)` devolve descrições portáteis. Dê a `state` um `type` para ter telas tipadas.
+- `reduce(state, action, payload)` é pura e atualiza o estado, que pertence ao app.
+- `onAction(ctx, action, payload, state)` roda os efeitos depois de `reduce`, como escrever no editor, abrir abas ou guardar dados. As permissões continuam valendo.
+- Omita `render` para que `views[id]` venha de `load()`; o Pitaya mostra um indicador até terminar de carregar.
+- Cada tela fica isolada, então um erro nela não derruba o app.
+
+## Onde a tela aparece
+
+Uma tela pode ficar em:
+
+- `tab`
+- `sidebar-left`
+- `sidebar-right`
+- `modal`
+
+Abra telas com `ctx.workspace.openView(id)`, que precisa de `workspace:tabs`, ou diálogos com `ctx.ui.openModal(id)`. O TypeScript confere os ids.
+
+## Barra lateral, barra de status e menus de contexto
+
+```ts
+contributes: {
+	sidebarItems: [{ id: "counter", label: "Counter", icon: "plus", view: "counter" }],
+	statusBarItems: [
+		{
+			id: "counter-status",
+			position: "right",
+			icon: "plus",
+			text: "Counter",
+			tooltip: "Open counter",
+			command: "open-counter",
+			when: "showStatus",
+		},
+	],
+	contextMenuItems: [
+		{ id: "count-file", label: "Count words", location: "file", command: "count-words" },
+	],
+},
+```
+
+Itens da barra de status e dos menus de contexto executam um dos comandos do plugin, pelo id. Os comandos de menus recebem um `ContextMenuActionContext` com o alvo (`file`, `editor` ou `tab`). `when` mostra um item da barra de status só enquanto uma configuração booleana é `true`.
+
+## Configurações
+
+Declare o esquema uma vez. O Pitaya desenha uma página com o nome do plugin, guarda os valores em `<vault>/.pitaya/plugins/<plugin-id>/settings.json` e aplica os padrões.
+
+```ts
+settings: {
+	showStatus: { type: "boolean", label: "Show status item", default: true },
+	maxItems: { type: "slider", label: "Maximum items", default: 5, min: 1, max: 20, step: 1 },
+	mode: {
+		type: "select",
+		label: "Mode",
+		default: "compact",
+		options: [
+			{ value: "compact", label: "Compact" },
+			{ value: "full", label: "Full" },
+		],
+	},
+},
+activate(ctx) {
+	const mode = ctx.settings.get("mode")
+	ctx.settings.onChange("maxItems", (value, oldValue) => console.log(value, oldValue))
+},
+```
+
+`ctx.settings.get(key)` devolve o valor guardado ou o padrão, com o tipo do esquema (`"compact" | "full"` no exemplo). `set`, `getAll` e `onChange` têm os mesmos tipos. Os campos possíveis são `text`, `number`, `boolean`, `select`, `slider`, `color` e `folder-path`.
+
+Uma `color` fica guardada como está escrita em `default`, e como texto hexadecimal, a exemplo de `#0a84ff`, quando a pessoa a muda. A pessoa também pode deixá-la vazia.
+
+## Nós de interface
+
+Use os nós que `@pitaya.md/api` oferece: stack, row, text, heading, button, icon-button, input, textarea, toggle, checkbox, select, slider, icon, separator, list, list-item, scroll-area, badge, progress, empty, markdown, setting-row, item, alert, tabs e table.
+
+Não exponha componentes de React, nós do DOM, estilos embutidos, funções de evento próprias nem valores livres de `className`.

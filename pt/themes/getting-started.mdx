@@ -1,0 +1,101 @@
+---
+title: Primeiros passos com temas
+description: Crie um tema mínimo do Pitaya com manifesto, light.css, dark.css e uma pasta no cofre.
+---
+
+Este guia cria um tema mínimo, claro e escuro.
+
+## Crie o projeto
+
+```bash
+pitaya create warm-notes --theme
+cd warm-notes
+```
+
+A CLI escreve um tema que já abre no Pitaya, com workflows de verificação e publicação. O mínimo é:
+
+```text
+warm-notes/
+  manifest.json
+  light.css
+  dark.css
+```
+
+## Manifesto
+
+```json
+{
+	"id": "warm-notes",
+	"name": "warm-notes",
+	"displayName": "Warm Notes",
+	"author": "Your Name",
+	"version": "0.1.0",
+	"minAppVersion": "0.1.0",
+	"colorschemes": {
+		"light": "light.css",
+		"dark": "dark.css"
+	}
+}
+```
+
+`name` precisa ser igual a `id` e vira o nome da família do tema. `version` é `MAJOR.MINOR.PATCH` simples. O Pitaya registra dois nomes de tema:
+
+- `warm-notes-light`
+- `warm-notes-dark`
+
+## CSS claro
+
+```css
+body.theme-warm-notes-light {
+	color-scheme: light;
+	--bg-primary: #fbfaf6;
+	--bg-secondary: #f2efe8;
+	--bg-elevated: #ffffff;
+	--text-primary: #2a2621;
+	--text-muted: #756d62;
+	--accent: #b84f35;
+	--accent-hover: #a6462f;
+	--accent-subtle: #f5ded6;
+	--border: #ded7ca;
+	--modal-bg: #ffffff;
+	--menu-bg: #ffffff;
+	--markdown-content-width: 760px;
+}
+```
+
+## CSS escuro
+
+```css
+body.theme-warm-notes-dark {
+	color-scheme: dark;
+	--bg-primary: #201f1d;
+	--bg-secondary: #2a2825;
+	--bg-elevated: #302e2a;
+	--text-primary: #f2ece2;
+	--text-muted: #aaa197;
+	--accent: #e0795d;
+	--accent-hover: #ee8a6e;
+	--accent-subtle: #4a2b25;
+	--border: #403b35;
+	--modal-bg: #2a2825;
+	--menu-bg: #2a2825;
+	--markdown-content-width: 760px;
+}
+```
+
+## Rode em um cofre
+
+```bash
+pitaya dev --vault ~/Notes
+```
+
+`pitaya dev` copia o tema para `<vault>/.pitaya/themes/warm-notes` e refaz isso a cada mudança. `--once` instala e termina; `--clean` remove a cópia de desenvolvimento. Prefira-o a um link simbólico para a pasta: o Pitaya não acompanha mudanças através de links simbólicos.
+
+O Pitaya observa `<vault>/.pitaya/themes` e recarrega um tema quando um arquivo dele muda. Se o tema alterado é o que está ligado, o app aplica de novo as configurações de aparência.
+
+Rode `pitaya check` antes de publicar. Ele faz as mesmas verificações do Marketplace.
+
+## Veja também
+
+- [Variáveis de CSS](/pt/themes/css-variables)
+- [Modos claro, escuro e do sistema](/pt/themes/light-dark-and-system)

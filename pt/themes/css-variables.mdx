@@ -1,0 +1,256 @@
+---
+title: Variáveis de CSS
+description: Mude a aparência do Pitaya com as variáveis de CSS documentadas.
+---
+
+Um tema muda o Pitaya definindo variáveis de CSS. As variáveis abaixo fazem parte do sistema de temas do app e podem ser usadas sem risco.
+
+## Escalas de cores
+
+Os temas que vêm com o app têm escalas de cores:
+
+- `--stone-*`: os neutros quentes da aparência clara padrão
+- `--mist-*`: uma escala de neutros frios
+- `--ink-*` e `--slate-*`
+- `--amber-*` e `--rose-*`
+- `--amber-d-*` e `--rose-d-*`
+- `--red-*`
+- `--green-*`
+- `--yellow-*`
+
+Um tema não precisa definir todas as escalas. Comece pelas variáveis que têm um papel, listadas a seguir.
+
+## Superfícies do app
+
+```css
+--bg-primary
+--bg-secondary
+--bg-tertiary
+--bg-elevated
+--bg-hover
+--bg-active
+--bg-selected
+--bg-code
+--bg-tag
+--background
+--foreground
+--card
+--card-foreground
+--popover
+--popover-foreground
+```
+
+## Texto, destaque, links e bordas
+
+```css
+--text-primary
+--text-secondary
+--text-muted
+--text-disabled
+--text-placeholder
+--text-on-accent
+--accent
+--accent-hover
+--accent-active
+--accent-subtle
+--accent-border
+--accent-text
+--brand
+--brand-hover
+--brand-active
+--brand-subtle
+--brand-border
+--brand-text
+--link
+--link-hover
+--link-broken
+--border
+--border-subtle
+--border-strong
+--border-focus
+--ring
+```
+
+## Tipografia
+
+```css
+--font-ui
+--font-editor
+--font-mono
+--ui-font-size
+--ui-font-weight
+--ui-line-height
+--editor-font-size
+--editor-font-weight
+--editor-line-height
+--editor-paragraph-spacing
+```
+
+As configurações de aparência da pessoa podem substituir as fontes e os tamanhos. Mesmo assim, o tema deve definir pesos e alturas de linha. Um tema também pode trazer as próprias fontes: veja [Fontes](/pt/themes/fonts).
+
+## Ícones
+
+```css
+--task-checkbox-icon
+--task-checkbox-checked-icon
+--list-bullet-icon
+--callout-<type>-icon
+--file-tree-folder-icon
+--file-tree-folder-open-icon
+--file-tree-file-icon
+--tree-arrow-icon
+--tree-arrow-open-icon
+```
+
+Estas variáveis indicam arquivos SVG do tema: veja [Ícones](/pt/themes/icons).
+
+## Componentes e janela
+
+```css
+--btn-primary-bg
+--btn-primary-text
+--btn-primary-hover
+--input-bg
+--input-border
+--input-focus-ring
+--menu-bg
+--menu-border
+--menu-shadow
+--menu-hover
+--modal-bg
+--modal-border
+--modal-shadow
+--tooltip-bg
+--tooltip-text
+--sidebar-bg
+--sidebar-border
+--sidebar-tree-guide
+--settings-group-bg
+--settings-group-border
+--settings-group-divider
+--settings-group-radius
+--settings-row-height
+--settings-row-inset
+--settings-row-inset-icon
+--settings-row-icon
+--tab-bg
+--tab-active-bg
+--tab-accent
+--statusbar-bg
+--statusbar-border
+--scrollbar-thumb
+--scrollbar-hover
+--scrollbar-track
+--scrollbar-width
+--scrollbar-radius
+--shadow-raised
+--shadow-floating
+--shadow-floating-pill
+--shadow-primary
+--shadow-overlay
+--surface-raised
+--surface-raised-hover
+--hairline
+--fill-quiet
+--fill-quiet-strong
+--fill-selected
+--button-height-xs
+--button-height-sm
+--button-height-md
+--button-height-lg
+--control-height-sm
+--control-height-md
+--control-height-lg
+--input-height-md
+--row-height
+--row-radius
+--workspace-card-radius
+--workspace-card-shadow
+--titlebar-height
+--radius
+```
+
+Regras com `::-webkit-scrollbar` não têm efeito. Use as variáveis da barra de rolagem.
+
+## Cores de estado
+
+```css
+--status-error
+--error-bg
+--status-error-foreground
+--status-error-border
+--status-error-on-solid
+--status-success
+--success-bg
+--status-success-foreground
+--status-success-border
+--status-success-on-solid
+--status-warning
+--warning-bg
+--status-warning-foreground
+--status-warning-border
+--status-warning-on-solid
+--destructive
+--destructive-foreground
+```
+
+## Editor, código e Markdown
+
+```css
+--syntax-keyword
+--syntax-string
+--syntax-comment
+--syntax-number
+--syntax-function
+--syntax-type
+--syntax-operator
+--syntax-property
+--syntax-heading
+--syntax-meta
+--caret-color
+--editor-selection-bg
+--editor-search-match-bg
+--editor-search-match-active-bg
+--markdown-content-width
+--markdown-content-gutter
+--markdown-block-radius
+--markdown-block-spacing
+--markdown-code-font-family
+--markdown-code-font-size
+--markdown-inline-code-color
+--markdown-link-mark-color
+--markdown-highlight-color
+--markdown-code-padding-inline
+--markdown-code-padding-block
+--markdown-callout-padding-block
+--markdown-callout-padding-inline-start
+--markdown-callout-padding-inline-end
+```
+
+## Títulos e tags
+
+```css
+--heading-font-weight
+--normal-weight
+--inline-title-margin-bottom
+--h1-font-size
+--h2-font-size
+--h3-font-size
+--h4-font-size
+--h5-font-size
+--h6-font-size
+--h1-color
+--h2-color
+--h3-color
+--h4-color
+--h5-color
+--h6-color
+--tag-bg
+--tag-active-bg
+--tag-text
+--tag-active-text
+--tag-font-size
+--tag-font-weight
+--tag-border-radius
+--tag-padding
+```

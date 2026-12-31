@@ -1,0 +1,164 @@
+{
+	"$schema": "https://mintlify.com/docs.json",
+	"theme": "mint",
+	"version": 2,
+	"name": "Pitaya",
+	"description": "Documentation of Pitaya, a local-first Markdown workspace.",
+	"colors": {
+		"primary": "#a93a58",
+		"light": "#ef7f97",
+		"dark": "#a93a58"
+	},
+	"favicon": "/logo/icon.svg",
+	"logo": {
+		"light": "/logo/light.svg",
+		"dark": "/logo/dark.svg"
+	},
+	"fonts": {
+		"family": "Inter"
+	},
+	"background": {
+		"color": {
+			"light": "#fbfaf7",
+			"dark": "#1b1a18"
+		}
+	},
+	"navigation": {
+		"languages": [
+			{
+				"language": "en",
+				"groups": [
+					{
+						"group": "Get started",
+						"pages": ["get-started/welcome", "get-started/quickstart"]
+					},
+					{
+						"group": "Workspace",
+						"pages": [
+							"workspace/interface",
+							"workspace/navigation",
+							"workspace/organizing",
+							"workspace/markdown",
+							"workspace/databases",
+							"workspace/local-markdown",
+							"workspace/vault-folder"
+						]
+					},
+					{
+						"group": "Sync",
+						"pages": ["sync/overview", "sync/settings"]
+					},
+					{
+						"group": "Plugins",
+						"pages": [
+							"plugins/overview",
+							"plugins/getting-started",
+							"plugins/manifest-and-capabilities",
+							"plugins/lifecycle-and-bundling",
+							"plugins/commands-and-hotkeys",
+							"plugins/vault-editor-workspace",
+							"plugins/markdown-and-properties",
+							"plugins/views-settings-and-ui",
+							"plugins/storage-bookmarks-notifications",
+							"plugins/publishing-and-review"
+						]
+					},
+					{
+						"group": "Themes",
+						"pages": [
+							"themes/overview",
+							"themes/getting-started",
+							"themes/manifest",
+							"themes/css-variables",
+							"themes/stable-hooks-and-selectors",
+							"themes/markdown-and-callouts",
+							"themes/light-dark-and-system",
+							"themes/options",
+							"themes/fonts",
+							"themes/icons",
+							"themes/background-pictures",
+							"themes/best-practices",
+							"themes/publishing-and-review"
+						]
+					},
+					{
+						"group": "Developer tools",
+						"pages": ["developers/cli"]
+					}
+				]
+			},
+			{
+				"language": "pt-BR",
+				"groups": [
+					{
+						"group": "Comece aqui",
+						"pages": ["pt/get-started/welcome", "pt/get-started/quickstart"]
+					},
+					{
+						"group": "Espaço de trabalho",
+						"pages": [
+							"pt/workspace/interface",
+							"pt/workspace/navigation",
+							"pt/workspace/organizing",
+							"pt/workspace/markdown",
+							"pt/workspace/databases",
+							"pt/workspace/local-markdown",
+							"pt/workspace/vault-folder"
+						]
+					},
+					{
+						"group": "Sincronização",
+						"pages": ["pt/sync/overview", "pt/sync/settings"]
+					},
+					{
+						"group": "Plugins",
+						"pages": [
+							"pt/plugins/overview",
+							"pt/plugins/getting-started",
+							"pt/plugins/manifest-and-capabilities",
+							"pt/plugins/lifecycle-and-bundling",
+							"pt/plugins/commands-and-hotkeys",
+							"pt/plugins/vault-editor-workspace",
+							"pt/plugins/markdown-and-properties",
+							"pt/plugins/views-settings-and-ui",
+							"pt/plugins/storage-bookmarks-notifications",
+							"pt/plugins/publishing-and-review"
+						]
+					},
+					{
+						"group": "Temas",
+						"pages": [
+							"pt/themes/overview",
+							"pt/themes/getting-started",
+							"pt/themes/manifest",
+							"pt/themes/css-variables",
+							"pt/themes/stable-hooks-and-selectors",
+							"pt/themes/markdown-and-callouts",
+							"pt/themes/light-dark-and-system",
+							"pt/themes/options",
+							"pt/themes/fonts",
+							"pt/themes/icons",
+							"pt/themes/background-pictures",
+							"pt/themes/best-practices",
+							"pt/themes/publishing-and-review"
+						]
+					},
+					{
+						"group": "Ferramentas",
+						"pages": ["pt/developers/cli"]
+					}
+				]
+			}
+		]
+	},
+	"redirects": [
+		{
+			"source": "/",
+			"destination": "/get-started/welcome"
+		},
+		{
+			"source": "/pt",
+			"destination": "/pt/get-started/welcome"
+		}
+	]
+}

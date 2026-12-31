@@ -1,0 +1,226 @@
+---
+title: Seletores estáveis
+description: Use as classes do body e os seletores documentados quando as variáveis do tema não bastam.
+---
+
+Prefira as variáveis de CSS. Quando elas não bastam, use os seletores estáveis que o Pitaya oferece aos temas.
+
+## Raiz do tema
+
+Limite cada variante à classe dela no `body`:
+
+```css
+body.theme-warm-notes-light {
+	color-scheme: light;
+	--bg-primary: #fbfaf6;
+}
+
+body.theme-warm-notes-dark {
+	color-scheme: dark;
+	--bg-primary: #201f1d;
+}
+```
+
+Use `body[data-theme-scheme="dark"]` e `body[data-theme-scheme="light"]` quando uma regra deve acompanhar o modo em uso, e não uma família de temas.
+
+## Markdown
+
+Use `.markdown-surface` para o Markdown, na leitura e no editor:
+
+```css
+body.theme-warm-notes-light .markdown-surface blockquote {
+	border-left-color: var(--accent);
+}
+```
+
+Os arquivos `styles.css` de plugins também valem só dentro de `.markdown-surface`, mas um tema pode dar estilo ao resto do app.
+
+`.reading-view-content` contém os blocos dentro de `.markdown-surface`:
+
+```css
+body.theme-warm-notes-light .reading-view-content :where(code):not(pre code) {
+	border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+}
+```
+
+No computador, o editor e o modo de leitura desenham os mesmos blocos, então uma regra para `.reading-view-content` muda os dois.
+
+O app desenha as listas linha por linha. Uma regra para `li` define o texto, o fundo e o espaço acima do item (`padding-top` ou `margin-top`); `ul` e `ol` definem o texto e o fundo. As bordas, os cantos e os outros espaços delas não têm efeito. As linhas de tabelas aceitam o texto, o fundo e a cor da linha abaixo delas.
+
+### Tarefas, callouts e notas incorporadas
+
+- `.task-checkbox`: a caixa de uma tarefa, com `data-state="unchecked"` ou `data-state="checked"`. Aceita o fundo, a borda e os cantos. `color` é a cor da marca.
+- `.callout`: a caixa em volta de um callout. Aceita o fundo, os cantos, o espaço interno e uma borda à esquerda, onde `currentcolor` é a cor do tipo. Um fundo aqui substitui o de todos os tipos. Para mudar um só, defina `--callout-<tipo>-color` e `--callout-<tipo>-bg`.
+- `.callout-title`: o título dele.
+- `.note-embed`: o que representa outra nota incorporada ao texto.
+
+```css
+body.theme-warm-notes-light .task-checkbox {
+	border-radius: 50%;
+}
+
+body.theme-warm-notes-light .callout {
+	border-left: 3px solid currentcolor;
+}
+```
+
+## Notas
+
+Estes seletores dão estilo ao que fica em volta do texto de uma nota:
+
+- `.note-header-title`: o título acima da nota. A altura segue o tamanho da fonte.
+- `.note-properties-card`: o cartão que lista as propriedades.
+- `.note-property-name` e `.note-property-value`: uma propriedade nesse cartão.
+- `.note-property-tag-chip`: uma tag dentro do cartão.
+
+## Botões
+
+Todo botão tem `[data-slot="button"]` e a variante em `data-variant`:
+
+- `[data-slot="button"][data-variant="default"]`: a ação principal.
+- `[data-slot="button"][data-variant="secondary"]`
+- `[data-slot="button"][data-variant="outline"]`
+- `[data-slot="button"][data-variant="ghost"]`
+- `[data-slot="button"][data-variant="destructive"]`
+
+```css
+body.theme-warm-notes-light [data-slot="button"][data-variant="default"] {
+	border-radius: 6px;
+}
+```
+
+Botões que só têm um ícone também são `.icon-button`, em qualquer variante. Uma regra para `.icon-button` vem depois da regra da variante.
+
+## Campos, chaves e controles deslizantes
+
+- `[data-slot="input"]`: um campo de uma linha de texto.
+- `[data-slot="switch"]`, com `data-state="unchecked"` ou `data-state="checked"`, e `[data-slot="switch-thumb"]`, a parte que se move.
+- `[data-slot="slider-track"]`, `[data-slot="slider-range"]`, a parte da trilha antes do valor, e `[data-slot="slider-thumb"]`.
+
+Chaves e controles deslizantes mantêm o tamanho e não têm espaço interno para mudar.
+
+## Listas de resultados
+
+- `[data-slot="command-item"]`: uma linha da paleta de comandos, da busca rápida e das sugestões durante a escrita.
+- `.search-result`: uma linha da busca em todas as notas.
+
+As duas têm `aria-selected="true"` ou `aria-selected="false"`. A linha selecionada sempre se distingue das outras: quando um tema dá a mesma aparência a ambas, a selecionada ganha outro fundo.
+
+```css
+body.theme-warm-notes-light [data-slot="command-item"][aria-selected="true"] {
+	background: var(--accent-subtle);
+}
+```
+
+## Configurações
+
+- `.settings-window`: a janela de configurações.
+- `.settings-sidebar`: a lista de páginas dela.
+- `.settings-section`: um grupo de configurações.
+
+As pessoas precisam conseguir ler as configurações para escolher outro tema. Nesses três seletores e em `[data-slot="input"]`, um fundo sem contraste de 3 para 1 com `--text-primary` não tem efeito, e uma cor de texto sem esse contraste com o fundo também não. A cor de texto de `.settings-window` também precisa dele na barra lateral e nas seções que não definem cor de texto. Uma sombra só aparece em volta de um fundo opaco, e nunca por dentro.
+
+## Ponteiro e teclado
+
+Estes também aceitam `:hover`:
+
+- links, `.markdown-tag`, `.cm-tag` e `tbody tr`. Neles, muda a cor, o fundo e, em links e tags, o sublinhado. O tamanho do texto não muda.
+- `.task-checkbox`, em que muda o fundo e a cor da borda, e `.note-embed`
+- `.note-property-name` e `.note-property-value`
+- `[data-slot="switch"]` e as partes de um controle deslizante, em que apontar para uma vale para todas
+- `[data-slot="input"]`, que também aceita `:focus`. A cor do texto é a mesma em todos os estados.
+- botões, `.icon-button`, `.tab-trigger`, `.file-tree-item`, `[data-slot="command-item"]`, `.search-result` e os botões entre os `.statusbar-item`. Estes também aceitam `:focus` e `:active`.
+
+```css
+body.theme-warm-notes-light .markdown-surface a:hover {
+	color: var(--link-hover);
+}
+
+body.theme-warm-notes-light .markdown-surface tbody tr:hover {
+	background: var(--bg-hover);
+}
+```
+
+Uma linha em volta do elemento mostra onde está o teclado. A cor dela é `--border-focus`, ou preto ou branco onde essa cor não aparece. Em um gradiente que esconde cada uma delas em algum ponto, ela é uma linha branca com uma preta por dentro. Um tema não pode tirar essa linha.
+
+## Gradientes
+
+No computador, os seletores acima podem ter como fundo um gradiente entre duas cores:
+
+```css
+body.theme-warm-notes-dark .app-sidebar {
+	background: linear-gradient(to bottom, #2a2530, #1b1a20);
+}
+```
+
+- O ângulo pode ser qualquer um. Um gradiente para um canto é desenhado a 45 graus dos lados.
+- Mais de duas paradas só têm efeito quando duas dariam o mesmo resultado, como `white, #808080, black`. As posições são porcentagens.
+- O gradiente preenche o elemento. Com um `background-size` que não o preenche, ou com `background-clip: text`, ele não tem efeito.
+- `blockquote`, `pre` e `.callout` são desenhados um parágrafo depois do outro, então os gradientes deles vão `to right` ou `to left`.
+- O texto dentro de um parágrafo, listas, tabelas, `hr`, `.callout-title` e `.task-checkbox` têm uma cor só.
+- No Linux, as cores entre as duas ficam mais escuras do que no macOS e no Windows. Isso aparece quando uma é bem mais clara do que a outra.
+- Nas configurações, `--text-primary` precisa do contraste de 3 para 1 em todas as cores do gradiente.
+
+Gradientes radiais, cônicos e repetidos, e vários fundos em um elemento, não têm efeito. Vale então a declaração anterior, e por isso uma cor pode vir antes:
+
+```css
+body.theme-warm-notes-dark .tab-bar {
+	background: #2a2530;
+	background: radial-gradient(#2a2530, #1b1a20);
+}
+```
+
+Alguns desses lugares podem ter uma imagem: veja [Imagens de fundo](/pt/themes/background-pictures).
+
+## Menus e diálogos
+
+Os seletores estáveis são:
+
+- `[data-popup-surface]`
+- `[data-command-surface]`
+- `[data-slot="dialog-content"]`
+- `[data-slot="alert-dialog-content"]`
+- `[data-slot="dropdown-menu-content"]`
+- `[data-slot="context-menu-content"]`
+- `[data-slot="select-content"]`
+- `[data-slot="popover-content"]`
+- `[data-slot="hover-card-content"]`: o app para computador ainda não tem esse cartão.
+
+No macOS e no Windows, o app abre os menus e alertas do sistema. Ali, `alert-dialog-content`, `dropdown-menu-content`, `context-menu-content` e `select-content` não têm efeito, e o Pitaya avisa no log sobre regras que não dão estilo a mais nada.
+
+Exemplo:
+
+```css
+body.theme-warm-notes-light [data-popup-surface] {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent),
+		0 18px 48px color-mix(in srgb, black 12%, transparent);
+}
+```
+
+## Estrutura do app
+
+Use estes seletores com moderação:
+
+- `.app-shell`
+- `.app-titlebar`
+- `.app-content`
+- `.app-sidebar`: a barra lateral esquerda
+- `.app-ribbon`: os botões das telas na barra lateral esquerda
+- `.app-right-sidebar`: a barra lateral direita
+- `.app-main`
+- `.tab-bar`
+- `.tab-trigger`
+- `.statusbar-item`
+- `.file-tree-item`, com `data-kind="file"` ou `data-kind="folder"`. O arquivo aberto também é `.active`.
+
+No computador, `.app-shell`, `.app-titlebar`, `.app-content`, `.app-sidebar` e `.app-main` ficam sempre visíveis, para que as pessoas cheguem às configurações e escolham outro tema. `display`, `visibility`, `opacity`, tamanho e margens deles não têm efeito, o espaço interno para em 48 pixels e a borda em 12. O mesmo vale para `.app-ribbon`, `.app-right-sidebar`, `.icon-button`, as configurações, campos, chaves e controles deslizantes, `select-content`, `dropdown-menu-content` e os botões secundários que abrem um menu de escolhas. No macOS, o sistema desenha a barra de título.
+
+Esses seletores são mais fortes do que as variáveis. Guarde-os para detalhes que as variáveis não conseguem expressar.
+
+## Evite
+
+- Nomes de classes internas geradas.
+- Seletores que dependem da ordem de filhos em muitos níveis.
+- Regras globais como `* { ... }`.
+- `!important`, a não ser que a intenção seja mesmo passar por cima das escolhas da pessoa.
+- Seletores dos temas que vêm com o app, como `.theme-ink`.

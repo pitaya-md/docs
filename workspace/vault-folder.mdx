@@ -1,0 +1,59 @@
+---
+title: The .pitaya Folder
+description: What Pitaya keeps in the hidden .pitaya folder of each vault, what syncs, and what is safe to delete.
+---
+
+Your notes are plain files in the vault folder. Pitaya keeps its own state in a hidden `.pitaya` folder at the vault root, so other editors and file managers ignore it.
+
+## Layout
+
+```text
+.pitaya/
+  vault.json            # vault identity: id, name, creation date
+  local.json            # this device only: tag colors, search history, enabled plugins, panel state
+  sync.json             # this device only: sync link and sync choices
+  app.json              # vault settings (appearance, editor, files, ...)
+  hotkeys.json          # custom shortcuts
+  workspace.json        # open tabs, splits, and sidebar layout
+  bookmarks.json        # pinned notes
+  schema/properties.json
+  inbox.md              # task inbox
+  comments/             # one file per note with comment threads
+  templates/            # note templates
+  plugins/              # community plugins installed in this vault
+  themes/               # community themes installed in this vault
+  plugin-data/          # what plugins keep on this device
+  memory/               # what agents remember, changed, and suggest
+  agent/                # your conversations with Pip
+  history/              # earlier versions of notes, not encrypted
+  trash/                # deleted notes
+  recovered/            # texts saved after an interrupted write
+  sync.db               # sync engine state
+  cache/                # rebuildable indexes
+```
+
+`vault.json` identifies the vault. Do not edit it by hand: if it cannot be read, Pitaya refuses to open the vault instead of giving it a new identity.
+
+## What syncs
+
+| Always | When the matching option is on | Never |
+| --- | --- | --- |
+| `schema/properties.json` | `app.json` (Settings) | `vault.json` |
+| `inbox.md` | `hotkeys.json` (Keyboard Shortcuts) | `local.json` |
+| `comments/` | `workspace.json` (Open Tabs and Layout) | `sync.json` |
+| | `bookmarks.json` (Bookmarks) | `cache/`, `history/`, `sync.db` |
+| | | `plugins/`, `themes/`, `templates/`, `plugin-data/` |
+| | | `agent/`, `trash/`, `recovered/` |
+
+The options are in **Settings > Sync > What Syncs**. Plugins and themes do not sync: install them on each computer. See [Sync settings](/sync/settings).
+
+## Safe to delete
+
+`cache/` only holds indexes Pitaya can rebuild: search, tags, links, tasks, and database rows. Delete it while Pitaya is closed, and the next open rebuilds it. That takes longer on large vaults.
+
+Deleting `history/` removes the earlier versions that this computer keeps. Deleting `trash/` or `recovered/` removes texts that nothing else has. Deleting `plugin-data/` removes what plugins stored, and they cannot make it again. Deleting `sync.db` makes the next sync compare every file again.
+
+## Related
+
+- [Local Markdown](/workspace/local-markdown)
+- [Sync Settings](/sync/settings)

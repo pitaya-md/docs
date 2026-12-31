@@ -1,0 +1,76 @@
+---
+title: Manifesto do tema
+description: Defina a família do tema, os dados que aparecem para as pessoas e os caminhos das folhas de estilo.
+---
+
+Todo tema da comunidade precisa de um `manifest.json` na raiz. `pitaya create <nome> --theme` cria um, e `pitaya check` o valida.
+
+## Formato
+
+```json
+{
+	"id": "warm-notes",
+	"name": "warm-notes",
+	"displayName": "Warm Notes",
+	"description": "Warm paper by day, embers by night.",
+	"author": "Your Name",
+	"authorUrl": "https://example.com",
+	"version": "0.1.0",
+	"minAppVersion": "0.1.0",
+	"colorschemes": {
+		"light": "light.css",
+		"dark": "dark.css"
+	}
+}
+```
+
+| Campo | Obrigatório | Observações |
+| --- | --- | --- |
+| `id` | Sim | Id de instalação do tema. A entrada no Marketplace precisa ter o mesmo id. |
+| `name` | Sim | Nome da família. Precisa ser igual a `id` e seguir `^[a-z0-9][a-z0-9-]*$`. |
+| `displayName` | Sim | Nome que as pessoas veem. |
+| `description` | Não | Um texto curto para o Marketplace. `pitaya check` avisa quando ele falta. |
+| `author` | Sim | Aparece nas telas de temas e no Marketplace. |
+| `authorUrl` | Não | Endereço válido da pessoa ou da organização. |
+| `version` | Sim | `MAJOR.MINOR.PATCH` simples. Sufixos de pré-lançamento atrapalham a busca por atualizações. |
+| `minAppVersion` | Não | Versão mínima do Pitaya que o tema espera. |
+| `colorschemes.light` | Sim | Caminho relativo seguro do CSS claro. |
+| `colorschemes.dark` | Sim | Caminho relativo seguro do CSS escuro. |
+| `screenshots` | Não | Até seis endereços `https` de imagens para o Marketplace. |
+| `options` | Não | O que as pessoas podem ajustar. Veja [Opções do tema](/pt/themes/options). |
+
+## Caminhos seguros
+
+Os caminhos das folhas de estilo são relativos à pasta do tema. O Pitaya recusa:
+
+- Caminhos vazios.
+- Caminhos absolutos.
+- Caminhos do Windows com letra de unidade.
+- Caminhos com `..`.
+
+Bom:
+
+```json
+{ "light": "light.css", "dark": "schemes/dark.css" }
+```
+
+Ruim:
+
+```json
+{ "light": "../light.css", "dark": "/tmp/dark.css" }
+```
+
+## Nomes do tema no app
+
+Para um manifesto com `"name": "warm-notes"`, o Pitaya registra:
+
+- `warm-notes-light`
+- `warm-notes-dark`
+
+O tema ligado aparece no `body` assim:
+
+```html
+<body class="theme-warm-notes-light" data-theme-scheme="light">
+```
+
+Escreva os seletores com essas classes do `body`.

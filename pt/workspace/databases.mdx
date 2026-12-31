@@ -1,0 +1,52 @@
+---
+title: Bancos de dados
+description: Transforme uma pasta de notas em tabela, quadro, calendário ou galeria, com cada linha ainda em um arquivo Markdown.
+---
+
+No Pitaya, um banco de dados é uma pasta. Cada nota que está direto na pasta é uma linha, e as propriedades da nota são as colunas. Nada vai para outro formato: apague as configurações do banco e você continua com a mesma pasta de notas.
+
+## Como criar
+
+- **New Database…**, no menu File e na paleta de comandos, pede um nome, uma pasta e um ponto de partida: vazio, projetos, reuniões, lista de leitura ou contatos.
+- **Turn Folder into Database** transforma em linhas as notas de uma pasta que você já tem.
+
+## Como fica guardado
+
+As configurações ficam em uma nota com o nome da pasta, na propriedade `database`:
+
+```text
+Reuniões/
+  Reuniões.md          # configurações do banco e uma descrição opcional
+  Conversa semanal.md  # linha
+  Revisão de design.md # linha
+```
+
+Na lista de notas, o banco é um item que abre as telas dele, e as linhas só aparecem lá dentro. Notas em subpastas não são linhas. **Open Settings as Note**, no menu do banco, mostra a nota de configurações.
+
+## Telas
+
+Cada banco tem uma ou mais telas:
+
+| Tela | Melhor para |
+| --- | --- |
+| Table | Ordenar, filtrar e editar propriedades em uma tabela |
+| Board | Linhas em colunas, por uma propriedade de seleção |
+| Calendar | Linhas com uma propriedade de data |
+| Gallery | Linhas como cartões |
+
+Cada tela guarda os próprios filtros, ordem e grupos. Clique em uma linha para ler e editar a nota ao lado da tela.
+
+O banco abre na primeira tela. Para escolher outra, abra o menu ao lado do nome da tela e selecione **Open by Default**. **Delete View…**, no mesmo menu, remove uma tela de que você não precisa. As notas ficam, e o banco sempre mantém pelo menos uma tela.
+
+## Como desfazer
+
+**Remove Database Views…** transforma o banco em uma pasta comum de novo. As notas e as propriedades ficam.
+
+## Sincronização e outros editores
+
+As linhas são notas comuns, então sincronizam, aparecem na busca e recebem links como qualquer outra. Outros editores de Markdown veem uma pasta de notas com propriedades no início.
+
+## Veja também
+
+- [Como organizar as notas](/pt/workspace/organizing)
+- [A pasta .pitaya](/pt/workspace/vault-folder)

@@ -1,0 +1,78 @@
+---
+title: Manifesto e permissões
+description: Defina a identidade do plugin, o caminho do pacote e as permissões que ele usa.
+---
+
+Todo plugin da comunidade tem um `manifest.json` na raiz. A entrada do plugin o importa e o passa para `definePlugin`, então o Pitaya e o pacote sempre concordam sobre o id.
+
+## Formato do manifesto
+
+```json
+{
+	"id": "example-plugin",
+	"name": "Example Plugin",
+	"version": "0.1.0",
+	"minAppVersion": "0.1.0",
+	"author": "Your Name",
+	"authorUrl": "https://example.com",
+	"description": "Adds a sample command and sidebar view.",
+	"icon": "puzzle",
+	"main": "dist/index.js",
+	"permissions": ["vault:read", "workspace:tabs"]
+}
+```
+
+```ts
+import { definePlugin, type PluginManifest } from "@pitaya.md/api"
+import manifest from "../manifest.json"
+
+export default definePlugin({
+	manifest: manifest as PluginManifest,
+})
+```
+
+| Campo | Obrigatório | Observações |
+| --- | --- | --- |
+| `id` | Sim | Id estável e único no cofre. Precisa ser igual no pacote e no Marketplace. |
+| `name` | Sim | Nome que as pessoas veem; também dá título à página de configurações do plugin. |
+| `version` | Sim | `MAJOR.MINOR.PATCH` simples. Sufixos de pré-lançamento atrapalham a busca por atualizações. |
+| `minAppVersion` | Sim | Versão mínima do Pitaya que o plugin espera. |
+| `author` | Sim | Aparece nas telas de plugins e no Marketplace. |
+| `authorUrl` | Não | Endereço público da pessoa ou da organização. |
+| `description` | Sim | Resumo curto para a instalação e a revisão. |
+| `icon` | Sim | Nome de um ícone do Lucide. O Pitaya desenha o ícone do próprio conjunto que o representa. |
+| `main` | Sim | Caminho relativo seguro do pacote, em geral `dist/index.js`. |
+| `permissions` | Não | APIs que o plugin chama. Valores desconhecidos impedem o carregamento. |
+
+Quando você empacota uma versão, a CLI copia `permissions` para um campo `capabilities` do `manifest.json` publicado. Não mantenha esse campo à mão.
+
+## Contribuições
+
+Comandos, telas, itens da barra lateral e da barra de status, itens de menus de contexto, configurações, callouts e tipos de propriedade são autorizados quando você os declara em `contributes`. O que lê o texto das notas (as regras de Markdown `inline` e `semantic` e as dobras de texto) também precisa de `vault:read`. As capacidades do plugin vêm dessa declaração.
+
+## Permissões
+
+`PLUGIN_PERMISSIONS` lista todos os valores. Uma chamada sem a permissão gera um erro. Nas notificações, ela devolve `{ delivered: false, reason: "missing-capability" }`.
+
+| Permissão | O que libera |
+| --- | --- |
+| `vault:read` | Leituras e listagens de `ctx.vault`, `exists` e `ctx.metadata`. |
+| `vault:write` | `ctx.vault.writeFile`. |
+| `vault:delete` | `ctx.vault.deleteFile`. |
+| `vault:watch` | `ctx.vault.onFileEvent`. |
+| `editor:read` | Caminho e conteúdo do arquivo ativo. |
+| `editor:write` | `insertAtCursor` e `replaceSelection`. |
+| `workspace:tabs` | Abrir arquivos, telas do plugin e abas temporárias de Markdown; ler os arquivos abertos. |
+| `theme:read` | Nome do tema ativo e aviso quando ele muda. |
+| `bookmarks:read` | Listar e consultar notas fixadas e saber quando mudam. |
+| `bookmarks:write` | Fixar, soltar e alternar notas. |
+| `data` | Arquivos de dados do próprio plugin. |
+| `notifications` | Notificações do sistema e `ctx.ui.showNotice`. |
+| `plugins:read` | Os ids dos outros plugins ligados. Não as configurações, os dados nem os segredos deles. |
+| `workers` | `Worker`: o código do próprio plugin em até oito threads a mais, com as mesmas permissões e nenhuma extra. |
+
+## Boas práticas
+
+- Peça o menor conjunto de permissões de que você precisa; as pessoas veem a lista.
+- Não chame APIs por precaução ignorando a falta de permissão. Declare a permissão ou remova o recurso.
+- Use ids locais para comandos, telas, configurações e itens de menu. O Pitaya acrescenta um prefixo onde o id precisa ser único.

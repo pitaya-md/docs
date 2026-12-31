@@ -1,0 +1,57 @@
+---
+title: Modos claro, escuro e do sistema
+description: Ligue as duas folhas de estilo do tema às configurações de aparência e ao modo em uso.
+---
+
+Um tema tem uma folha de estilo clara e outra escura. O Pitaya escolhe entre elas pelas configurações de aparência e, no modo do sistema, pelo que o computador usa.
+
+## Classes no app
+
+Para um manifesto com o nome `warm-notes`, o Pitaya aplica:
+
+```html
+<body class="theme-warm-notes-light" data-theme-scheme="light">
+```
+
+ou:
+
+```html
+<body class="theme-warm-notes-dark" data-theme-scheme="dark">
+```
+
+Escreva as variáveis de cada variante dentro da classe dela.
+
+## Seletores do modo
+
+Use `data-theme-scheme` para regras que acompanham o modo em uso:
+
+```css
+body[data-theme-scheme="dark"] .markdown-surface blockquote {
+	color: var(--text-secondary);
+}
+```
+
+Não use seletores dos temas que vêm com o app, como `.theme-ink` ou `.theme-paper`.
+
+## Esquema de cores
+
+Defina o esquema de cores em cada arquivo:
+
+```css
+body.theme-warm-notes-light {
+	color-scheme: light;
+}
+
+body.theme-warm-notes-dark {
+	color-scheme: dark;
+}
+```
+
+Isso diz para qual aparência o arquivo serve.
+
+## Como manter o par
+
+- Use os mesmos nomes de variáveis em `light.css` e `dark.css`.
+- Teste menus, configurações, seleção de texto, resultados de busca, callouts e blocos de código nas duas variantes.
+- Mantenha os fundos escuros neutros o bastante para que as cores do código e do destaque continuem legíveis.
+- Recalcule as cores do texto pelo contraste, em vez de repetir no modo escuro as do claro.

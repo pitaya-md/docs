@@ -1,0 +1,33 @@
+---
+title: Local Markdown
+description: Pitaya keeps Markdown files on disk as the source of truth, so notes stay readable with or without the app.
+---
+
+Pitaya treats the folder on your computer as the durable workspace. The app adds navigation, search, preview, and extension surfaces around the files instead of replacing them.
+
+## Source of truth
+
+The file on disk is the canonical note. You can open it in another editor, back it up, version it with Git, or move it into another folder without asking Pitaya for an export.
+
+```md
+# Research note
+
+Tags: #writing #local-first
+
+The note is still text. Pitaya adds the workspace around it.
+```
+
+## Markdown compatibility
+
+Pitaya reads the common Markdown of technical notes: headings, lists, links, tables, code blocks, task lists, callouts, tags, highlights, formulas, diagrams, and `[[links]]` between notes. See [Markdown Syntax](/workspace/markdown) for the details.
+
+Pitaya keeps its own state in a hidden `.pitaya` folder next to your notes. See [The .pitaya Folder](/workspace/vault-folder).
+
+## Metadata stays inspectable
+
+Properties and tags are text in the note, so you can read them in any editor. Even the [icon of a note](/workspace/organizing#icons) is an ordinary property.
+
+## Related
+
+- [Organizing Notes](/workspace/organizing)
+- [The .pitaya Folder](/workspace/vault-folder)

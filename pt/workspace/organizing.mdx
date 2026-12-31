@@ -1,0 +1,47 @@
+---
+title: Como organizar as notas
+description: Use pastas, tags, notas fixadas, ícones e propriedades juntos, com o cofre sempre legível como arquivos.
+---
+
+No Pitaya, a organização vem em camadas. A pasta dá a forma geral, as tags ligam ideias, as notas fixadas deixam o trabalho ativo por perto e as propriedades registram estados simples.
+
+## Pastas
+
+Pastas são a estrutura que funciona em qualquer lugar. Use-as para áreas, projetos, arquivo morto e tudo que deve aparecer no sistema de arquivos.
+
+## Tags
+
+Tags ajudam quando uma nota pertence a mais de um contexto. Use `/` para criar níveis, como em `#projeto/pitaya`. A regra exata está em [Sintaxe do Markdown](/pt/workspace/markdown#tags).
+
+```md
+---
+status: rascunho
+area: produto
+---
+
+# Notas sobre a API de plugins
+
+#plugin #markdown #revisão
+```
+
+## Notas fixadas
+
+**Pin or Unpin Note**, na paleta de comandos ou no menu de uma nota, mantém a nota na seção **Pinned**, no alto da barra lateral esquerda. Fixe o que você precisa enquanto um projeto está ativo e solte depois.
+
+## Ícones
+
+Uma nota pode ter um emoji como ícone. Escolha **Add Icon** acima do título da nota ou execute **Change Icon…** na paleta de comandos. O ícone aparece acima do título, na lista de notas, na busca rápida e nos links para a nota.
+
+O Pitaya guarda o ícone na propriedade `icon`, então você também pode escrevê-lo à mão:
+
+```md
+---
+icon: 🌱
+---
+```
+
+Só um emoji conta como ícone. Qualquer outro texto em `icon` continua sendo uma propriedade comum.
+
+## Propriedades
+
+Propriedades facilitam a leitura de notas do mesmo tipo. Pressione `⌘;` para acrescentar uma. Mantenha-as simples, para que o arquivo diga a mesma coisa sem o app. Uma pasta de notas com as mesmas propriedades pode virar um [banco de dados](/pt/workspace/databases).

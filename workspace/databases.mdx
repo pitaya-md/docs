@@ -1,0 +1,52 @@
+---
+title: Databases
+description: Turn a folder of notes into a table, board, calendar, or gallery while every row stays a plain Markdown file.
+---
+
+A database in Pitaya is a folder. Each note directly inside the folder is a row, and the note's properties are the columns. Nothing moves into a separate format: delete the database settings and you are left with the same folder of notes.
+
+## Create one
+
+- **New Database…**, in the File menu and in the command palette, asks for a name, a folder, and a start: empty, projects, meetings, a reading list, or contacts.
+- **Turn Folder into Database** makes rows of the notes in a folder you already have.
+
+## How it is stored
+
+The settings live in a view note named after the folder, under the `database` property:
+
+```text
+Meetings/
+  Meetings.md        # view note: database settings and an optional description
+  Weekly sync.md     # row
+  Design review.md   # row
+```
+
+In the list of notes, a database is one item that opens it, and its rows show only inside it. Notes in subfolders are not rows. **Open Settings as Note** in the menu of the database shows the view note.
+
+## Views
+
+Each database has one or more views:
+
+| View | Best for |
+| --- | --- |
+| Table | Sorting, filtering, and editing properties in a grid |
+| Board | Rows in columns, by a select property |
+| Calendar | Rows with a date property |
+| Gallery | Rows as cards |
+
+Each view keeps its own filters, order, and groups. Click a row to read and edit its note beside the view.
+
+A database opens with its first view. To choose another one, open the menu beside the name of the view and select **Open by Default**. **Delete View…** in the same menu removes a view that you do not need. The notes stay, and a database always keeps at least one view.
+
+## Stop using it
+
+**Remove Database Views…** turns the database into an ordinary folder again. The notes and their properties stay.
+
+## Sync and other editors
+
+Rows are ordinary notes, so they sync, search, and link like any other note. Other Markdown editors see a folder of notes with frontmatter.
+
+## Related
+
+- [Organizing Notes](/workspace/organizing)
+- [The .pitaya Folder](/workspace/vault-folder)

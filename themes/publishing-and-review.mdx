@@ -1,0 +1,62 @@
+---
+title: Publishing and Review
+description: Pack a theme, publish it as a GitHub release, and ask for a listing in the Marketplace.
+---
+
+Pitaya installs a theme from the latest GitHub release of its repository. The Marketplace lists the repositories that were reviewed.
+
+## Release a version
+
+1. Run `pitaya check --strict` and fix what it finds.
+2. Set the new version in `manifest.json`, and in `package.json` when the theme has one. Use plain `MAJOR.MINOR.PATCH`, because suffixes such as `-beta` break the search for updates.
+3. Commit, create the tag `v<version>`, and push both.
+
+```bash
+git commit -am "Release 1.0.0"
+git tag v1.0.0
+git push origin HEAD v1.0.0
+```
+
+The release workflow that `pitaya create` made runs `pitaya pack` and publishes the GitHub release. It needs the CLI: see [Pitaya CLI](/developers/cli#create). You can also run `pitaya pack` yourself and attach the files of `dist/pitaya-build/assets` to a release.
+
+## Release assets
+
+```text
+manifest.json
+light.css
+dark.css
+```
+
+A theme with [fonts](/themes/fonts), [icons](/themes/icons), or [pictures](/themes/background-pictures) also needs every file that its CSS names, and `pitaya pack` adds them. Release assets have no folders, so `fonts/warm.ttf` is the asset `warm.ttf`, and each file needs a name of its own.
+
+For each stylesheet, Pitaya looks for the path in `colorschemes`, then for the file name alone, then for `light.css` or `dark.css`.
+
+## Ask for a listing
+
+The Marketplace reads a public registry, and you ask for a listing with a pull request there. The registry is moving to its final address, which this page will name when it is open.
+
+An entry has `id`, `name`, `repo`, `author`, `description`, and optionally `authorUrl`, `coverImageUrl`, and `screenshots`. It has no version, so you change it only when one of those changes. Later releases reach people without another request.
+
+## What Pitaya checks when it installs
+
+- `manifest.json` is valid, its `id` is the one of the entry, and `name` equals `id`.
+- The paths of both stylesheets stay inside the folder of the theme.
+- Both stylesheets exist.
+
+Pitaya prepares the new version beside the old one. If anything fails, the old one stays.
+
+## After the listing
+
+- **Votes and downloads** show on the page of the theme. `pitaya status` shows them in the terminal.
+- **Automatic review** looks at new releases with the same rules as `pitaya check`.
+- **Verified** marks themes that maintainers looked at by hand.
+- A version that is taken back is not offered any more. Copies that people installed stay until they remove them.
+
+## Release checklist
+
+1. `pitaya check --strict` passes.
+2. The manifest has a `description`, and both stylesheets are there.
+3. Paths are relative and have no `..`.
+4. You tried the theme in light, dark, and system modes.
+5. You tried to remove the theme while it is on.
+6. The version is the same in `manifest.json` and the tag.

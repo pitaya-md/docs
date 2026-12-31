@@ -1,0 +1,102 @@
+---
+title: Opções do tema
+description: Deixe as pessoas ajustarem o seu tema com chaves, escolhas, cores e números.
+---
+
+Um tema pode oferecer opções. O Pitaya as mostra nas configurações, na página Appearance, enquanto o tema está ligado, e cada mudança vale na hora.
+
+## Declare as opções
+
+Liste-as em `manifest.json`:
+
+```json
+{
+	"options": [
+		{ "id": "wide-rows", "type": "toggle", "name": "Wide rows", "group": "Sidebar" },
+		{
+			"id": "headings",
+			"type": "select",
+			"name": "Headings",
+			"default": "plain",
+			"choices": [
+				{ "value": "plain", "name": "Plain" },
+				{ "value": "colorful", "name": "Colorful" }
+			]
+		},
+		{
+			"id": "surface",
+			"type": "color",
+			"name": "Surface",
+			"default": { "light": "#ffffff", "dark": "#1e1e2e" }
+		},
+		{
+			"id": "radius",
+			"type": "number",
+			"name": "Corner radius",
+			"default": 6,
+			"min": 0,
+			"max": 20,
+			"step": 1,
+			"unit": "px"
+		}
+	]
+}
+```
+
+Toda opção tem `id`, `type` e `name`. `description` e `group` são opcionais. As opções de um grupo ficam juntas, na ordem do manifesto.
+
+| Tipo | Campos |
+| --- | --- |
+| `toggle` | `default` é `true` ou `false`, e vale `false` quando falta. |
+| `select` | `choices`, cada uma com `value` e `name`, e o valor de `default`. |
+| `color` | `default` é uma cor, ou uma `light` e outra `dark`. |
+| `number` | `default`, `min` e `max`. `step` vale 1 quando falta. `unit` pode ser `px`, `em`, `rem` ou `%`. |
+
+Um `id` e o `value` de uma escolha só podem ter letras minúsculas, números e hífens, e não começam com hífen. Um tema pode ter no máximo 500 opções.
+
+O Pitaya ignora uma opção inválida, escreve o motivo no log e carrega o tema mesmo assim. Também ignora uma opção que repete um `id` ou uma classe de outra: um `select` chamado `a` com o valor `b-c` e outro chamado `a-b` com o valor `c` dariam, os dois, `option-a-b-c`.
+
+## Use-as no CSS
+
+O Pitaya põe as opções no `body`:
+
+| Tipo | No `body` |
+| --- | --- |
+| `toggle` | a classe `option-wide-rows` enquanto está ligada |
+| `select` | a classe da escolha atual, como `option-headings-colorful` |
+| `color`, `number` | as variáveis `--option-surface` e `--option-radius`, e as classes `option-surface` e `option-radius` enquanto a pessoa tem um valor próprio |
+
+```css
+body {
+	--bg-primary: var(--option-surface);
+}
+
+body.option-wide-rows .file-tree-item {
+	border-radius: var(--option-radius);
+}
+
+body.option-headings-colorful .markdown-surface h1,
+body.option-headings-colorful .markdown-surface h2 {
+	color: var(--accent);
+}
+```
+
+Use a classe de uma cor ou de um número para o que deve ficar como está até a pessoa mudar a opção:
+
+```css
+body.option-surface .app-ribbon {
+	background-color: var(--option-surface);
+}
+```
+
+Uma cor tem um valor para a aparência clara e outro para a escura. Escreva um valor de reserva, como `var(--option-surface, #ffffff)`, para versões antigas do Pitaya que não conhecem opções.
+
+O que um tema não pode fazer sem opções, ele também não pode fazer com elas: a janela, as configurações e a escolha do tema continuam visíveis, e o texto das configurações continua legível.
+
+## O que cada pessoa escolhe
+
+As escolhas ficam em `.pitaya/app.json` do cofre, por tema, e só guardam o que difere do padrão. Elas sincronizam com as outras configurações quando a pessoa liga isso.
+
+- Uma atualização do tema as mantém. Conserve o `id` de uma opção quando mudá-la. O Pitaya ignora uma escolha que a versão nova não aceita.
+- Remover o tema também as mantém, então instalá-lo de novo as traz de volta.
+- **Reset options**, na página Appearance, remove as do tema que está ligado.

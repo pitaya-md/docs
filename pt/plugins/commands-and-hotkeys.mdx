@@ -1,0 +1,46 @@
+---
+title: Comandos e atalhos
+description: Declare ações da paleta de comandos, atalhos padrão e nomes de comandos do Vim.
+---
+
+Comandos são declarados em `contributes.commands`. A mesma entrada alimenta a paleta de comandos, os atalhos configuráveis e a linha de comando do Vim.
+
+## Declare um comando
+
+```ts
+contributes: {
+	commands: [
+		{
+			id: "insert-date",
+			label: "Insert Date",
+			category: "Daily",
+			aliases: ["date"],
+			icon: "calendar",
+			defaultHotkey: "mod+shift+d",
+			run: (ctx) => ctx.editor.insertAtCursor(new Date().toISOString().slice(0, 10)),
+		},
+	],
+}
+```
+
+`run(ctx, payload)` recebe o contexto do plugin e um dado opcional, como o alvo de um menu. Omita `run` para que `commands[id]` venha de `load()`. A primeira execução ativa o plugin. O comando em si não precisa de permissão; as APIs que `run` chama precisam (`editor:write` no exemplo).
+
+## Ids de comandos
+
+Os ids são locais ao plugin. O Pitaya os registra como `<plugin-id>:<command-id>`, então `insert-date` pode existir em mais de um plugin. Dentro do plugin, o TypeScript conhece os ids: `ctx.commands.execute("insert-date")` compila, e um id desconhecido não.
+
+Itens da barra de status e de menus de contexto apontam para esses ids em `command`, em vez de guardar funções. Use ids estáveis, porque as pessoas podem dar atalhos próprios a eles.
+
+## Atalhos
+
+`defaultHotkey` é só o padrão; a pessoa pode trocá-lo em **Settings > Hotkeys**, e a escolha dela vence. Atalhos de plugins valem no app inteiro. Não crie um segundo sistema de atalhos no seu plugin.
+
+## Nomes do Vim
+
+Os nomes na linha de comando do Vim vêm dos `aliases`, dos rótulos e dos ids. Use apelidos curtos para comandos frequentes e evite nomes que já existem no Vim.
+
+## Execução
+
+- Mantenha `run` pequeno e leve o trabalho pesado para `load()`.
+- Em trabalhos longos, mostre o progresso em uma tela, em um item da barra de status, em uma notificação ou em uma aba de Markdown.
+- O Pitaya registra as promessas rejeitadas; não esconda erros.

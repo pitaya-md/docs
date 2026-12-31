@@ -1,0 +1,56 @@
+---
+title: Boas práticas para temas
+description: Mantenha o tema natural no app, legível, leve e respeitoso com as escolhas de cada pessoa.
+---
+
+Um bom tema parece parte do Pitaya e ainda tem voz própria.
+
+## Comece pelas variáveis
+
+Prefira variáveis como `--bg-primary`, `--text-primary`, `--accent`, `--modal-bg` e `--markdown-content-width` antes de escrever seletores de componentes.
+
+Variáveis sobrevivem melhor a mudanças da interface do que seletores profundos.
+
+## Mantenha o contraste
+
+- O texto deve ter contraste de pelo menos 4,5 para 1.
+- A linha que mostra o foco do teclado deve ter pelo menos 3 para 1 em relação ao que está em volta.
+- Teste os estados desativado, discreto, aviso, erro e selecionado.
+- Não use só a cor para indicar um estado importante.
+
+## Respeite as escolhas de cada pessoa
+
+As pessoas podem trocar as fontes, os tamanhos e a cor de destaque. Evite regras com `!important` que brigam com essas escolhas.
+
+## Mantenha o CSS leve
+
+- Evite seletores globais pesados.
+- `filter`, `backdrop-filter` e animações não têm efeito no app para computador.
+- Ponha as imagens em arquivos do tema, e não em endereços `data:`. Veja [Imagens de fundo](/pt/themes/background-pictures).
+
+## Limite o alcance
+
+Bom:
+
+```css
+body.theme-warm-notes-light [data-popup-surface] {
+	border-radius: 12px;
+}
+```
+
+Arriscado:
+
+```css
+div > div > div:nth-child(2) {
+	border-radius: 12px;
+}
+```
+
+## O que testar
+
+- Live Preview e modo de leitura.
+- Paleta de comandos, busca rápida, menus e diálogos.
+- A janela de configurações.
+- Lista de notas, abas, barra de status, notas fixadas, tags e propriedades.
+- Títulos, tabelas, blocos de código, links, callouts, tarefas e citações.
+- Os modos claro, escuro e do sistema.

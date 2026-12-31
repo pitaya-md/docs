@@ -1,0 +1,51 @@
+---
+title: Sobre a sincronização
+description: A sincronização é opcional. Você escolhe quem guarda a chave de cada cofre e pode hospedar o próprio servidor.
+---
+
+O Pitaya funciona sem conta. A sincronização mantém um cofre igual nos seus computadores e permite compartilhá-lo com outras pessoas. As notas continuam sendo os arquivos do seu disco; o servidor guarda uma cópia.
+
+## Escolha como o cofre é protegido
+
+Você escolhe isso quando começa a sincronizar um cofre:
+
+| | Standard | Private |
+| --- | --- | --- |
+| Quem pode ler as notas | Você, as pessoas com quem você compartilha e quem opera o servidor | Só você e as pessoas com quem você compartilha |
+| Se você esquecer a senha | Você escolhe outra e mantém o cofre | Você precisa da chave de recuperação |
+| Onde fica a chave | No servidor, para que ele possa abrir o cofre para você | Só nos seus aparelhos. O servidor guarda o que não consegue ler |
+
+Nos dois casos, as notas viajam por uma conexão criptografada. Em um cofre **Private**, elas também são criptografadas no seu aparelho antes de sair dele.
+
+<Warning>
+**Guarde a chave de recuperação de um cofre privado.** Sem a sua senha e sem a chave de recuperação, ninguém consegue abrir um cofre privado, nem nós.
+</Warning>
+
+Para mudar a proteção depois, o Pitaya cria um cofre novo no servidor e envia as notas outra vez.
+
+## Versões e conflitos
+
+**Version History…** mostra versões anteriores de uma nota e recupera uma delas. **Deleted Notes…** recupera uma nota apagada.
+
+Quando uma nota muda em dois computadores ao mesmo tempo, o Pitaya junta as mudanças. Se não consegue, ele guarda as duas versões, e **Resolve Sync Conflicts…** mostra ambas.
+
+## Acompanhe o que acontece
+
+A barra de status mostra o estado da sincronização. Estes comandos estão na paleta:
+
+- **Sync Now**
+- **Pause or Resume Sync**
+- **Sync Log…**
+
+## O seu próprio servidor
+
+Você pode operar o próprio servidor de sincronização. Escolha **Use my own server** quando abrir o Pitaya pela primeira vez, ou informe o endereço em **Settings > Sync > Own Server**. O seu servidor não precisa de um plano pago.
+
+## O que sincroniza
+
+As notas sincronizam, exceto as que você exclui. Configurações, abas e notas fixadas só sincronizam quando você liga essas opções. Veja [Configurações da sincronização](/pt/sync/settings).
+
+## Veja também
+
+- [Configurações da sincronização](/pt/sync/settings)
+- [Markdown local](/pt/workspace/local-markdown)

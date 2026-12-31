@@ -1,0 +1,72 @@
+---
+title: Fontes
+description: Inclua arquivos de fonte no seu tema.
+---
+
+Um tema pode trazer as próprias fontes, para ter a mesma aparência em qualquer computador. O app para computador as usa na interface e nas notas. Páginas exportadas e PDFs não.
+
+## Acrescente os arquivos
+
+Ponha as fontes na pasta do tema. Sugerimos `fonts/`:
+
+```text
+warm-notes/
+  manifest.json
+  light.css
+  dark.css
+  fonts/
+    warm-regular.ttf
+    warm-bold.ttf
+    warm-italic.ttf
+```
+
+Declare cada arquivo com `@font-face` em toda folha de estilo que o usa, e dê o nome da família em uma variável. O caminho começa na pasta da folha de estilo:
+
+```css
+@font-face {
+	font-family: "Warm";
+	src: url("fonts/warm-regular.ttf");
+}
+
+@font-face {
+	font-family: "Warm";
+	src: url("fonts/warm-bold.ttf");
+	font-weight: 700;
+}
+
+@font-face {
+	font-family: "Warm";
+	src: url("fonts/warm-italic.ttf");
+	font-style: italic;
+}
+
+body.theme-warm-notes-light {
+	--font-ui: "Warm", system-ui, sans-serif;
+	--font-editor: "Warm", system-ui, sans-serif;
+}
+```
+
+Termine sempre a lista com uma família genérica, como `system-ui` ou `monospace`.
+
+## O que funciona
+
+- **Formatos:** TrueType e OpenType, em arquivos `.ttf` e `.otf`. Converta antes os arquivos WOFF e WOFF2.
+- **Lugares:** arquivos dentro da pasta do tema. O Pitaya ignora fontes da internet, endereços `data:`, `local()` e arquivos fora do tema.
+- **Letras:** a fonte precisa ter todas de `a` a `z`, de `A` a `Z` e de `0` a `9`. O Pitaya ignora fontes de ícones e arquivos só com letras de outro alfabeto. Fontes divididas com `unicode-range` não funcionam: use um arquivo com todos os alfabetos de que você precisa.
+- **Tamanho:** até 32 MB por fonte, e até 64 arquivos com 64 MB no total por tema. Fique bem abaixo de 1 MB: as pessoas baixam as fontes a cada atualização, e um cofre mostra por um instante as fontes do computador enquanto abre e lê as grandes.
+
+Uma fonte que não segue essas regras fica de fora, e a próxima família da lista é usada.
+
+## Pesos e itálicos
+
+- Dê a uma fonte com muitos pesos o intervalo dela, como `font-weight: 100 900`. Isso funciona com contornos TrueType. O Pitaya usa os pesos 300, 400, 500, 600 e 700.
+- Sem um arquivo itálico, o Pitaya inclina as letras de uma fonte `.ttf`. Um itálico de verdade fica melhor.
+- Sem um arquivo negrito, o texto em negrito fica igual ao resto. Inclua sempre um, ou uma fonte com muitos pesos.
+
+## O que cada pessoa escolhe
+
+Uma fonte que a pessoa escolhe na página Appearance substitui a do tema. As suas fontes saem do app assim que outro tema é ligado, e dois temas podem usar o mesmo nome de família.
+
+## Licenças
+
+Você publica os arquivos de fonte junto com o tema. Confira se a licença permite isso e inclua o texto dela no repositório.

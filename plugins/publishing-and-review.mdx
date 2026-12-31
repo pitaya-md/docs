@@ -1,0 +1,61 @@
+---
+title: Publishing and Review
+description: Pack a plugin, publish it as a GitHub release, and ask for a listing in the Marketplace.
+---
+
+Pitaya installs a plugin from the latest GitHub release of its repository. The Marketplace lists the repositories that were reviewed.
+
+## Release a version
+
+1. Run `pitaya check --strict` and fix what it finds.
+2. Set the new version in `manifest.json` and in `package.json`. Use plain `MAJOR.MINOR.PATCH`, because suffixes such as `-beta` break the search for updates.
+3. Commit, create the tag `v<version>`, and push both.
+
+```bash
+git commit -am "Release 1.0.0"
+git tag v1.0.0
+git push origin HEAD v1.0.0
+```
+
+The release workflow that `pitaya create` made runs `pitaya pack` and publishes the GitHub release. It needs the CLI: see [Pitaya CLI](/developers/cli#create). You can also run `pitaya pack` yourself and attach the files of `dist/pitaya-build/assets` to a release.
+
+## Release assets
+
+```text
+manifest.json
+dist/index.js      # what manifest.main names
+styles.css         # optional, requires contributes.markdown
+```
+
+Pitaya reads `manifest.json`, then downloads the file that `main` names, by its whole path or by its file name. `pitaya pack` copies `permissions` to a `capabilities` field of the released manifest. Do not write that field by hand.
+
+If a release lacks a file, Pitaya looks for it in the source archive of the release. Do not count on that for a published plugin.
+
+## Ask for a listing
+
+The Marketplace reads a public registry, and you ask for a listing with a pull request there. The registry is moving to its final address, which this page will name when it is open.
+
+An entry has `id`, `name`, `repo`, `author`, `description`, and optionally `authorUrl`, `coverImageUrl`, and `screenshots`. It has no version, so you change it only when one of those changes. Later releases reach people without another request.
+
+## What Pitaya checks when it installs
+
+- `manifest.json` is valid and its `id` is the one of the entry.
+- `main` is present and stays inside the folder of the plugin.
+- The bundle loads, and the id that it passes to `definePlugin` is the same.
+
+Pitaya prepares the new version beside the old one. If anything fails, the old one stays. The person sees the permissions of the plugin before it runs.
+
+## After the listing
+
+- **Votes and downloads** show on the page of the plugin. `pitaya status` shows them in the terminal.
+- **Automatic review** looks at new releases with the same rules as `pitaya check`.
+- **Verified** marks plugins that maintainers looked at by hand.
+- A version that is taken back is not offered any more. Copies that people installed stay until they remove them.
+
+## Release checklist
+
+1. `pitaya check --strict` passes.
+2. The plugin asks only for the permissions that it uses.
+3. `styles.css` is there only when the plugin declares `contributes.markdown`.
+4. You tried to install, turn off, and remove it in a test vault with `pitaya dev --vault`.
+5. The version is the same in `manifest.json`, `package.json`, and the tag.

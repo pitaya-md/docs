@@ -1,0 +1,94 @@
+---
+title: Graph
+description: See your notes and the links between them as a graph, of the whole vault or of what is near one note.
+---
+
+The graph draws each note as a dot and each link as a line. A note with more links to it has a larger dot. The graph is in the desktop app.
+
+- **Graph**, in the left sidebar, shows the whole vault.
+- **Open Local Graph**, in the menu of a note and in the command palette, shows what is near one note, in a tab beside it. That tab follows the note you work on.
+
+## Move around
+
+| Action | Result |
+| --- | --- |
+| Scroll, pinch, `+` or `-` | Zoom |
+| Drag the background, or the arrow keys | Move the graph. Hold `⇧` to go farther with the keys |
+| Drag a dot | Move a note, and the others make room |
+| Point at a dot | Light up the note and its links |
+| Hold `⌘` with the pointer over a dot | Preview the note |
+| Click a dot | Open the note. Hold `⌘` for a new tab |
+| Right-click a dot | The menu of the note |
+
+On Windows and Linux, use `Ctrl` instead of `⌘`.
+
+## Options
+
+The button at the top right of the graph opens its options.
+
+### Filters
+
+| Option | What it does |
+| --- | --- |
+| **Search files** | Keeps only the files that a search finds |
+| **Tags** | Shows tags, with the notes that have them |
+| **Attachments** | Shows images, PDFs, and other files |
+| **Existing files only** | Hides links to notes that do not exist yet |
+| **Orphans** | Shows notes without links. Only in the graph of the whole vault |
+
+A search finds files that have all of its words. These also work:
+
+| Search | Finds |
+| --- | --- |
+| `"weekly meeting"` | These words, in this order |
+| `coffee OR tea` | One or the other |
+| `-draft` | Files without this word |
+| `(coffee OR tea) -draft` | Groups of searches |
+| `file:plan` | A part of the name of the file |
+| `path:Projects` | A part of the path |
+| `content:budget` | Words in the text only |
+| `tag:work` | A tag, and the tags inside it |
+| `[status]` | Notes that have this property |
+| `[status:done]` | Notes with this value |
+
+In a vault that is shared with you, parts of it can be closed to you. Then links to files that are not there stay hidden, because one of them could show the name of a closed note.
+
+### Groups
+
+A group gives a color to the files that a search finds. When two groups find the same note, the first one counts. Drag a group to change the order, or use **Move Up** and **Move Down** in its menu.
+
+### Display
+
+**Arrows** show where each link leads. **Text fade threshold** says how close you have to be to read the names. **Node size** and **Link thickness** change the drawing.
+
+### Forces
+
+**Center force** pulls everything to the middle, and **Repel force** pushes notes apart. **Link force** and **Link distance** say how tight and how long links are.
+
+**Restore Defaults** brings every option back, and leaves your groups.
+
+Pitaya keeps the options of the whole graph on this computer, for each vault. They do not sync.
+
+## The graph of one note
+
+It has these filters too:
+
+| Option | What it does |
+| --- | --- |
+| **Depth** | How many links away a note can be, from 1 to 5 |
+| **Incoming links** | Follows links that lead to the note |
+| **Outgoing links** | Follows links that the note has |
+| **Neighbor links** | Also shows links between notes that are as far away |
+
+The tab keeps its own options, also after you close the app.
+
+## Watch it grow
+
+**Animate**, under **Display**, or **Animate Graph** in the command palette, shows how the graph grew. Files appear in the order in which they were created. You can pause, or drag the slider to another day.
+
+Where the system does not keep the day a file was created, as on Linux, the day of its last change counts.
+
+## Related
+
+- [Organizing Notes](/workspace/organizing)
+- [Databases](/workspace/databases)

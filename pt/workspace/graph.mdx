@@ -1,0 +1,94 @@
+---
+title: Grafo
+description: Veja as notas e os links entre elas como um grafo, do cofre inteiro ou do que está perto de uma nota.
+---
+
+O grafo desenha cada nota como um ponto e cada link como uma linha. Uma nota que recebe mais links tem um ponto maior. O grafo está no app de computador.
+
+- **Graph**, na barra lateral esquerda, mostra o cofre inteiro.
+- **Open Local Graph**, no menu de uma nota e na paleta de comandos, mostra o que está perto de uma nota, em uma aba ao lado. Essa aba acompanha a nota em que você trabalha.
+
+## Como se mover
+
+| Ação | Resultado |
+| --- | --- |
+| Rolar, fazer pinça, `+` ou `-` | Aproxima ou afasta |
+| Arrastar o fundo, ou as setas do teclado | Move o grafo. Segure `⇧` para ir mais longe com as setas |
+| Arrastar um ponto | Move a nota, e as outras abrem espaço |
+| Passar o ponteiro sobre um ponto | Destaca a nota e os links dela |
+| Segurar `⌘` com o ponteiro sobre um ponto | Mostra uma prévia da nota |
+| Clicar em um ponto | Abre a nota. Segure `⌘` para abrir em uma aba nova |
+| Clicar com o botão direito em um ponto | O menu da nota |
+
+No Windows e no Linux, use `Ctrl` no lugar de `⌘`.
+
+## Opções
+
+O botão no canto superior direito do grafo abre as opções.
+
+### Filtros
+
+| Opção | O que faz |
+| --- | --- |
+| **Search files** | Deixa só os arquivos que uma busca encontra |
+| **Tags** | Mostra as tags, com as notas que as têm |
+| **Attachments** | Mostra imagens, PDFs e outros arquivos |
+| **Existing files only** | Esconde links para notas que ainda não existem |
+| **Orphans** | Mostra notas sem links. Só no grafo do cofre inteiro |
+
+Uma busca encontra os arquivos que têm todas as palavras. Também funcionam:
+
+| Busca | Encontra |
+| --- | --- |
+| `"reunião semanal"` | Estas palavras, nesta ordem |
+| `café OR chá` | Uma ou a outra |
+| `-rascunho` | Arquivos sem esta palavra |
+| `(café OR chá) -rascunho` | Grupos de buscas |
+| `file:plano` | Uma parte do nome do arquivo |
+| `path:Projetos` | Uma parte do caminho |
+| `content:orçamento` | Palavras só no texto |
+| `tag:trabalho` | Uma tag e as tags dentro dela |
+| `[status]` | Notas que têm esta propriedade |
+| `[status:pronto]` | Notas com este valor |
+
+Em um cofre compartilhado, partes dele podem estar fechadas para você. Nesse caso, os links para arquivos que não estão lá ficam escondidos, porque um deles poderia mostrar o nome de uma nota fechada.
+
+### Grupos
+
+Um grupo dá uma cor aos arquivos que uma busca encontra. Quando dois grupos encontram a mesma nota, vale o primeiro. Arraste um grupo para mudar a ordem, ou use **Move Up** e **Move Down** no menu dele.
+
+### Aparência
+
+Em **Display**, **Arrows** mostra para onde cada link leva. **Text fade threshold** diz de quão perto os nomes aparecem. **Node size** e **Link thickness** mudam o tamanho dos pontos e a espessura das linhas.
+
+### Forças
+
+Em **Forces**, **Center force** puxa tudo para o meio e **Repel force** afasta as notas. **Link force** e **Link distance** dizem quão firmes e quão longos são os links.
+
+**Restore Defaults** devolve todas as opções ao começo e mantém os seus grupos.
+
+O Pitaya guarda as opções do grafo inteiro neste computador, para cada cofre. Elas não sincronizam.
+
+## O grafo de uma nota
+
+Ele tem também estes filtros:
+
+| Opção | O que faz |
+| --- | --- |
+| **Depth** | A quantos links de distância uma nota pode estar, de 1 a 5 |
+| **Incoming links** | Segue os links que levam à nota |
+| **Outgoing links** | Segue os links que a nota tem |
+| **Neighbor links** | Mostra também os links entre notas à mesma distância |
+
+A aba guarda as próprias opções, também depois que você fecha o app.
+
+## Veja o grafo crescer
+
+**Animate**, em **Display**, ou **Animate Graph**, na paleta de comandos, mostra como o grafo cresceu. Os arquivos aparecem na ordem em que foram criados. Você pode pausar ou arrastar o controle até outro dia.
+
+Onde o sistema não guarda o dia em que um arquivo foi criado, como no Linux, vale o dia da última mudança.
+
+## Veja também
+
+- [Organizar as notas](/pt/workspace/organizing)
+- [Bancos de dados](/pt/workspace/databases)

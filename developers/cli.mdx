@@ -64,7 +64,7 @@ pitaya check --json     # a report for other programs
 It builds the project, loads it as Pitaya does, and looks at ids, versions, permissions, stylesheets, and sizes:
 
 - The bundle of a plugin fails above 5 MB and warns above 1 MB. `eval` and `new Function` fail.
-- A stylesheet fails above 200 KB and warns above 50 KB. `@import` and addresses on the internet fail.
+- A stylesheet fails above 200 KB and warns above 50 KB. `@import` and addresses on the internet warn, and `pitaya publish` refuses a project with warnings.
 
 ## Pack and publish
 

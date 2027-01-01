@@ -1,0 +1,62 @@
+---
+title: Como importar do Notion
+description: Transforme uma exportação do Notion em HTML em notas, arquivos e bancos de dados no seu cofre.
+---
+
+O Pitaya lê o arquivo zip que o Notion exporta em HTML. Não precisa de conta nem de chave, e nada é baixado da internet. O que você tem no Notion continua como está.
+
+## Exporte do Notion
+
+1. No Notion, abra a página que você quer e escolha **•••** no canto superior direito, depois **Export**.
+2. Em **Export format**, escolha **HTML**.
+3. Ligue **Include subpages**.
+4. Escolha **Export** e espere o arquivo zip.
+
+Para levar tudo de uma vez, escolha **Settings > General > Export all workspace content**, também em HTML.
+
+A exportação **Markdown & CSV** não diz que tipo de valor cada propriedade tem, por isso o Pitaya pede a de HTML.
+
+## Importe
+
+1. Escolha **Import from Notion…** no menu File ou na paleta de comandos.
+2. Escolha o arquivo zip, sem descompactar.
+3. Confira o nome da pasta nova e selecione **Import**.
+
+As notas vão para uma pasta nova, que só aparece quando a importação termina. Se você cancelar, nada fica para trás. Em um cofre que sincroniza, as notas também vão para os seus outros dispositivos e para as pessoas que compartilham o cofre.
+
+## O que vem junto
+
+- **Páginas** viram notas, com títulos, listas, tarefas, blocos que abrem, destaques, código, fórmulas, tabelas e emoji. As subpáginas ficam em uma pasta ao lado da nota.
+- **Imagens e arquivos** da exportação são copiados para o cofre.
+- **Links entre páginas** viram `[[links]]`.
+- **Bancos de dados** viram [bancos de dados](/pt/workspace/databases): uma pasta com uma nota para cada linha e uma tabela com as mesmas colunas.
+
+## Propriedades
+
+| No Notion | No Pitaya | O que muda |
+| --- | --- | --- |
+| Text, Place | Text | |
+| Number | Number | Sem a moeda ou o sinal de porcentagem |
+| ID | Number | Texto, quando tem um prefixo |
+| Select, Status, Multi-select | Select, com as opções e as cores | |
+| Date | Date | Só o dia. Uma hora ou um fim vai para uma segunda propriedade, de texto |
+| Created time, Last edited time | Date | O valor no Notion, que não muda mais |
+| Created by, Last edited by | Text | O mesmo |
+| Person | Person | Os nomes, sem ligação com os membros do cofre |
+| Files & media | Links para os arquivos | |
+| Checkbox, URL, Email, Phone | O mesmo tipo | |
+| Relation | Links para as notas relacionadas | |
+| Formula, Rollup | Text | O último valor, que não é calculado de novo |
+
+Uma propriedade com valores que não dá para ler com certeza vira texto, então nada é adivinhado. Se o cofre já tem uma propriedade com o mesmo nome e tipo, a importação usa essa e acrescenta as opções que faltam.
+
+## O que fica de fora
+
+Outras telas, filtros, ordenação, botões e permissões não estão na exportação do Notion. Um banco sem todas as linhas na exportação continua uma tabela comum.
+
+No fim, o Pitaya lista o que ficou diferente. Quando há bancos, **Open Report** abre a nota `Notion import`, que diz o que aconteceu com cada propriedade.
+
+## Veja também
+
+- [Bancos de dados](/pt/workspace/databases)
+- [Como organizar as notas](/pt/workspace/organizing)

@@ -1,0 +1,62 @@
+---
+title: Importing from Notion
+description: Turn an HTML export of Notion into notes, files, and databases in your vault.
+---
+
+Pitaya reads the zip file that Notion exports as HTML. It needs no account and no key, and it downloads nothing. What you have in Notion stays as it is.
+
+## Export from Notion
+
+1. In Notion, open the page you want and choose **•••** at the top right, then **Export**.
+2. Under **Export format**, choose **HTML**.
+3. Turn on **Include subpages**.
+4. Choose **Export**, and wait for the zip file.
+
+For everything at once, choose **Settings > General > Export all workspace content**, also as HTML.
+
+The **Markdown & CSV** export does not say what kind of value each property has, so Pitaya asks for the HTML one.
+
+## Import
+
+1. Choose **Import from Notion…** in the File menu or in the command palette.
+2. Choose the zip file, without unpacking it.
+3. Check the name of the new folder and select **Import**.
+
+The notes go into a new folder, which appears only when the import is complete. If you cancel, nothing stays behind. In a vault that syncs, the notes also go to your other devices and to the people who share it.
+
+## What comes along
+
+- **Pages** become notes, with their headings, lists, tasks, toggles, callouts, code, formulas, tables, and emoji. Subpages go into a folder beside the note.
+- **Pictures and files** of the export are copied to the vault.
+- **Links between pages** become `[[links]]`.
+- **Databases** become [databases](/workspace/databases): a folder with a note for each row, and a table with the same columns.
+
+## Properties
+
+| In Notion | In Pitaya | What is different |
+| --- | --- | --- |
+| Text, Place | Text | |
+| Number | Number | Without the currency or the percent sign |
+| ID | Number | Text when it has a prefix |
+| Select, Status, Multi-select | Select, with the options and their colors | |
+| Date | Date | Only the day. An hour or an end goes into a second text property |
+| Created time, Last edited time | Date | The value in Notion, which does not change anymore |
+| Created by, Last edited by | Text | The same |
+| Person | Person | The names, not connected to the members of the vault |
+| Files & media | Links to the files | |
+| Checkbox, URL, Email, Phone | The same | |
+| Relation | Links to the related notes | |
+| Formula, Rollup | Text | The last value, which is not calculated again |
+
+A property whose values cannot be read for sure becomes text, so nothing is guessed. If the vault already has a property with the same name and type, the import uses it and adds the missing options.
+
+## What stays out
+
+Other views, filters, sorting, buttons, and permissions are not in the export of Notion. A database without all of its rows in the export stays a plain table.
+
+At the end, Pitaya lists what is different. With databases, **Open Report** opens the note `Notion import`, which says what became of each property.
+
+## Related
+
+- [Databases](/workspace/databases)
+- [Organizing Notes](/workspace/organizing)

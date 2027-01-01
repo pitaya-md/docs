@@ -33,9 +33,22 @@ The definitions of properties, the task inbox, and comments always sync. Search 
 
 ## Plugins and themes
 
-Plugins and themes do not sync. Install them on each computer. When a computer does not have the theme of the vault, it uses the default look.
+On your computers, plugins and themes do not sync. Install them on each one. When a computer does not have the theme of the vault, it uses the default look.
 
-A plugin runs only on a computer where you turned it on, so sync never starts code that you did not approve there.
+The app for phones has two more options, in **Settings > Sync > Preferences**, off until you turn them on. They keep the same plugins and themes on your phones and tablets:
+
+| Option | What it syncs |
+| --- | --- |
+| Plugin configuration | Which plugins are installed, their versions, and which are on |
+| Theme configuration | Which themes are installed, and their versions |
+
+Only the list syncs, not the files. Each phone installs what it is missing from the Marketplace, and removes what you removed on another phone. The line under each option says when something needs you:
+
+- **Waiting for approval**: the plugin is installed, but stays off until you turn it on once on this phone.
+- **Not available here**: the Marketplace does not have it, for example because you installed it by hand.
+- **Failed, will retry**: the installation did not work. Pitaya tries again the next time you open the vault.
+
+A plugin runs only on a device where you turned it on, so sync never starts code that you did not approve there.
 
 ## Related
 

@@ -1,0 +1,51 @@
+---
+title: Search
+description: Find notes by their words, and ask for what is in one line, one task, or one section.
+---
+
+**Search**, in the left sidebar of the desktop app, looks in the text of every note. The **Search files** option of the [graph](/workspace/graph) and its groups take a search too. The two share most of what you can write, but they answer different questions:
+
+- The sidebar looks for the best notes. One of your words is enough, a small typo does not matter, and the best notes come first.
+- The graph decides which files stay. A file needs all of your words, spelled right.
+
+## What you can write
+
+| Search | Finds | Sidebar | Graph |
+| --- | --- | --- | --- |
+| `coffee tea` | Notes with these words | Any of them | All of them |
+| `"weekly meeting"` | These words, in this order | Yes | Yes |
+| `file:plan` | A part of the name of the file | Yes | Yes |
+| `path:Projects` | A folder | From the top of the vault | Any part of the path |
+| `tag:work` | A tag | Any part of the tag | The tag, and the tags inside it |
+| `content:budget` | Words in the text only | No | Yes |
+| `[status]`, `[status:done]` | Notes with a property, or with this value | No | Yes |
+| `coffee OR tea` | One or the other | No | Yes |
+| `-draft` | Files without this word | No | Yes |
+| `(coffee OR tea) -draft` | Groups of searches | No | Yes |
+
+## Inside the text
+
+These work in both. Each one wants all of its words in the same place, and inside its parentheses you can use `OR` and `-`, also in the sidebar.
+
+| Search | Finds |
+| --- | --- |
+| `line:(coffee tea)` | Both words in one line |
+| `block:(coffee tea)` | Both words in one paragraph, item of a list, quote, or table |
+| `section:(coffee -tea)` | The first word without the second one, between two headings |
+| `task:call` | A word in a task. `task:""` finds any task |
+| `task-todo:call` | A word in a task that is not done |
+| `task-done:call` | A word in a task that is done |
+| `match-case:Rome` | A word with these capital letters and accents |
+| `ignore-case:rome` | Any spelling, inside a `match-case:(…)` |
+| `/20\d\d-\d\d/` | A regular expression |
+
+In a regular expression, `^` and `$` are the start and the end of a line, and a slash needs a `\` before it. Without that, a path such as `/home/me/` is plain text. Capital letters do not count, unless it is inside `match-case:`. Expressions that look ahead or behind, such as `(?=…)`, do not work.
+
+When a search cannot work, a message says why.
+
+On your phone, the search has words, phrases in quotes, `file:`, `path:` and `tag:`.
+
+## Related
+
+- [Graph](/workspace/graph)
+- [Organizing Notes](/workspace/organizing)

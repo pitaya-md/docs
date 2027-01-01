@@ -1,0 +1,51 @@
+---
+title: Busca
+description: Encontre notas pelas palavras, e pergunte pelo que está em uma linha, uma tarefa ou uma seção.
+---
+
+**Search**, na barra lateral esquerda do app de computador, procura no texto de todas as notas. A opção **Search files** do [grafo](/pt/workspace/graph) e os grupos dele também aceitam uma busca. As duas têm quase a mesma escrita, mas respondem a perguntas diferentes:
+
+- A barra lateral procura as melhores notas. Basta uma das palavras, um pequeno erro de digitação não atrapalha, e as melhores notas vêm primeiro.
+- O grafo decide quais arquivos ficam. Um arquivo precisa ter todas as palavras, escritas do jeito certo.
+
+## O que você pode escrever
+
+| Busca | Encontra | Barra lateral | Grafo |
+| --- | --- | --- | --- |
+| `café chá` | Notas com estas palavras | Qualquer uma delas | Todas elas |
+| `"reunião semanal"` | Estas palavras, nesta ordem | Sim | Sim |
+| `file:plano` | Uma parte do nome do arquivo | Sim | Sim |
+| `path:Projetos` | Uma pasta | A partir do topo do cofre | Qualquer parte do caminho |
+| `tag:trabalho` | Uma tag | Qualquer parte da tag | A tag e as tags dentro dela |
+| `content:orçamento` | Palavras só no texto | Não | Sim |
+| `[status]`, `[status:pronto]` | Notas com uma propriedade, ou com este valor | Não | Sim |
+| `café OR chá` | Uma ou a outra | Não | Sim |
+| `-rascunho` | Arquivos sem esta palavra | Não | Sim |
+| `(café OR chá) -rascunho` | Grupos de buscas | Não | Sim |
+
+## Dentro do texto
+
+Estes funcionam nos dois lugares. Cada um quer todas as suas palavras no mesmo lugar, e dentro dos parênteses você pode usar `OR` e `-`, também na barra lateral.
+
+| Busca | Encontra |
+| --- | --- |
+| `line:(café chá)` | As duas palavras em uma linha |
+| `block:(café chá)` | As duas palavras em um parágrafo, item de lista, citação ou tabela |
+| `section:(café -chá)` | A primeira palavra sem a segunda, entre dois títulos |
+| `task:ligar` | Uma palavra em uma tarefa. `task:""` encontra qualquer tarefa |
+| `task-todo:ligar` | Uma palavra em uma tarefa por fazer |
+| `task-done:ligar` | Uma palavra em uma tarefa feita |
+| `match-case:Roma` | Uma palavra com estas maiúsculas e estes acentos |
+| `ignore-case:roma` | Qualquer grafia, dentro de um `match-case:(…)` |
+| `/20\d\d-\d\d/` | Uma expressão regular |
+
+Em uma expressão regular, `^` e `$` são o começo e o fim de uma linha, e uma barra precisa de um `\` antes dela. Sem isso, um caminho como `/home/eu/` é texto comum. Maiúsculas não contam, a menos que ela esteja dentro de `match-case:`. Expressões que olham adiante ou para trás, como `(?=…)`, não funcionam.
+
+Quando uma busca não pode funcionar, uma mensagem diz por quê.
+
+No celular, a busca tem palavras, frases entre aspas, `file:`, `path:` e `tag:`.
+
+## Veja também
+
+- [Grafo](/pt/workspace/graph)
+- [Organizar as notas](/pt/workspace/organizing)

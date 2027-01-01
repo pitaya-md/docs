@@ -1,11 +1,21 @@
 ---
 title: Importing from Notion
-description: Turn an HTML export of Notion into notes, files, and databases in your vault.
+description: Turn an export of Notion, or the pages of your Notion account, into notes, files, and databases in your vault.
 ---
 
-Pitaya reads the zip file that Notion exports as HTML. It needs no account and no key, and it downloads nothing. What you have in Notion stays as it is.
+Choose **Import from Notion…** in the File menu or in the command palette. There are two ways, and what you have in Notion stays as it is in both.
 
-## Export from Notion
+| | An export file | Your Notion account |
+| --- | --- | --- |
+| What it needs | The zip file that Notion exports as HTML | A key that you create in Notion, and the internet |
+| Databases | One table each | Also their other views, with simple filters and sorting |
+| Dates | Read from text in your language | Exact |
+| Formulas | Only the last value | The last value, and the formula in the report |
+| Large workspaces | The quickest way | At least one minute for each 180 pages |
+
+## Import an export file
+
+### Export from Notion
 
 1. In Notion, open the page you want and choose **•••** at the top right, then **Export**.
 2. Under **Export format**, choose **HTML**.
@@ -16,20 +26,46 @@ For everything at once, choose **Settings > General > Export all workspace conte
 
 The **Markdown & CSV** export does not say what kind of value each property has, so Pitaya asks for the HTML one.
 
-## Import
+### Import it
 
-1. Choose **Import from Notion…** in the File menu or in the command palette.
+1. Choose **Import from Notion…**, **An export file**, and **Continue**.
 2. Choose the zip file, without unpacking it.
 3. Check the name of the new folder and select **Import**.
 
-The notes go into a new folder, which appears only when the import is complete. If you cancel, nothing stays behind. In a vault that syncs, the notes also go to your other devices and to the people who share it.
+This way downloads nothing.
+
+## Import from your account
+
+Only an owner of a workspace can create a connection. If you are not one, use a personal access token, which reaches everything that you can see, or an export file.
+
+1. In Notion, open [your connections](https://app.notion.com/developers/connections) and create one with the method **API token**.
+2. In its **Configuration** tab, leave only **Read content** on, and user information without email addresses.
+3. In its **Content access** tab, choose **Edit access** and mark the pages to import. Those inside of them come too.
+4. Copy the token from the **Configuration** tab.
+5. In Pitaya, choose **Import from Notion…**, **Your Notion account**, and **Continue**. Paste the token in **Key**.
+6. Choose the pages and select **Download**.
+7. Check the name of the new folder and select **Import**.
+
+A link to a page that you leave out still leads to Notion.
+
+### Stop and go on
+
+The pages first go to a folder of Pitaya on this computer, outside of your vault. You can stop or close the app, and choose **Import from Notion…** again to **Continue** or **Discard**. Pitaya deletes what waits for a week without use.
+
+### Your key
+
+The key stays in the keychain of your computer, goes only to Notion, and is deleted with the download: when the import ends, when you discard it, or after the week. **Forget Key** deletes it at once. Then you can delete the connection in Notion too.
+
+## What is in your vault
+
+The notes go into a new folder, which appears only when the import is complete. If you cancel, nothing stays in the vault. In a vault that syncs, the notes also go to your other devices and to the people who share it.
 
 ## What comes along
 
 - **Pages** become notes, with their headings, lists, tasks, toggles, callouts, code, formulas, tables, and emoji. Subpages go into a folder beside the note.
-- **Pictures and files** of the export are copied to the vault.
+- **Pictures and files** that are in Notion are copied to the vault. From an account, those on other websites stay links.
 - **Links between pages** become `[[links]]`.
-- **Databases** become [databases](/workspace/databases): a folder with a note for each row, and a table with the same columns.
+- **Databases** become [databases](/workspace/databases): a folder with a note for each row, and a table with the same columns. From an account, boards, calendars, and galleries come too. A list becomes a table, and a timeline a calendar.
 
 ## Properties
 
@@ -46,15 +82,18 @@ The notes go into a new folder, which appears only when the import is complete. 
 | Files & media | Links to the files | |
 | Checkbox, URL, Email, Phone | The same | |
 | Relation | Links to the related notes | |
-| Formula, Rollup | Text | The last value, which is not calculated again |
+| Formula, Rollup | Text | The last value, which is not calculated again. From an account, the report keeps the formula |
 
 A property whose values cannot be read for sure becomes text, so nothing is guessed. If the vault already has a property with the same name and type, the import uses it and adds the missing options.
 
 ## What stays out
 
-Other views, filters, sorting, buttons, and permissions are not in the export of Notion. A database without all of its rows in the export stays a plain table.
+Buttons, permissions, comments, and the history of pages do not come.
 
-At the end, Pitaya lists what is different. With databases, **Open Report** opens the note `Notion import`, which says what became of each property.
+- **From an export file:** other views, filters, and sorting are not in it. A database without all of its rows in the file stays a plain table.
+- **From an account:** charts, maps, forms, and dashboards stay out, and so do filters with "or" or groups, and those with a relative date other than today.
+
+At the end, Pitaya lists what is different. With databases, **Open Report** opens the note `Notion import`, which says what became of each property and view.
 
 ## Related
 

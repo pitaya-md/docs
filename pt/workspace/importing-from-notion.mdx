@@ -1,11 +1,21 @@
 ---
 title: Como importar do Notion
-description: Transforme uma exportação do Notion em HTML em notas, arquivos e bancos de dados no seu cofre.
+description: Transforme uma exportação do Notion, ou as páginas da sua conta, em notas, arquivos e bancos de dados no seu cofre.
 ---
 
-O Pitaya lê o arquivo zip que o Notion exporta em HTML. Não precisa de conta nem de chave, e nada é baixado da internet. O que você tem no Notion continua como está.
+Escolha **Import from Notion…** no menu File ou na paleta de comandos. Há dois caminhos, e nos dois o que você tem no Notion continua como está.
 
-## Exporte do Notion
+| | An export file | Your Notion account |
+| --- | --- | --- |
+| O que precisa | O arquivo zip que o Notion exporta em HTML | Uma chave que você cria no Notion, e internet |
+| Bancos de dados | Uma tabela para cada um | Também as outras visualizações, com filtros simples e ordenação |
+| Datas | Lidas do texto no seu idioma | Exatas |
+| Fórmulas | Só o último valor | O último valor, e a fórmula no relatório |
+| Contas grandes | O caminho mais rápido | Pelo menos um minuto para cada 180 páginas |
+
+## Importe um arquivo exportado
+
+### Exporte do Notion
 
 1. No Notion, abra a página que você quer e escolha **•••** no canto superior direito, depois **Export**.
 2. Em **Export format**, escolha **HTML**.
@@ -16,20 +26,46 @@ Para levar tudo de uma vez, escolha **Settings > General > Export all workspace 
 
 A exportação **Markdown & CSV** não diz que tipo de valor cada propriedade tem, por isso o Pitaya pede a de HTML.
 
-## Importe
+### Importe o arquivo
 
-1. Escolha **Import from Notion…** no menu File ou na paleta de comandos.
+1. Escolha **Import from Notion…**, **An export file** e **Continue**.
 2. Escolha o arquivo zip, sem descompactar.
 3. Confira o nome da pasta nova e selecione **Import**.
 
-As notas vão para uma pasta nova, que só aparece quando a importação termina. Se você cancelar, nada fica para trás. Em um cofre que sincroniza, as notas também vão para os seus outros dispositivos e para as pessoas que compartilham o cofre.
+Por este caminho, nada é baixado da internet.
+
+## Importe da sua conta
+
+Só quem é dono do workspace pode criar uma conexão. Se não for o seu caso, use um token de acesso pessoal, que alcança tudo o que você vê, ou um arquivo exportado.
+
+1. No Notion, abra [as suas conexões](https://app.notion.com/developers/connections) e crie uma com o método **API token**.
+2. Na aba **Configuration**, deixe ligado só **Read content**, e as informações de usuário sem endereços de email.
+3. Na aba **Content access**, escolha **Edit access** e marque as páginas que quer importar. As que estão dentro delas vêm junto.
+4. Copie o token da aba **Configuration**.
+5. No Pitaya, escolha **Import from Notion…**, **Your Notion account** e **Continue**. Cole o token em **Key**.
+6. Escolha as páginas e selecione **Download**.
+7. Confira o nome da pasta nova e selecione **Import**.
+
+Um link para uma página que você deixar de fora continua levando ao Notion.
+
+### Pare e continue depois
+
+As páginas vão primeiro para uma pasta do Pitaya neste computador, fora do seu cofre. Você pode parar ou fechar o app, e escolher **Import from Notion…** de novo para continuar com **Continue** ou apagar com **Discard**. O Pitaya apaga o que ficar uma semana sem uso.
+
+### A sua chave
+
+A chave fica no cofre de senhas do seu computador, só vai para o Notion e é apagada junto com o que foi baixado: quando a importação termina, quando você a descarta ou depois da semana. **Forget Key** apaga a chave na hora. Depois, você pode apagar a conexão no Notion também.
+
+## O que vai para o seu cofre
+
+As notas vão para uma pasta nova, que só aparece quando a importação termina. Se você cancelar, nada fica no cofre. Em um cofre que sincroniza, as notas também vão para os seus outros dispositivos e para as pessoas que compartilham o cofre.
 
 ## O que vem junto
 
 - **Páginas** viram notas, com títulos, listas, tarefas, blocos que abrem, destaques, código, fórmulas, tabelas e emoji. As subpáginas ficam em uma pasta ao lado da nota.
-- **Imagens e arquivos** da exportação são copiados para o cofre.
+- **Imagens e arquivos** que estão no Notion são copiados para o cofre. Ao importar da conta, os que estão em outros sites continuam como links.
 - **Links entre páginas** viram `[[links]]`.
-- **Bancos de dados** viram [bancos de dados](/pt/workspace/databases): uma pasta com uma nota para cada linha e uma tabela com as mesmas colunas.
+- **Bancos de dados** viram [bancos de dados](/pt/workspace/databases): uma pasta com uma nota para cada linha e uma tabela com as mesmas colunas. Da conta, vêm também quadros, calendários e galerias. Uma lista vira tabela, e uma linha do tempo vira calendário.
 
 ## Propriedades
 
@@ -46,15 +82,18 @@ As notas vão para uma pasta nova, que só aparece quando a importação termina
 | Files & media | Links para os arquivos | |
 | Checkbox, URL, Email, Phone | O mesmo tipo | |
 | Relation | Links para as notas relacionadas | |
-| Formula, Rollup | Text | O último valor, que não é calculado de novo |
+| Formula, Rollup | Text | O último valor, que não é calculado de novo. Ao importar da conta, o relatório guarda a fórmula |
 
 Uma propriedade com valores que não dá para ler com certeza vira texto, então nada é adivinhado. Se o cofre já tem uma propriedade com o mesmo nome e tipo, a importação usa essa e acrescenta as opções que faltam.
 
 ## O que fica de fora
 
-Outras telas, filtros, ordenação, botões e permissões não estão na exportação do Notion. Um banco sem todas as linhas na exportação continua uma tabela comum.
+Botões, permissões, comentários e o histórico das páginas não vêm.
 
-No fim, o Pitaya lista o que ficou diferente. Quando há bancos, **Open Report** abre a nota `Notion import`, que diz o que aconteceu com cada propriedade.
+- **De um arquivo exportado:** outras visualizações, filtros e ordenação não estão nele. Um banco sem todas as linhas no arquivo continua uma tabela comum.
+- **Da conta:** gráficos, mapas, formulários e painéis ficam de fora, assim como filtros com "ou" ou com grupos, e os que usam uma data relativa que não seja hoje.
+
+No fim, o Pitaya lista o que ficou diferente. Quando há bancos, **Open Report** abre a nota `Notion import`, que diz o que aconteceu com cada propriedade e visualização.
 
 ## Veja também
 

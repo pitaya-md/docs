@@ -7,7 +7,7 @@ Escolha **Import from Notion…** no menu File ou na paleta de comandos. Há doi
 
 | | An export file | Your Notion account |
 | --- | --- | --- |
-| O que precisa | O arquivo zip que o Notion exporta em HTML | Uma chave que você cria no Notion, e internet |
+| O que precisa | O arquivo zip que o Notion exporta, de preferência em HTML | Uma chave que você cria no Notion, e internet |
 | Bancos de dados | Uma tabela para cada um | Também as outras visualizações, com filtros simples e ordenação |
 | Datas | Lidas do texto no seu idioma | Exatas |
 | Fórmulas | Só o último valor | O último valor, e a fórmula no relatório |
@@ -24,7 +24,7 @@ Escolha **Import from Notion…** no menu File ou na paleta de comandos. Há doi
 
 Para levar tudo de uma vez, escolha **Settings > General > Export all workspace content**, também em HTML.
 
-A exportação **Markdown & CSV** não diz que tipo de valor cada propriedade tem, por isso o Pitaya pede a de HTML.
+O Pitaya também lê a exportação **Markdown & CSV**, mas ela não diz que tipo de valor cada propriedade tem. Veja [o que ela deixa de fora](#markdown-e-csv).
 
 ### Importe o arquivo
 
@@ -85,6 +85,24 @@ As notas vão para uma pasta nova, que só aparece quando a importação termina
 | Formula, Rollup | Text | O último valor, que não é calculado de novo. Ao importar da conta, o relatório guarda a fórmula |
 
 Uma propriedade com valores que não dá para ler com certeza vira texto, então nada é adivinhado. Se o cofre já tem uma propriedade com o mesmo nome e tipo, a importação usa essa e acrescenta as opções que faltam.
+
+### Markdown e CSV
+
+Em uma exportação **Markdown & CSV**, o Pitaya descobre o tipo de uma propriedade pelos valores. Todos precisam servir, senão a propriedade vira texto.
+
+| Todos os valores são | No Pitaya |
+| --- | --- |
+| `Yes` ou `No`, sem nenhum vazio | Checkbox |
+| Links para páginas ou arquivos da exportação | Links |
+| Endereços da web | URL |
+| Endereços de email | Email |
+| Números, com no máximo uma moeda ou sinal de porcentagem | Number |
+| Datas com ano, quando dia e mês não se confundem | Date |
+| Qualquer outra coisa | Text |
+
+Seleções, status, pessoas, telefones e fórmulas viram texto, porque o arquivo só tem as palavras. Para ter as opções e um quadro por status, exporte em HTML ou importe da sua conta.
+
+As linhas logo abaixo do título de uma página viram propriedades, e só quando o arquivo CSV tem uma coluna com aquele nome. Quando há linhas de um banco sem página, o arquivo CSV dele vem junto.
 
 ## O que fica de fora
 

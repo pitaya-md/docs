@@ -7,7 +7,7 @@ Choose **Import from Notion…** in the File menu or in the command palette. The
 
 | | An export file | Your Notion account |
 | --- | --- | --- |
-| What it needs | The zip file that Notion exports as HTML | A key that you create in Notion, and the internet |
+| What it needs | The zip file that Notion exports, best as HTML | A key that you create in Notion, and the internet |
 | Databases | One table each | Also their other views, with simple filters and sorting |
 | Dates | Read from text in your language | Exact |
 | Formulas | Only the last value | The last value, and the formula in the report |
@@ -24,7 +24,7 @@ Choose **Import from Notion…** in the File menu or in the command palette. The
 
 For everything at once, choose **Settings > General > Export all workspace content**, also as HTML.
 
-The **Markdown & CSV** export does not say what kind of value each property has, so Pitaya asks for the HTML one.
+Pitaya also reads the **Markdown & CSV** export, but that one does not say what kind of value each property has. See [what it leaves out](#markdown-and-csv).
 
 ### Import it
 
@@ -85,6 +85,24 @@ The notes go into a new folder, which appears only when the import is complete. 
 | Formula, Rollup | Text | The last value, which is not calculated again. From an account, the report keeps the formula |
 
 A property whose values cannot be read for sure becomes text, so nothing is guessed. If the vault already has a property with the same name and type, the import uses it and adds the missing options.
+
+### Markdown and CSV
+
+In a **Markdown & CSV** export, Pitaya finds the type of a property by its values. All of them must fit, or the property becomes text.
+
+| All values are | In Pitaya |
+| --- | --- |
+| `Yes` or `No`, and none is empty | Checkbox |
+| Links to pages or files of the export | Links |
+| Web addresses | URL |
+| Email addresses | Email |
+| Numbers, with one currency or percent sign at most | Number |
+| Dates with a year, when day and month cannot be confused | Date |
+| Anything else | Text |
+
+Selects, statuses, people, phones, and formulas become text, because the file has only their words. For the options and a board by status, export as HTML or import from your account.
+
+The lines right below the title of a page become properties, and only when the CSV file has a column with that name. When rows of a database have no page, its CSV file comes along too.
 
 ## What stays out
 

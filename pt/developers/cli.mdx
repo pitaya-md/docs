@@ -64,7 +64,7 @@ pitaya check --json     # um relatório para outros programas
 Ele monta o projeto, carrega-o como o Pitaya faz e confere ids, versões, permissões, folhas de estilo e tamanhos:
 
 - O pacote de um plugin falha acima de 5 MB e gera um aviso acima de 1 MB. `eval` e `new Function` falham.
-- Uma folha de estilo falha acima de 200 KB e gera um aviso acima de 50 KB. `@import` e endereços da internet falham.
+- Uma folha de estilo falha acima de 200 KB e gera um aviso acima de 50 KB. `@import` e endereços da internet geram um aviso, e o `pitaya publish` recusa um projeto com avisos.
 
 ## Empacotar e publicar
 

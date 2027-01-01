@@ -45,6 +45,7 @@
 							"workspace/organizing",
 							"workspace/markdown",
 							"workspace/databases",
+							"workspace/graph",
 							"workspace/importing-from-notion",
 							"workspace/local-markdown",
 							"workspace/vault-folder"
@@ -108,6 +109,7 @@
 							"pt/workspace/organizing",
 							"pt/workspace/markdown",
 							"pt/workspace/databases",
+							"pt/workspace/graph",
 							"pt/workspace/importing-from-notion",
 							"pt/workspace/local-markdown",
 							"pt/workspace/vault-folder"

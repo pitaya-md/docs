@@ -52,6 +52,7 @@
 							"workspace/importing-from-other-apps",
 							"workspace/importing-from-notion",
 							"workspace/local-markdown",
+							"workspace/opening-files",
 							"workspace/vault-folder",
 							"workspace/language"
 						]
@@ -121,6 +122,7 @@
 							"pt/workspace/importing-from-other-apps",
 							"pt/workspace/importing-from-notion",
 							"pt/workspace/local-markdown",
+							"pt/workspace/opening-files",
 							"pt/workspace/vault-folder",
 							"pt/workspace/language"
 						]

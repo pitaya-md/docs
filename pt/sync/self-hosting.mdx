@@ -1,0 +1,175 @@
+---
+title: O seu próprio servidor
+description: Instale o servidor de sincronização em um computador seu, atualize, faça backup e restaure.
+---
+
+Você pode operar o servidor de sincronização em um computador de casa ou em um alugado. Ele não precisa de um plano pago, e as notas ficam nesse computador.
+
+## Do que você precisa
+
+- Um computador com Linux que fique ligado, com o [Docker](https://docs.docker.com/engine/install/) e o plugin Compose. O servidor e o banco de dados usam cerca de 100 MB de memória.
+- Espaço em disco para as notas, as versões anteriores delas e os backups.
+- Um endereço que os seus aparelhos alcancem:
+  - **De qualquer lugar:** um domínio que aponte para esse computador, com as portas 80 e 443 abertas.
+  - **Só em casa:** o endereço do computador na sua rede, como `http://192.168.1.10:8080`.
+
+## Instale
+
+Crie uma pasta e escreva nela os arquivos do servidor. Use o seu endereço na terceira linha:
+
+```bash
+mkdir pitaya && cd pitaya
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
+  ghcr.io/pitaya-md/sync:latest init --public-url https://sync.example.com
+```
+
+Depois, ligue o servidor e confira:
+
+```bash
+docker compose up -d
+docker compose exec sync pitaya-sync doctor
+```
+
+Com um endereço `https://`, o servidor obtém o certificado sozinho e o renova. O primeiro pode levar um minuto. O `doctor` diz o que está errado e como corrigir. Daqui em diante, o servidor liga junto com o computador.
+
+<Warning>
+**Guarde uma cópia do arquivo `.env` fora desse computador.** Ele tem a chave dos cofres Standard. Sem ele, esses cofres nunca mais abrem, nem a partir de uma cópia do banco de dados.
+</Warning>
+
+### Se você já tem um proxy
+
+Se Nginx, Traefik, Caddy ou outro proxy já fornece HTTPS nesse computador, acrescente `--behind-proxy` depois de `init`. O servidor então só responde em `127.0.0.1:8080`. O proxy precisa enviar `X-Forwarded-For`, aceitar conexões WebSocket e repassar as respostas sem segurá-las.
+
+### Em casa, sem domínio
+
+Com um endereço `http://`, as notas dos cofres Standard viajam sem criptografia. Use só em uma rede em que você confia, e nunca abra essa porta para a internet.
+
+## Crie a sua conta
+
+Abra `<seu endereço>/account#register` no navegador. Só a primeira conta pode ser criada, então crie a sua logo depois de ligar o servidor.
+
+No Pitaya, escolha **Use my own server** quando abrir o app pela primeira vez e escreva o endereço. Em um cofre que você já usa, vá a **Settings > Sync > Own Server**.
+
+### Deixe outras pessoas entrarem
+
+1. No `.env`, mude `PITAYA_AUTH_REGISTRATION_MODE` para `open`.
+2. Rode `docker compose up -d` e peça que as pessoas criem as contas delas.
+3. Mude para `closed` e rode `docker compose up -d` de novo.
+
+Sem email, o servidor não consegue enviar uma senha nova. Para quem esqueceu a senha, rode este comando e entregue o link que ele mostra. Quem tem o link pode tomar a conta, então envie em particular:
+
+```bash
+docker compose exec sync pitaya-sync reset-link pessoa@example.com
+```
+
+## Mude uma configuração
+
+Escreva a variável no `.env` e rode `docker compose up -d`. A [lista de variáveis](https://github.com/pitaya-md/sync/blob/main/docs/configuration.md) tem todas, como as de email.
+
+Quando um valor tem `$`, coloque-o entre aspas simples. Sem elas, o Docker entende o que vem depois como o nome de uma variável:
+
+```env
+PITAYA_MAIL_PASSWORD='se$$nha'
+```
+
+## Faça backup
+
+```bash
+docker compose run --rm backup
+```
+
+O comando escreve um arquivo na pasta `backups`, com o banco de dados, as notas e o `.env`. O servidor pode continuar ligado. Se o comando terminar com um aviso, falta algo no arquivo: guarde o anterior.
+
+<Warning>
+**Quem tem um backup consegue ler os cofres Standard que estão nele.** Guarde-o onde só você tem acesso.
+</Warning>
+
+Um backup no mesmo disco não ajuda quando o disco falha. Copie-o para outro computador. Por exemplo, a partir desse outro computador:
+
+```bash
+scp 'voce@seu-servidor:pitaya/backups/pitaya-*.tar' .
+```
+
+Para fazer backup toda noite às 3h e apagar os que têm mais de 30 dias, rode `crontab -e` no servidor e acrescente:
+
+```text
+0 3 * * * cd "$HOME/pitaya" && docker compose run -T --rm backup && find backups -name 'pitaya-*.tar' -mtime +30 -delete
+```
+
+## Atualize
+
+Leia as [notas da versão](https://github.com/pitaya-md/sync/releases) e rode:
+
+```bash
+docker compose run --rm backup
+docker compose pull
+docker compose up -d
+```
+
+Quando as notas pedirem arquivos novos do servidor, escreva-os de novo. Isso mantém o seu `.env`:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
+  ghcr.io/pitaya-md/sync:latest init --update
+```
+
+Uma versão anterior não liga com um banco de dados que uma versão mais nova mudou. Para voltar, restaure o backup que você fez antes de atualizar.
+
+## Restaure
+
+Primeiro, atualize o Pitaya em todos os seus aparelhos. Depois, leve o servidor de volta ao momento de um backup:
+
+```bash
+docker compose stop sync
+docker compose run --rm restore pitaya-2027-01-31-030000.tar
+docker compose up -d
+```
+
+O comando confere o backup antes de mudar qualquer coisa. Se ele parar no meio, rode de novo com o mesmo arquivo antes de ligar o servidor.
+
+Use só este comando. Um banco de dados e notas de momentos diferentes não servem juntos.
+
+Depois de restaurar:
+
+- As notas que mudaram depois do backup continuam nos aparelhos que as tinham. Deixe esses aparelhos como estão até que sincronizem.
+- Uma nota que você apagou depois do backup pode voltar.
+- Alguns aparelhos podem pedir que você entre de novo.
+
+### Em outro computador
+
+Com o Docker instalado, basta um backup:
+
+```bash
+mkdir -p pitaya/backups && cd pitaya
+cp /caminho/para/pitaya-2027-01-31-030000.tar backups/
+tar -xf backups/pitaya-2027-01-31-030000.tar .env compose.yml backup.sh restore.sh
+docker compose run --rm restore pitaya-2027-01-31-030000.tar
+docker compose up -d
+```
+
+Deixe o servidor antigo desligado e faça o endereço apontar para o computador novo. Se o endereço mudou, escreva o novo em `PITAYA_SERVER_PUBLIC_URL`, no `.env`, antes de ligar.
+
+## Quando algo está errado
+
+Comece pela verificação e depois olhe o registro:
+
+```bash
+docker compose exec sync pitaya-sync doctor
+docker compose logs --tail 50 sync
+```
+
+| O que você vê | O que fazer |
+| --- | --- |
+| O servidor não liga | O registro lista tudo o que está errado no `.env` |
+| O navegador não aceita o certificado | Veja `docker compose logs https`. O domínio precisa apontar para esse computador, com as portas 80 e 443 abertas |
+| O app diz que o servidor não respondeu | Abra o endereço no navegador do mesmo aparelho. Se também não abrir, confira o endereço, a porta e o firewall |
+| O disco está cheio | Libere espaço. Nada do que o servidor já tem se perde, e a sincronização continua sozinha |
+
+## Servidores anteriores a este guia
+
+Um servidor com o arquivo antigo do Compose continua funcionando. Para levar as notas dele para esta instalação, veja [Moving from the older stack](https://github.com/pitaya-md/sync/blob/main/docs/self-hosting.md#moving-from-the-older-stack).
+
+## Veja também
+
+- [Sobre a sincronização](/pt/sync/overview)
+- [Configurações da sincronização](/pt/sync/settings)

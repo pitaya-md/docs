@@ -59,7 +59,7 @@
 					},
 					{
 						"group": "Sync",
-						"pages": ["sync/overview", "sync/settings"]
+						"pages": ["sync/overview", "sync/settings", "sync/self-hosting"]
 					},
 					{
 						"group": "Plugins",
@@ -129,7 +129,7 @@
 					},
 					{
 						"group": "Sincronização",
-						"pages": ["pt/sync/overview", "pt/sync/settings"]
+						"pages": ["pt/sync/overview", "pt/sync/settings", "pt/sync/self-hosting"]
 					},
 					{
 						"group": "Plugins",

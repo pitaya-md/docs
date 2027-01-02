@@ -1,0 +1,175 @@
+---
+title: Your Own Sync Server
+description: Install the sync server on a computer of yours, update it, back it up, and restore it.
+---
+
+You can run the sync server on a computer at home or on a rented one. It needs no paid plan, and the notes stay on that computer.
+
+## What you need
+
+- A Linux computer that stays on, with [Docker](https://docs.docker.com/engine/install/) and its Compose plugin. The server and its database use about 100 MB of memory.
+- Disk space for the notes, their earlier versions, and the backups.
+- An address that your devices reach:
+  - **From anywhere:** a domain that points to that computer, with the ports 80 and 443 open.
+  - **Only at home:** the address of the computer in your network, such as `http://192.168.1.10:8080`.
+
+## Install
+
+Make a folder, and write the files of the server in it. Use your own address in the third line:
+
+```bash
+mkdir pitaya && cd pitaya
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
+  ghcr.io/pitaya-md/sync:latest init --public-url https://sync.example.com
+```
+
+Then start it, and check it:
+
+```bash
+docker compose up -d
+docker compose exec sync pitaya-sync doctor
+```
+
+With an `https://` address, the server gets a certificate by itself and renews it. The first one can take a minute. `doctor` says what is wrong and how to fix it. From now on, the server starts again with the computer.
+
+<Warning>
+**Keep a copy of the file `.env` outside this computer.** It holds the key of the Standard vaults. Without it, they never open again, not even from a copy of the database.
+</Warning>
+
+### When you already have a proxy
+
+If Nginx, Traefik, Caddy, or another proxy already provides HTTPS on this computer, add `--behind-proxy` after `init`. The server then answers only at `127.0.0.1:8080`. Your proxy must send `X-Forwarded-For`, accept WebSocket connections, and pass on answers without holding them back.
+
+### At home, without a domain
+
+With an `http://` address, the notes of Standard vaults travel without encryption. Use it only in a network that you trust, and never open its port to the internet.
+
+## Create your account
+
+Open `<your address>/account#register` in the browser. Only the first account can be created, so create yours right after you start the server.
+
+In Pitaya, choose **Use my own server** when you first open the app and write the address. In a vault that you already use, go to **Settings > Sync > Own Server**.
+
+### Let other people in
+
+1. In `.env`, change `PITAYA_AUTH_REGISTRATION_MODE` to `open`.
+2. Run `docker compose up -d`, and ask the people to create their accounts.
+3. Change it to `closed`, and run `docker compose up -d` again.
+
+Without email, the server cannot send a new password. For a person who forgot theirs, run this command and give them the link that it prints. Whoever has the link can take the account, so send it in private:
+
+```bash
+docker compose exec sync pitaya-sync reset-link person@example.com
+```
+
+## Change a setting
+
+Write the variable in `.env`, and run `docker compose up -d`. The [list of variables](https://github.com/pitaya-md/sync/blob/main/docs/configuration.md) has all of them, such as those of email.
+
+When a value has a `$`, put it in single quotes. Otherwise Docker takes what follows for the name of a variable:
+
+```env
+PITAYA_MAIL_PASSWORD='pa$$word'
+```
+
+## Back up
+
+```bash
+docker compose run --rm backup
+```
+
+This writes one file in the folder `backups`, with the database, the notes, and `.env`. The server can stay on. If the command ends with a warning, something is missing in the file: keep the earlier one.
+
+<Warning>
+**Whoever has a backup can read the Standard vaults in it.** Keep it where only you have access.
+</Warning>
+
+A backup on the same disk does not help when the disk fails. Copy it to another computer. For example, from that other computer:
+
+```bash
+scp 'you@your-server:pitaya/backups/pitaya-*.tar' .
+```
+
+To back up every night at 3, and delete the backups older than 30 days, run `crontab -e` on the server and add:
+
+```text
+0 3 * * * cd "$HOME/pitaya" && docker compose run -T --rm backup && find backups -name 'pitaya-*.tar' -mtime +30 -delete
+```
+
+## Update
+
+Read the [notes of the version](https://github.com/pitaya-md/sync/releases), then run:
+
+```bash
+docker compose run --rm backup
+docker compose pull
+docker compose up -d
+```
+
+When the notes ask for new files of the server, write them again. This keeps your `.env`:
+
+```bash
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work \
+  ghcr.io/pitaya-md/sync:latest init --update
+```
+
+An earlier version does not start on a database that a later one changed. To go back, restore the backup that you made before the update.
+
+## Restore
+
+First, update Pitaya on all your devices. Then put the server back to the moment of a backup:
+
+```bash
+docker compose stop sync
+docker compose run --rm restore pitaya-2027-01-31-030000.tar
+docker compose up -d
+```
+
+The command checks the backup before it changes anything. If it stops in the middle, run it again with the same file before you start the server.
+
+Use only this command. A database and notes from different moments do not fit together.
+
+After a restore:
+
+- Notes that changed after the backup are still on the devices that had them. Keep those devices as they are until they sync.
+- A note that you deleted after the backup can come back.
+- Some devices may ask you to sign in again.
+
+### On another computer
+
+With Docker installed, a backup is all you need:
+
+```bash
+mkdir -p pitaya/backups && cd pitaya
+cp /path/to/pitaya-2027-01-31-030000.tar backups/
+tar -xf backups/pitaya-2027-01-31-030000.tar .env compose.yml backup.sh restore.sh
+docker compose run --rm restore pitaya-2027-01-31-030000.tar
+docker compose up -d
+```
+
+Keep the old server off, and make the address point to the new computer. If the address changed, write the new one in `PITAYA_SERVER_PUBLIC_URL` of `.env` before you start.
+
+## When something is wrong
+
+Start with the check, then look at the log:
+
+```bash
+docker compose exec sync pitaya-sync doctor
+docker compose logs --tail 50 sync
+```
+
+| What you see | What to do |
+| --- | --- |
+| The server does not start | The log lists everything that is wrong in `.env` |
+| The browser does not accept the certificate | See `docker compose logs https`. The domain must point to this computer, with the ports 80 and 443 open |
+| The app says that the server did not answer | Open the address in the browser of the same device. If it does not open there either, look at the address, the port, and the firewall |
+| The disk is full | Free some space. Nothing that the server already has is lost, and sync goes on by itself |
+
+## Servers from before this guide
+
+A server with the older Compose file goes on working. To move its notes to this setup, see [Moving from the older stack](https://github.com/pitaya-md/sync/blob/main/docs/self-hosting.md#moving-from-the-older-stack).
+
+## Related
+
+- [Sync Overview](/sync/overview)
+- [Sync Settings](/sync/settings)

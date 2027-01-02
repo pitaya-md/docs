@@ -47,6 +47,7 @@
 							"workspace/databases",
 							"workspace/search",
 							"workspace/graph",
+							"workspace/importing-from-other-apps",
 							"workspace/importing-from-notion",
 							"workspace/local-markdown",
 							"workspace/vault-folder"
@@ -112,6 +113,7 @@
 							"pt/workspace/databases",
 							"pt/workspace/search",
 							"pt/workspace/graph",
+							"pt/workspace/importing-from-other-apps",
 							"pt/workspace/importing-from-notion",
 							"pt/workspace/local-markdown",
 							"pt/workspace/vault-folder"

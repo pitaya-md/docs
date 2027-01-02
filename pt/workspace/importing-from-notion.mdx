@@ -30,7 +30,7 @@ O Pitaya também lê a exportação **Markdown & CSV**, mas ela não diz que tip
 
 1. Escolha **Import from Notion…**, **An export file** e **Continue**.
 2. Escolha o arquivo zip, sem descompactar.
-3. Confira o nome da pasta nova e selecione **Import**.
+3. Confira o nome da pasta e selecione **Import**.
 
 Por este caminho, nada é baixado da internet.
 
@@ -43,22 +43,25 @@ Só quem é dono do workspace pode criar uma conexão. Se não for o seu caso, u
 3. Na aba **Content access**, escolha **Edit access** e marque as páginas que quer importar. As que estão dentro delas vêm junto.
 4. Copie o token da aba **Configuration**.
 5. No Pitaya, escolha **Import from Notion…**, **Your Notion account** e **Continue**. Cole o token em **Key**.
-6. Escolha as páginas e selecione **Download**.
-7. Confira o nome da pasta nova e selecione **Import**.
+6. Escolha as páginas, confira o nome da pasta e selecione **Import**.
 
 Um link para uma página que você deixar de fora continua levando ao Notion.
 
-### Pare e continue depois
+### Continue depois
 
-As páginas vão primeiro para uma pasta do Pitaya neste computador, fora do seu cofre. Você pode parar ou fechar o app, e escolher **Import from Notion…** de novo para continuar com **Continue** ou apagar com **Discard**. O Pitaya apaga o que ficar uma semana sem uso.
+As páginas vão primeiro para uma pasta do Pitaya neste computador, fora do seu cofre. Se você cancelar, as que já chegaram viram notas, e **Import from Notion…** oferece continuar com o resto em **Continue** ou apagá-lo em **Discard**. Se você fechar o app, todas ficam esperando. O Pitaya apaga o que ficar uma semana sem uso.
 
 ### A sua chave
 
 A chave fica no cofre de senhas do seu computador, só vai para o Notion e é apagada junto com o que foi baixado: quando a importação termina, quando você a descarta ou depois da semana. **Forget Key** apaga a chave na hora. Depois, você pode apagar a conexão no Notion também.
 
-## O que vai para o seu cofre
+## Enquanto importa
 
-As notas vão para uma pasta nova, que só aparece quando a importação termina. Se você cancelar, nada fica no cofre. Em um cofre que sincroniza, as notas também vão para os seus outros dispositivos e para as pessoas que compartilham o cofre.
+A importação roda em segundo plano, e você pode continuar trabalhando. A barra de status mostra o andamento e, no fim, **See Result** conta o que veio e o que não veio.
+
+Para parar, selecione o andamento na barra de status e escolha **Cancel and Keep What Came**. As notas que chegaram até ali ficam, cada uma completa. A importação também para quando você fecha o cofre ou o app.
+
+Para trazer o resto, importe de novo para a mesma pasta. As notas que já vieram não vêm duas vezes e mantêm as suas mudanças. As que você apagou vêm de novo. Em um cofre que sincroniza, as notas também vão para os seus outros dispositivos e para as pessoas que compartilham o cofre.
 
 ## O que vem junto
 
@@ -111,7 +114,7 @@ Botões, permissões, comentários e o histórico das páginas não vêm.
 - **De um arquivo exportado:** outras visualizações, filtros e ordenação não estão nele. Um banco sem todas as linhas no arquivo continua uma tabela comum.
 - **Da conta:** gráficos, mapas, formulários e painéis ficam de fora, assim como filtros com "ou" ou com grupos, e os que usam uma data relativa que não seja hoje.
 
-No fim, o Pitaya lista o que ficou diferente. Quando há bancos, **Open Report** abre a nota `Notion import`, que diz o que aconteceu com cada propriedade e visualização.
+O resultado lista o que ficou diferente. **Open Report** abre a nota `Notion import` com tudo isso, e também o que aconteceu com cada propriedade e visualização.
 
 ## Veja também
 

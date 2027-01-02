@@ -1,5 +1,6 @@
 ---
 title: Plugins
+sidebarTitle: Overview
 description: Build reviewed, vault-scoped Pitaya plugins with the public API while keeping notes portable.
 ---
 
@@ -7,6 +8,23 @@ Plugins extend Pitaya through the public `@pitaya.md/api` package. A plugin is o
 default-exported `definePlugin({...})` object: a manifest, a settings schema, and declared
 contributions. Pitaya registers the contributions without running plugin code, runs `activate` or
 `load` on first use, and disposes everything together when the plugin is disabled.
+
+## Start here
+
+<Columns cols={2}>
+  <Card title="Getting Started" icon="rocket" href="/plugins/getting-started">
+    Scaffold a plugin with the CLI and run it against a local vault.
+  </Card>
+  <Card title="Manifest and Permissions" icon="file-text" href="/plugins/manifest-and-capabilities">
+    Declare plugin identity, the bundle path, and the runtime APIs the plugin calls.
+  </Card>
+  <Card title="Lifecycle and Bundling" icon="refresh-cw" href="/plugins/lifecycle-and-bundling">
+    Understand lazy activation, cleanup, and the bundle contract.
+  </Card>
+  <Card title="Pitaya CLI" icon="square-terminal" href="/developers/cli">
+    Install the CLI and run plugin work against a local vault.
+  </Card>
+</Columns>
 
 ## Extension surfaces
 
@@ -31,13 +49,6 @@ listing.
 
 Pitaya watches the vault plugin directory and reloads enabled plugins when plugin files
 change.
-
-## Start here
-
-- [Getting Started](/plugins/getting-started): Scaffold a plugin with the CLI and run it against a local vault.
-- [Manifest and Permissions](/plugins/manifest-and-capabilities): Declare plugin identity, the bundle path, and the runtime APIs the plugin calls.
-- [Lifecycle and Bundling](/plugins/lifecycle-and-bundling): Understand lazy activation, cleanup, and the bundle contract.
-- [Pitaya CLI](/developers/cli): Install the CLI and run plugin work against a local vault.
 
 ## Rules of thumb
 

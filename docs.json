@@ -1,6 +1,6 @@
 {
 	"$schema": "https://mintlify.com/docs.json",
-	"theme": "mint",
+	"theme": "luma",
 	"version": 2,
 	"name": "Pitaya",
 	"description": "Documentation of Pitaya, a local-first Markdown workspace.",
@@ -32,141 +32,341 @@
 		"languages": [
 			{
 				"language": "en",
-				"groups": [
+				"tabs": [
 					{
-						"group": "Get started",
-						"pages": ["get-started/welcome", "get-started/quickstart"]
-					},
-					{
-						"group": "Workspace",
-						"pages": [
-							"workspace/interface",
-							"workspace/navigation",
-							"workspace/organizing",
-							"workspace/markdown",
-							"workspace/databases",
-							"workspace/search",
-							"workspace/graph",
-							"workspace/canvas",
-							"workspace/importing-from-obsidian",
-							"workspace/importing-from-other-apps",
-							"workspace/importing-from-notion",
-							"workspace/local-markdown",
-							"workspace/opening-files",
-							"workspace/vault-folder",
-							"workspace/language"
+						"tab": "Use Pitaya",
+						"icon": "notebook-pen",
+						"groups": [
+							{
+								"group": "Get started",
+								"expanded": true,
+								"pages": [
+									"get-started/welcome",
+									"get-started/quickstart",
+									"workspace/interface"
+								]
+							},
+							{
+								"group": "Write and organize",
+								"expanded": false,
+								"pages": [
+									"workspace/markdown",
+									"workspace/organizing",
+									"workspace/navigation",
+									"workspace/search"
+								]
+							},
+							{
+								"group": "Databases and maps",
+								"expanded": false,
+								"pages": [
+									"workspace/databases",
+									"workspace/graph",
+									"workspace/canvas"
+								]
+							},
+							{
+								"group": "Bring your notes",
+								"expanded": false,
+								"pages": [
+									"workspace/importing-from-obsidian",
+									"workspace/importing-from-notion",
+									"workspace/importing-from-other-apps"
+								]
+							},
+							{
+								"group": "Sync",
+								"expanded": false,
+								"pages": [
+									"sync/overview",
+									"sync/settings"
+								]
+							},
+							{
+								"group": "Files and settings",
+								"expanded": false,
+								"pages": [
+									"workspace/local-markdown",
+									"workspace/opening-files",
+									"workspace/vault-folder",
+									"workspace/language"
+								]
+							}
 						]
 					},
 					{
-						"group": "Sync",
-						"pages": ["sync/overview", "sync/settings"]
-					},
-					{
-						"group": "Plugins",
-						"pages": [
-							"plugins/overview",
-							"plugins/getting-started",
-							"plugins/manifest-and-capabilities",
-							"plugins/lifecycle-and-bundling",
-							"plugins/commands-and-hotkeys",
-							"plugins/vault-editor-workspace",
-							"plugins/markdown-and-properties",
-							"plugins/views-settings-and-ui",
-							"plugins/storage-bookmarks-notifications",
-							"plugins/publishing-and-review"
+						"tab": "Themes",
+						"icon": "palette",
+						"groups": [
+							{
+								"group": "Get started",
+								"expanded": true,
+								"pages": [
+									"themes/overview",
+									"themes/getting-started"
+								]
+							},
+							{
+								"group": "Colors and text",
+								"expanded": false,
+								"pages": [
+									"themes/css-variables",
+									"themes/light-dark-and-system",
+									"themes/markdown-and-callouts",
+									"themes/fonts"
+								]
+							},
+							{
+								"group": "Icons, pictures, and options",
+								"expanded": false,
+								"pages": [
+									"themes/icons",
+									"themes/background-pictures",
+									"themes/options"
+								]
+							},
+							{
+								"group": "Reference",
+								"expanded": false,
+								"pages": [
+									"themes/manifest",
+									"themes/stable-hooks-and-selectors"
+								]
+							},
+							{
+								"group": "Publish",
+								"expanded": false,
+								"pages": [
+									"themes/best-practices",
+									"themes/publishing-and-review"
+								]
+							}
 						]
 					},
 					{
-						"group": "Themes",
-						"pages": [
-							"themes/overview",
-							"themes/getting-started",
-							"themes/manifest",
-							"themes/css-variables",
-							"themes/stable-hooks-and-selectors",
-							"themes/markdown-and-callouts",
-							"themes/light-dark-and-system",
-							"themes/options",
-							"themes/fonts",
-							"themes/icons",
-							"themes/background-pictures",
-							"themes/best-practices",
-							"themes/publishing-and-review"
+						"tab": "Plugins",
+						"icon": "blocks",
+						"groups": [
+							{
+								"group": "Get started",
+								"expanded": true,
+								"pages": [
+									"plugins/overview",
+									"plugins/getting-started"
+								]
+							},
+							{
+								"group": "How a plugin works",
+								"expanded": false,
+								"pages": [
+									"plugins/manifest-and-capabilities",
+									"plugins/lifecycle-and-bundling"
+								]
+							},
+							{
+								"group": "What a plugin can do",
+								"expanded": false,
+								"pages": [
+									"plugins/commands-and-hotkeys",
+									"plugins/vault-editor-workspace",
+									"plugins/markdown-and-properties",
+									"plugins/views-settings-and-ui",
+									"plugins/storage-bookmarks-notifications"
+								]
+							},
+							{
+								"group": "Publish",
+								"expanded": false,
+								"pages": [
+									"plugins/publishing-and-review"
+								]
+							}
 						]
 					},
 					{
-						"group": "Developer tools",
-						"pages": ["developers/cli"]
+						"tab": "CLI",
+						"icon": "square-terminal",
+						"groups": [
+							{
+								"group": "Pitaya CLI",
+								"expanded": true,
+								"pages": [
+									"developers/cli",
+									"developers/extensions",
+									"developers/agents"
+								]
+							}
+						]
 					}
 				]
 			},
 			{
 				"language": "pt-BR",
-				"groups": [
+				"tabs": [
 					{
-						"group": "Comece aqui",
-						"pages": ["pt/get-started/welcome", "pt/get-started/quickstart"]
-					},
-					{
-						"group": "Espaço de trabalho",
-						"pages": [
-							"pt/workspace/interface",
-							"pt/workspace/navigation",
-							"pt/workspace/organizing",
-							"pt/workspace/markdown",
-							"pt/workspace/databases",
-							"pt/workspace/search",
-							"pt/workspace/graph",
-							"pt/workspace/canvas",
-							"pt/workspace/importing-from-obsidian",
-							"pt/workspace/importing-from-other-apps",
-							"pt/workspace/importing-from-notion",
-							"pt/workspace/local-markdown",
-							"pt/workspace/opening-files",
-							"pt/workspace/vault-folder",
-							"pt/workspace/language"
+						"tab": "Usar o Pitaya",
+						"icon": "notebook-pen",
+						"groups": [
+							{
+								"group": "Comece aqui",
+								"expanded": true,
+								"pages": [
+									"pt/get-started/welcome",
+									"pt/get-started/quickstart",
+									"pt/workspace/interface"
+								]
+							},
+							{
+								"group": "Escrever e organizar",
+								"expanded": false,
+								"pages": [
+									"pt/workspace/markdown",
+									"pt/workspace/organizing",
+									"pt/workspace/navigation",
+									"pt/workspace/search"
+								]
+							},
+							{
+								"group": "Bancos de dados e mapas",
+								"expanded": false,
+								"pages": [
+									"pt/workspace/databases",
+									"pt/workspace/graph",
+									"pt/workspace/canvas"
+								]
+							},
+							{
+								"group": "Trazer as suas notas",
+								"expanded": false,
+								"pages": [
+									"pt/workspace/importing-from-obsidian",
+									"pt/workspace/importing-from-notion",
+									"pt/workspace/importing-from-other-apps"
+								]
+							},
+							{
+								"group": "Sincronização",
+								"expanded": false,
+								"pages": [
+									"pt/sync/overview",
+									"pt/sync/settings"
+								]
+							},
+							{
+								"group": "Arquivos e ajustes",
+								"expanded": false,
+								"pages": [
+									"pt/workspace/local-markdown",
+									"pt/workspace/opening-files",
+									"pt/workspace/vault-folder",
+									"pt/workspace/language"
+								]
+							}
 						]
 					},
 					{
-						"group": "Sincronização",
-						"pages": ["pt/sync/overview", "pt/sync/settings"]
-					},
-					{
-						"group": "Plugins",
-						"pages": [
-							"pt/plugins/overview",
-							"pt/plugins/getting-started",
-							"pt/plugins/manifest-and-capabilities",
-							"pt/plugins/lifecycle-and-bundling",
-							"pt/plugins/commands-and-hotkeys",
-							"pt/plugins/vault-editor-workspace",
-							"pt/plugins/markdown-and-properties",
-							"pt/plugins/views-settings-and-ui",
-							"pt/plugins/storage-bookmarks-notifications",
-							"pt/plugins/publishing-and-review"
+						"tab": "Temas",
+						"icon": "palette",
+						"groups": [
+							{
+								"group": "Comece aqui",
+								"expanded": true,
+								"pages": [
+									"pt/themes/overview",
+									"pt/themes/getting-started"
+								]
+							},
+							{
+								"group": "Cores e texto",
+								"expanded": false,
+								"pages": [
+									"pt/themes/css-variables",
+									"pt/themes/light-dark-and-system",
+									"pt/themes/markdown-and-callouts",
+									"pt/themes/fonts"
+								]
+							},
+							{
+								"group": "Ícones, imagens e opções",
+								"expanded": false,
+								"pages": [
+									"pt/themes/icons",
+									"pt/themes/background-pictures",
+									"pt/themes/options"
+								]
+							},
+							{
+								"group": "Referência",
+								"expanded": false,
+								"pages": [
+									"pt/themes/manifest",
+									"pt/themes/stable-hooks-and-selectors"
+								]
+							},
+							{
+								"group": "Publicar",
+								"expanded": false,
+								"pages": [
+									"pt/themes/best-practices",
+									"pt/themes/publishing-and-review"
+								]
+							}
 						]
 					},
 					{
-						"group": "Temas",
-						"pages": [
-							"pt/themes/overview",
-							"pt/themes/getting-started",
-							"pt/themes/manifest",
-							"pt/themes/css-variables",
-							"pt/themes/stable-hooks-and-selectors",
-							"pt/themes/markdown-and-callouts",
-							"pt/themes/light-dark-and-system",
-							"pt/themes/options",
-							"pt/themes/fonts",
-							"pt/themes/icons",
-							"pt/themes/background-pictures",
-							"pt/themes/best-practices",
-							"pt/themes/publishing-and-review"
+						"tab": "Plugins",
+						"icon": "blocks",
+						"groups": [
+							{
+								"group": "Comece aqui",
+								"expanded": true,
+								"pages": [
+									"pt/plugins/overview",
+									"pt/plugins/getting-started"
+								]
+							},
+							{
+								"group": "Como um plugin funciona",
+								"expanded": false,
+								"pages": [
+									"pt/plugins/manifest-and-capabilities",
+									"pt/plugins/lifecycle-and-bundling"
+								]
+							},
+							{
+								"group": "O que um plugin pode fazer",
+								"expanded": false,
+								"pages": [
+									"pt/plugins/commands-and-hotkeys",
+									"pt/plugins/vault-editor-workspace",
+									"pt/plugins/markdown-and-properties",
+									"pt/plugins/views-settings-and-ui",
+									"pt/plugins/storage-bookmarks-notifications"
+								]
+							},
+							{
+								"group": "Publicar",
+								"expanded": false,
+								"pages": [
+									"pt/plugins/publishing-and-review"
+								]
+							}
 						]
 					},
 					{
-						"group": "Ferramentas",
-						"pages": ["pt/developers/cli"]
+						"tab": "CLI",
+						"icon": "square-terminal",
+						"groups": [
+							{
+								"group": "Pitaya CLI",
+								"expanded": true,
+								"pages": [
+									"pt/developers/cli",
+									"pt/developers/extensions",
+									"pt/developers/agents"
+								]
+							}
+						]
 					}
 				]
 			}
@@ -181,5 +381,16 @@
 			"source": "/pt",
 			"destination": "/pt/get-started/welcome"
 		}
-	]
+	],
+	"icons": {
+		"library": "lucide"
+	},
+	"styling": {
+		"codeblocks": {
+			"theme": {
+				"light": "github-light",
+				"dark": "github-dark"
+			}
+		}
+	}
 }

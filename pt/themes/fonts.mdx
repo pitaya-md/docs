@@ -9,20 +9,22 @@ Um tema pode trazer as próprias fontes, para ter a mesma aparência em qualquer
 
 Ponha as fontes na pasta do tema. Sugerimos `fonts/`:
 
-```text
-warm-notes/
-  pitaya.json
-  light.css
-  dark.css
-  fonts/
-    warm-regular.ttf
-    warm-bold.ttf
-    warm-italic.ttf
-```
+<FileTree>
+
+- warm-notes/
+  - pitaya.json
+  - light.css
+  - dark.css
+  - fonts/
+    - warm-regular.ttf
+    - warm-bold.ttf
+    - warm-italic.ttf
+
+</FileTree>
 
 Declare cada arquivo com `@font-face` em toda folha de estilo que o usa, e dê o nome da família em uma variável. O caminho começa na pasta da folha de estilo:
 
-```css
+```css light.css
 @font-face {
 	font-family: "Warm";
 	src: url("fonts/warm-regular.ttf");

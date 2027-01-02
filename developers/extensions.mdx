@@ -1,0 +1,74 @@
+---
+title: Create and Publish with the CLI
+sidebarTitle: Create and publish
+description: Create a plugin, a theme, or a template, try it in a vault, check it, and publish it.
+---
+
+[Install the CLI](/developers/cli#install) first.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `pitaya create [name]` | Creates a project with `--plugin`, `--theme`, or `--template` |
+| `pitaya dev` | Copies the project to a vault and does it again on every change |
+| `pitaya check` | Runs the checks of the Marketplace |
+| `pitaya pack` | Writes the files of a release |
+| `pitaya publish [version]` | Releases a version and asks the Marketplace to list it |
+| `pitaya status` | Shows what the Marketplace has of your project |
+
+The other commands read `pitaya.json` to know what the project is.
+
+## Create
+
+```sh
+pitaya create word-count --plugin
+pitaya create sunset --theme
+pitaya create daily --template
+```
+
+A new project loads in Pitaya as it is. It comes with a git repository, installed dependencies, and GitHub workflows. Use `--no-git` and `--no-install` to leave them out, and `--id`, `--description`, `--author`, and `--dir` to fill in the rest.
+
+The workflows call `pitaya`, so they need it installed. Add this step before the others in each workflow:
+
+```yaml
+- run: npm install -g @pitaya.md/cli
+```
+
+## Try it in a vault
+
+```sh
+pitaya dev --vault ~/Notes
+pitaya dev --once    # install once and exit
+pitaya dev --clean   # remove the copy that this command made
+```
+
+A plugin goes to `<vault>/.pitaya/plugins/<id>`, a theme to `<vault>/.pitaya/themes/<id>`, and Pitaya loads it again by itself. Without `--vault`, the command uses `PITAYA_VAULT`, the vault that holds the current folder, or the last one you used. The settings and data of a plugin are never replaced.
+
+## Check
+
+```sh
+pitaya check
+pitaya check --strict   # warnings fail too
+pitaya check --json     # a report for other programs
+```
+
+It builds the project, loads it as Pitaya does, and looks at ids, versions, permissions, stylesheets, and sizes:
+
+- The bundle of a plugin fails above 5 MB and warns above 1 MB. `eval` and `new Function` fail.
+- A stylesheet fails above 200 KB and warns above 50 KB. `@import` and addresses on the internet warn, and `pitaya publish` refuses a project with warnings.
+
+## Pack and publish
+
+```sh
+pitaya publish         # the version in pitaya.json, the first time
+pitaya publish minor   # later: patch, minor, major, or a version
+pitaya pack            # only write the files of a release
+```
+
+`pack` writes the files to `dist/pitaya-build/assets`. See how to publish a [plugin](/plugins/publishing-and-review) or a [theme](/themes/publishing-and-review).
+
+## Related
+
+- [Your First Plugin](/plugins/getting-started)
+- [Your First Theme](/themes/getting-started)

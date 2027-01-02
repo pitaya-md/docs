@@ -1,5 +1,6 @@
 ---
 title: Primeiros passos com plugins
+sidebarTitle: Seu primeiro plugin
 description: Crie um pequeno plugin com um comando, monte-o e carregue-o em um cofre local do Pitaya.
 ---
 
@@ -14,21 +15,26 @@ cd hello-pitaya
 
 A CLI escreve um projeto que já abre no Pitaya, com workflows de verificação e publicação. Depois, inicia o git e instala as dependências.
 
-```text
-hello-pitaya/
-  pitaya.json
-  package.json
-  tsconfig.json
-  src/index.ts
-  vendor/pitaya-api/
-  .github/workflows/
-```
+<FileTree>
+
+- hello-pitaya/
+  - pitaya.json
+  - package.json
+  - tsconfig.json
+  - src/
+    - index.ts
+  - vendor/
+    - pitaya-api/
+  - .github/
+    - workflows/
+
+</FileTree>
 
 ## pitaya.json
 
 `pitaya.json` é a única fonte da identidade do plugin:
 
-```json
+```json pitaya.json
 {
 	"id": "hello-pitaya",
 	"name": "Hello Pitaya",
@@ -48,7 +54,7 @@ O Pitaya lê esse arquivo antes de rodar qualquer código do plugin: quais arqui
 
 ## Pacote
 
-```json
+```json package.json
 {
 	"name": "hello-pitaya",
 	"private": true,
@@ -75,7 +81,7 @@ O pacote é CommonJS para navegador. Só `@pitaya.md/api` pode ficar de fora; to
 
 ## Entrada do plugin
 
-```ts
+```ts src/index.ts
 import { definePlugin, type PluginManifest } from "@pitaya.md/api"
 import manifest from "../pitaya.json"
 

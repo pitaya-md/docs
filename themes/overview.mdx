@@ -1,11 +1,29 @@
 ---
 title: Themes
+sidebarTitle: Overview
 description: Build vault-scoped Pitaya themes with paired light and dark CSS files.
 ---
 
 Themes are CSS files that belong to a vault. Pitaya discovers theme folders in the active vault,
 parses each `pitaya.json`, registers a light/dark theme family, and loads only the active CSS
 variant on demand.
+
+## Start here
+
+<Columns cols={2}>
+  <Card title="Getting Started With Themes" icon="rocket" href="/themes/getting-started">
+    Create a minimal theme with manifest, light.css, and dark.css.
+  </Card>
+  <Card title="Theme Manifest" icon="file-text" href="/themes/manifest">
+    Define theme identity and safe stylesheet paths.
+  </Card>
+  <Card title="CSS Variables" icon="swatch-book" href="/themes/css-variables">
+    Use Pitaya tokens before reaching for selectors.
+  </Card>
+  <Card title="Stable Hooks and Selectors" icon="crosshair" href="/themes/stable-hooks-and-selectors">
+    Target documented hooks when variables are not enough.
+  </Card>
+</Columns>
 
 ## Install location
 
@@ -15,13 +33,6 @@ variant on demand.
   light.css
   dark.css
 ```
-
-## Start here
-
-- [Getting Started With Themes](/themes/getting-started): Create a minimal theme with manifest, light.css, and dark.css.
-- [Theme Manifest](/themes/manifest): Define theme identity and safe stylesheet paths.
-- [CSS Variables](/themes/css-variables): Use Pitaya tokens before reaching for selectors.
-- [Stable Hooks and Selectors](/themes/stable-hooks-and-selectors): Target documented hooks when variables are not enough.
 
 ## Mental Model
 

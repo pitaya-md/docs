@@ -1,0 +1,29 @@
+---
+title: Agentes e as suas notas
+sidebarTitle: Agentes
+description: Deixe um agente ler, lembrar e mudar notas com o comando pitaya, só onde você autorizar.
+---
+
+Um agente pode usar o comando `pitaya` para ler o que você autoriza, lembrar de coisas entre conversas e mudar notas.
+
+Antes, [instale a CLI](/pt/developers/cli#instalar).
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `pitaya recall [busca]` | Encontra os trechos que importam |
+| `pitaya read <caminho>` | Lê uma nota |
+| `pitaya remember` | Guarda uma memória. `revise` e `retire` a mudam |
+| `pitaya suggest` e `suggest-note` | Propõem uma mudança que você aceita ou recusa no Pitaya |
+| `pitaya mcp` | Oferece as mesmas ferramentas pelo Model Context Protocol |
+
+Todos precisam de `--agent` com o nome do agente:
+
+```sh
+pitaya recall "plano de lançamento" --agent codex --vault ~/Notes
+```
+
+## Em uma máquina sem o cofre
+
+Crie um acesso no app e coloque a linha dele em `PITAYA_AGENT`. O comando passa a trabalhar com o cofre no servidor de sincronização, só nas pastas que o acesso alcança. Quando o acesso permite edição, o agente também tem `list`, `write`, `edit`, `move` e `delete`. Essa linha é um segredo: não a coloque em repositórios nem em logs.

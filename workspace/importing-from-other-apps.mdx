@@ -75,6 +75,22 @@ Queries and other macros stay as text, and pages in Org mode come as files. Whit
 
 Notes in the trash stay in Bear, and pinned notes are not pinned in Pitaya.
 
+## Apple Notes
+
+This needs macOS 26 or later, where Notes can export Markdown.
+
+1. In Notes, choose **Export as** in the File menu and then **Markdown**, and save the notes into one folder.
+2. In Pitaya, choose **Import from Another App…** and **Apple Notes**, and then that folder.
+3. Check the name of the new folder and select **Import**.
+
+The text, the pictures, and the other files come as Notes exported them. What Notes leaves out of its export does not come. To import again later, export into the same folder, because Pitaya knows the notes by their place in it.
+
+## Any other app
+
+When an app exports Markdown, choose **Markdown Folder** and then the folder with its `.md` files. Notes, folders, and files come as they are, and the links between them lead to the same notes. Properties between two lines of `---` come too.
+
+You can also work in that folder without a copy: see [Local Markdown](/workspace/local-markdown).
+
 ## Related
 
 - [Importing from Obsidian](/workspace/importing-from-obsidian)

@@ -1,0 +1,46 @@
+---
+title: Importing from Other Apps
+description: Bring your notes, files, tags, and links from another app into a folder of your vault.
+---
+
+Choose **Import from Another App…** in the File menu or in the command palette, and then the app. What you have in the other app stays as it is, and nothing is downloaded.
+
+Two apps have a page of their own: [Importing from Obsidian](/workspace/importing-from-obsidian) and [Importing from Notion](/workspace/importing-from-notion).
+
+## While it runs
+
+The import runs in the background, so you can go on working. The status bar shows how far it is, and **See Result** tells at the end what came and what did not.
+
+To stop, select the progress in the status bar and choose **Cancel and Keep What Came**. The notes that came until then stay, each one complete. An import also stops when you close the vault or the app.
+
+To bring the rest, or what is new, import again into the same folder. Notes that came before do not come twice and keep your changes. Notes that you deleted come again, and the result says how many.
+
+When something is different in Pitaya or stayed out, **Open Report** opens a note that lists it.
+
+## Evernote
+
+1. In Evernote on a computer, select a notebook, and choose to export it in the ENEX format, with its tags.
+2. In Pitaya, choose **Import from Another App…** and **Evernote**.
+3. Choose the `.enex` files. You can choose several at once.
+4. Check the name of the folder and select **Import**.
+
+Each file becomes a folder with the name of the file. Choose the files of all notebooks together, so that links between their notes find each other.
+
+| In Evernote | In Pitaya |
+| --- | --- |
+| Headings, lists, checklists, tables, code, highlights | The same in Markdown |
+| Pictures, PDFs, audio, and other files | Files in the folder **Attachments**, shown in the note. A file that is in many notes comes once |
+| Tags | Tags. Spaces and signs become `-` |
+| Created and updated | Date properties. The file of the note also keeps the exact time of the last change |
+| Address of a web clip, and author | The properties `source` and `author` |
+| Tasks, with due dates and reminders | Tasks. One that repeats comes with its next date only |
+| Reminder of a note | The date property `reminder` |
+| Links between notes | `[[links]]`, when only one of the notes has that title. The file does not say more about where a link leads |
+
+Encrypted text stays in Evernote, because only your password opens it. The colors of text and the place where a note was made do not come.
+
+## Related
+
+- [Importing from Obsidian](/workspace/importing-from-obsidian)
+- [Importing from Notion](/workspace/importing-from-notion)
+- [Organizing Notes](/workspace/organizing)

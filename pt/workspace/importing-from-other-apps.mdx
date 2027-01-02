@@ -1,0 +1,46 @@
+---
+title: Como importar de outros apps
+description: Traga suas notas, arquivos, tags e links de outro app para uma pasta do seu cofre.
+---
+
+Escolha **Import from Another App…** no menu File ou na paleta de comandos e, depois, o app. O que você tem no outro app fica como está, e nada é baixado.
+
+Dois apps têm uma página só deles: [Como importar do Obsidian](/pt/workspace/importing-from-obsidian) e [Como importar do Notion](/pt/workspace/importing-from-notion).
+
+## Enquanto importa
+
+A importação roda em segundo plano, então você pode continuar trabalhando. A barra de status mostra o andamento, e **See Result** conta no fim o que veio e o que não veio.
+
+Para parar, selecione o andamento na barra de status e escolha **Cancel and Keep What Came**. As notas que já vieram ficam, cada uma completa. A importação também para quando você fecha o cofre ou o app.
+
+Para trazer o resto, ou o que é novo, importe de novo para a mesma pasta. As notas que já vieram não se repetem e mantêm suas mudanças. As que você apagou voltam, e o resultado diz quantas.
+
+Quando algo fica diferente no Pitaya ou não vem, **Open Report** abre uma nota com a lista.
+
+## Evernote
+
+1. No Evernote do computador, selecione um caderno e escolha exportá-lo no formato ENEX, com as tags.
+2. No Pitaya, escolha **Import from Another App…** e **Evernote**.
+3. Escolha os arquivos `.enex`. Você pode escolher vários de uma vez.
+4. Confira o nome da pasta e selecione **Import**.
+
+Cada arquivo vira uma pasta com o nome do arquivo. Escolha os arquivos de todos os cadernos juntos, para que os links entre as notas deles se encontrem.
+
+| No Evernote | No Pitaya |
+| --- | --- |
+| Títulos, listas, checklists, tabelas, código, destaques | O mesmo em Markdown |
+| Imagens, PDFs, áudio e outros arquivos | Arquivos na pasta **Attachments**, mostrados na nota. Um arquivo que está em várias notas vem uma vez só |
+| Tags | Tags. Espaços e sinais viram `-` |
+| Criação e atualização | Propriedades de data. O arquivo da nota também guarda a hora exata da última mudança |
+| Endereço de um recorte da web e autor | As propriedades `source` e `author` |
+| Tarefas, com prazos e lembretes | Tarefas. Uma que se repete vem só com a próxima data |
+| Lembrete de uma nota | A propriedade de data `reminder` |
+| Links entre notas | `[[links]]`, quando só uma das notas tem aquele título. O arquivo não diz mais do que isso sobre o destino de um link |
+
+O texto criptografado fica no Evernote, porque só a sua senha o abre. As cores do texto e o lugar onde a nota foi feita não vêm.
+
+## Relacionados
+
+- [Como importar do Obsidian](/pt/workspace/importing-from-obsidian)
+- [Como importar do Notion](/pt/workspace/importing-from-notion)
+- [Como organizar as notas](/pt/workspace/organizing)

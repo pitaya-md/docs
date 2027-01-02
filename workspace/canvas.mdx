@@ -1,0 +1,57 @@
+---
+title: Canvas
+description: Arrange notes, pictures, and ideas on an endless page, in a file that Obsidian and other apps open too.
+---
+
+A canvas is a page without borders. Cards on it hold text, notes, pictures, and links, and arrows connect them. Canvases are in the desktop app.
+
+Each one is a `.canvas` file in your vault, in the open format [JSON Canvas](https://jsoncanvas.org), which Obsidian uses too. Pitaya changes only what you change, and keeps everything else in the file as it was.
+
+## Make a canvas
+
+Choose **New Canvas** in the File menu, in the command palette, or in the menu of a folder. To open one that you have, select it in the file list.
+
+## Cards
+
+| Action | Result |
+| --- | --- |
+| Double-click an empty place, or **Add Card** | Write a new card |
+| **Add Note…** | Show a note of the vault in a card |
+| Double-click a card with text | Change its text, in Markdown as in a note |
+| Click the name of a note, or double-click its card | Open the note. Hold `⌘` for a new tab |
+| Drag a card | Move it. A group takes along what is inside of it |
+| Drag a border | Resize the card |
+| Drag from the dot on a side to another card | Connect the two with an arrow |
+| `Delete` or `Backspace` | Delete what is selected, with its arrows. The notes stay in the vault |
+
+`⌘Z` takes back each step. On Windows and Linux, use `Ctrl` instead of `⌘`.
+
+## Select
+
+Click a card to select it, and click again to select its text or follow its links. Hold `⇧` and click to select more, or hold `⇧` and drag over an area. The arrow keys move what is selected, and `Esc` leaves it.
+
+## Move around
+
+| Action | Result |
+| --- | --- |
+| Scroll, or drag the background | Move the page |
+| Pinch, `⌘` and scroll, `+` or `-` | Zoom |
+| The arrow keys, with nothing selected | Move the page. Hold `⇧` to go farther |
+
+## Links and search
+
+- When you rename or move a note, the cards that show it and the links in their text follow.
+- A link in a card counts as a link to the note, also in the [graph](/workspace/graph) with **Attachments** on.
+- **Search**, in the left sidebar, finds the text of cards.
+
+## What is different
+
+- Colors, groups, and the labels of arrows show as they are in the file, but you cannot change them in Pitaya yet.
+- A card with a website shows its address. Pitaya does not load the page.
+- When two devices change the same canvas at the same time, [sync](/sync/overview) keeps both versions side by side.
+- A damaged file stays as it is, and Pitaya says why it cannot show it.
+
+## Related
+
+- [Importing from Obsidian](/workspace/importing-from-obsidian)
+- [Markdown Syntax](/workspace/markdown)

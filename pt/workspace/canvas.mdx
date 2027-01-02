@@ -1,0 +1,57 @@
+---
+title: Canvas
+description: Organize notas, imagens e ideias em uma página sem fim, em um arquivo que o Obsidian e outros apps também abrem.
+---
+
+Um canvas é uma página sem bordas. Os cartões nele guardam texto, notas, imagens e links, e as setas ligam um ao outro. O canvas está no app de computador.
+
+Cada um é um arquivo `.canvas` no seu cofre, no formato aberto [JSON Canvas](https://jsoncanvas.org), que o Obsidian também usa. O Pitaya muda só o que você muda e mantém todo o resto do arquivo como estava.
+
+## Crie um canvas
+
+Escolha **New Canvas** no menu File, na paleta de comandos ou no menu de uma pasta. Para abrir um que você já tem, selecione o arquivo na lista.
+
+## Cartões
+
+| Ação | Resultado |
+| --- | --- |
+| Clicar duas vezes em um lugar vazio, ou **Add Card** | Escreve um cartão novo |
+| **Add Note…** | Mostra uma nota do cofre em um cartão |
+| Clicar duas vezes em um cartão com texto | Muda o texto, em Markdown como em uma nota |
+| Clicar no nome de uma nota, ou duas vezes no cartão dela | Abre a nota. Segure `⌘` para abrir em uma aba nova |
+| Arrastar um cartão | Move o cartão. Um grupo leva junto o que está dentro dele |
+| Arrastar uma borda | Muda o tamanho do cartão |
+| Arrastar do ponto em um lado até outro cartão | Liga os dois com uma seta |
+| `Delete` ou `Backspace` | Apaga o que está selecionado, com as setas. As notas continuam no cofre |
+
+`⌘Z` desfaz cada passo. No Windows e no Linux, use `Ctrl` no lugar de `⌘`.
+
+## Seleção
+
+Clique em um cartão para selecionar, e clique de novo para selecionar o texto ou seguir os links dele. Segure `⇧` e clique para selecionar mais, ou segure `⇧` e arraste sobre uma área. As setas do teclado movem o que está selecionado, e `Esc` tira a seleção.
+
+## Como se mover
+
+| Ação | Resultado |
+| --- | --- |
+| Rolar, ou arrastar o fundo | Move a página |
+| Fazer pinça, `⌘` e rolar, `+` ou `-` | Aproxima ou afasta |
+| As setas do teclado, sem nada selecionado | Move a página. Segure `⇧` para ir mais longe |
+
+## Links e busca
+
+- Quando você renomeia ou move uma nota, os cartões que a mostram e os links no texto deles acompanham.
+- Um link em um cartão conta como um link para a nota, também no [grafo](/pt/workspace/graph) com **Attachments** ligado.
+- **Search**, na barra lateral esquerda, encontra o texto dos cartões.
+
+## O que é diferente
+
+- As cores, os grupos e os textos das setas aparecem como estão no arquivo, mas ainda não dá para mudá-los no Pitaya.
+- Um cartão com um site mostra o endereço. O Pitaya não carrega a página.
+- Quando dois aparelhos mudam o mesmo canvas ao mesmo tempo, a [sincronização](/pt/sync/overview) guarda as duas versões lado a lado.
+- Um arquivo danificado fica como está, e o Pitaya diz por que não pode mostrá-lo.
+
+## Veja também
+
+- [Como importar do Obsidian](/pt/workspace/importing-from-obsidian)
+- [Sintaxe do Markdown](/pt/workspace/markdown)

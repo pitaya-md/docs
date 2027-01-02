@@ -1,0 +1,74 @@
+---
+title: Como criar e publicar com a CLI
+sidebarTitle: Criar e publicar
+description: Crie um plugin, um tema ou um modelo, teste em um cofre, confira e publique.
+---
+
+Antes, [instale a CLI](/pt/developers/cli#instalar).
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `pitaya create [nome]` | Cria um projeto com `--plugin`, `--theme` ou `--template` |
+| `pitaya dev` | Copia o projeto para um cofre e repete a cada mudança |
+| `pitaya check` | Roda as verificações do Marketplace |
+| `pitaya pack` | Escreve os arquivos de uma versão |
+| `pitaya publish [versão]` | Lança uma versão e pede a entrada no Marketplace |
+| `pitaya status` | Mostra o que o Marketplace tem do seu projeto |
+
+Os outros comandos leem `pitaya.json` para saber o que o projeto é.
+
+## Criar
+
+```sh
+pitaya create word-count --plugin
+pitaya create sunset --theme
+pitaya create daily --template
+```
+
+Um projeto novo já abre no Pitaya como está. Ele vem com um repositório git, as dependências instaladas e workflows do GitHub. Use `--no-git` e `--no-install` para dispensá-los, e `--id`, `--description`, `--author` e `--dir` para preencher o resto.
+
+Os workflows chamam `pitaya`, então precisam dele instalado. Acrescente este passo antes dos outros em cada workflow:
+
+```yaml
+- run: npm install -g @pitaya.md/cli
+```
+
+## Testar em um cofre
+
+```sh
+pitaya dev --vault ~/Notes
+pitaya dev --once    # instala uma vez e termina
+pitaya dev --clean   # remove a cópia que este comando fez
+```
+
+Um plugin vai para `<vault>/.pitaya/plugins/<id>`, um tema para `<vault>/.pitaya/themes/<id>`, e o Pitaya os recarrega sozinho. Sem `--vault`, o comando usa `PITAYA_VAULT`, o cofre que contém a pasta atual ou o último que você usou. As configurações e os dados de um plugin nunca são substituídos.
+
+## Conferir
+
+```sh
+pitaya check
+pitaya check --strict   # avisos também falham
+pitaya check --json     # um relatório para outros programas
+```
+
+Ele monta o projeto, carrega-o como o Pitaya faz e confere ids, versões, permissões, folhas de estilo e tamanhos:
+
+- O pacote de um plugin falha acima de 5 MB e gera um aviso acima de 1 MB. `eval` e `new Function` falham.
+- Uma folha de estilo falha acima de 200 KB e gera um aviso acima de 50 KB. `@import` e endereços da internet geram um aviso, e o `pitaya publish` recusa um projeto com avisos.
+
+## Empacotar e publicar
+
+```sh
+pitaya publish         # a versão de pitaya.json, na primeira vez
+pitaya publish minor   # depois: patch, minor, major ou uma versão
+pitaya pack            # só escreve os arquivos da versão
+```
+
+`pack` escreve os arquivos em `dist/pitaya-build/assets`. Veja como publicar um [plugin](/pt/plugins/publishing-and-review) ou um [tema](/pt/themes/publishing-and-review).
+
+## Veja também
+
+- [Seu primeiro plugin](/pt/plugins/getting-started)
+- [Seu primeiro tema](/pt/themes/getting-started)

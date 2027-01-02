@@ -1,9 +1,27 @@
 ---
 title: Plugins
+sidebarTitle: Visão geral
 description: Crie plugins revisados, instalados por cofre, com a API pública do Pitaya, sem prender as notas ao app.
 ---
 
 Plugins estendem o Pitaya pelo pacote público `@pitaya.md/api`. Um plugin é um objeto `definePlugin({...})` exportado por padrão: um manifesto, um esquema de configurações e as contribuições declaradas. O Pitaya registra as contribuições sem rodar o código do plugin, roda `activate` ou `load` no primeiro uso e descarta tudo junto quando o plugin é desligado.
+
+## Comece aqui
+
+<Columns cols={2}>
+  <Card title="Primeiros passos" icon="rocket" href="/pt/plugins/getting-started">
+    Crie um plugin com a CLI e rode-o em um cofre local.
+  </Card>
+  <Card title="Manifesto e permissões" icon="file-text" href="/pt/plugins/manifest-and-capabilities">
+    Declare a identidade do plugin, o caminho do pacote e as APIs que ele chama.
+  </Card>
+  <Card title="Ciclo de vida e empacotamento" icon="refresh-cw" href="/pt/plugins/lifecycle-and-bundling">
+    Entenda a ativação sob demanda, a limpeza e o formato do pacote.
+  </Card>
+  <Card title="Pitaya CLI" icon="square-terminal" href="/pt/developers/cli">
+    Instale a CLI e trabalhe em um cofre local.
+  </Card>
+</Columns>
 
 ## O que um plugin pode acrescentar
 
@@ -21,13 +39,6 @@ Plugins podem contribuir com comandos, regras de Markdown, tipos de propriedade,
 ```
 
 O Pitaya observa essa pasta e recarrega os plugins ligados quando os arquivos mudam.
-
-## Comece aqui
-
-- [Primeiros passos](/pt/plugins/getting-started): crie um plugin com a CLI e rode-o em um cofre local.
-- [Manifesto e permissões](/pt/plugins/manifest-and-capabilities): declare a identidade do plugin, o caminho do pacote e as APIs que ele chama.
-- [Ciclo de vida e empacotamento](/pt/plugins/lifecycle-and-bundling): entenda a ativação sob demanda, a limpeza e o formato do pacote.
-- [Pitaya CLI](/pt/developers/cli): instale a CLI e trabalhe em um cofre local.
 
 ## Regras práticas
 

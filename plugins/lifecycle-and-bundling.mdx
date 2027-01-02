@@ -18,7 +18,7 @@ A plugin bundle default-exports the result of `definePlugin(...)` from `@pitaya.
 4. **Disable.** Every registration, context subscription (`onChange`, `onFileEvent`, ...), and the
    cleanup returned by `activate` is disposed together.
 
-```ts
+```ts src/index.ts
 export default definePlugin({
 	manifest: manifest as PluginManifest,
 	activation: "startup",

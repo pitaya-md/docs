@@ -1,0 +1,29 @@
+---
+title: Agents and Your Notes
+sidebarTitle: Agents
+description: Let an agent read, remember, and change notes with the pitaya command, only where you allow it.
+---
+
+An agent can use the `pitaya` command to read what you allow, remember things between conversations, and change notes.
+
+[Install the CLI](/developers/cli#install) first.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `pitaya recall [query]` | Finds the passages that matter |
+| `pitaya read <path>` | Reads a note |
+| `pitaya remember` | Stores a memory. `revise` and `retire` change it |
+| `pitaya suggest` and `suggest-note` | Propose a change that you accept or refuse in Pitaya |
+| `pitaya mcp` | Serves the same tools over the Model Context Protocol |
+
+Each of them needs `--agent` with the name of the agent:
+
+```sh
+pitaya recall "launch plan" --agent codex --vault ~/Notes
+```
+
+## On a machine without the vault
+
+Create an access in the app and put its line in `PITAYA_AGENT`. The command then works with the vault on the sync server, only in the folders that the access reaches. When the access allows edits, the agent also has `list`, `write`, `edit`, `move`, and `delete`. That line is a secret: keep it out of repositories and logs.

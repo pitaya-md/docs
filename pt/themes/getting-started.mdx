@@ -1,5 +1,6 @@
 ---
 title: Primeiros passos com temas
+sidebarTitle: Seu primeiro tema
 description: Crie um tema mínimo do Pitaya com manifesto, light.css, dark.css e uma pasta no cofre.
 ---
 
@@ -14,16 +15,18 @@ cd warm-notes
 
 A CLI escreve um tema que já abre no Pitaya, com workflows de verificação e publicação. O mínimo é:
 
-```text
-warm-notes/
-  pitaya.json
-  light.css
-  dark.css
-```
+<FileTree>
+
+- warm-notes/
+  - pitaya.json
+  - light.css
+  - dark.css
+
+</FileTree>
 
 ## Manifesto
 
-```json
+```json pitaya.json
 {
 	"id": "warm-notes",
 	"name": "warm-notes",
@@ -45,7 +48,7 @@ warm-notes/
 
 ## CSS claro
 
-```css
+```css light.css
 body.theme-warm-notes-light {
 	color-scheme: light;
 	--bg-primary: #fbfaf6;
@@ -65,7 +68,7 @@ body.theme-warm-notes-light {
 
 ## CSS escuro
 
-```css
+```css dark.css
 body.theme-warm-notes-dark {
 	color-scheme: dark;
 	--bg-primary: #201f1d;

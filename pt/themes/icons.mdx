@@ -27,19 +27,21 @@ Um callout pode ter qualquer tipo, até um que o Pitaya não conhece, como `idea
 
 Ponha os ícones na pasta do tema. Sugerimos `icons/`:
 
-```text
-warm-notes/
-  pitaya.json
-  light.css
-  dark.css
-  icons/
-    done.svg
-    idea.svg
-```
+<FileTree>
+
+- warm-notes/
+  - pitaya.json
+  - light.css
+  - dark.css
+  - icons/
+    - done.svg
+    - idea.svg
+
+</FileTree>
 
 Indique cada arquivo na variável dele. O caminho começa na pasta da folha de estilo:
 
-```css
+```css light.css
 body.theme-warm-notes-light {
 	--task-checkbox-checked-icon: url("icons/done.svg");
 	--callout-idea-icon: url("icons/idea.svg");

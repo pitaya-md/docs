@@ -1,0 +1,113 @@
+:root {
+	--docs-radius: 14px;
+	--docs-line: #e4e0d8;
+	--docs-code: #ffffff;
+	--docs-soft: #f3f0ea;
+}
+
+.dark {
+	--docs-line: #35322e;
+	--docs-code: #211f1d;
+	--docs-soft: #2a2825;
+}
+
+[data-layout-item="assistant-bar"] {
+	display: none;
+}
+
+[data-component-item="code-block"] {
+	position: relative;
+	gap: 0;
+	overflow: hidden;
+	padding: 0;
+	border: 1px solid var(--docs-line);
+	border-radius: var(--docs-radius);
+	background: var(--docs-code);
+}
+
+[data-component-item="code-block-header"] {
+	height: 40px;
+	padding-inline: 10px 8px;
+	border-bottom: 1px solid var(--docs-line);
+}
+
+[data-component-item="code-block-title"] {
+	font-size: 13px;
+	font-weight: 500;
+}
+
+[data-component-item="code-block-content"],
+[data-component-item="code-block-card"],
+[data-component-item="code-block-viewport"],
+[data-component-item="code-block-code"] {
+	border-radius: 0;
+}
+
+[data-component-item="code-block-card"] {
+	background: var(--docs-code) !important;
+	box-shadow: none;
+}
+
+[data-component-item="code-block-card"]::after {
+	display: none;
+}
+
+[data-component-item="code-block-code"] {
+	padding-block: 12px;
+}
+
+[data-component-item="code-block-header"]:has(> [data-component-item="code-block-title"]:empty) {
+	position: absolute;
+	top: 7px;
+	right: 7px;
+	z-index: 3;
+	height: auto;
+	padding: 0;
+	border: 0;
+	border-radius: 9px;
+	background: var(--docs-code);
+}
+
+[data-layout-item="sidebar-item"],
+[data-layout-item="sidebar-group-trigger"],
+[data-layout-item="search-entry"],
+[data-layout-item="assistant-entry"],
+[data-layout-item="more-menu"] {
+	border-radius: 10px;
+}
+
+[data-layout-item="sidebar-item"][aria-current="page"] {
+	background: var(--docs-soft);
+}
+
+[data-component-item="card"],
+[data-component-item="tree"],
+[data-component-item="alert"],
+[data-layout-item="pagination-previous"],
+[data-layout-item="pagination-next"] {
+	border-radius: var(--docs-radius);
+}
+
+[data-layout-item="table-of-contents-item"] > svg {
+	display: none;
+}
+
+[data-layout-item="table-of-contents-item"] {
+	padding-inline-start: 0;
+}
+
+[data-component-item="code-block"]:has([data-component-item="code-block-title"]:empty)
+	[data-component-item="code-block-code"] {
+	padding-inline-end: 44px;
+}
+
+[data-component-item="code-block-action"] {
+	display: none;
+}
+
+@media (hover: hover) {
+	[data-component-item="code-block"]:is(:hover, :focus-within)
+		[data-component-item="code-block-action"] {
+		display: inline-flex;
+	}
+}

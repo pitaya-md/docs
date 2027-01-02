@@ -10,21 +10,23 @@ them in the interface and in notes. Exported pages and PDFs do not.
 
 Put the fonts in the folder of the theme. We suggest `fonts/`:
 
-```text
-warm-notes/
-  pitaya.json
-  light.css
-  dark.css
-  fonts/
-    warm-regular.ttf
-    warm-bold.ttf
-    warm-italic.ttf
-```
+<FileTree>
+
+- warm-notes/
+  - pitaya.json
+  - light.css
+  - dark.css
+  - fonts/
+    - warm-regular.ttf
+    - warm-bold.ttf
+    - warm-italic.ttf
+
+</FileTree>
 
 Declare each file with `@font-face` in every stylesheet that uses it, and name the family in a
 variable. The path starts at the folder of the stylesheet:
 
-```css
+```css light.css
 @font-face {
 	font-family: "Warm";
 	src: url("fonts/warm-regular.ttf");

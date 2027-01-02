@@ -1,5 +1,6 @@
 ---
 title: Getting Started With Themes
+sidebarTitle: Your first theme
 description: Create a minimal Pitaya theme with a manifest, light.css, dark.css, and vault install location.
 ---
 
@@ -15,16 +16,18 @@ cd warm-notes
 The CLI writes a theme that loads in Pitaya as-is, with CI and release workflows. The minimal shape
 is:
 
-```text
-warm-notes/
-  pitaya.json
-  light.css
-  dark.css
-```
+<FileTree>
+
+- warm-notes/
+  - pitaya.json
+  - light.css
+  - dark.css
+
+</FileTree>
 
 ## Manifest
 
-```json
+```json pitaya.json
 {
 	"id": "warm-notes",
 	"name": "warm-notes",
@@ -47,7 +50,7 @@ Pitaya registers two runtime theme names:
 
 ## Light CSS
 
-```css
+```css light.css
 body.theme-warm-notes-light {
 	color-scheme: light;
 	--bg-primary: #fbfaf6;
@@ -67,7 +70,7 @@ body.theme-warm-notes-light {
 
 ## Dark CSS
 
-```css
+```css dark.css
 body.theme-warm-notes-dark {
 	color-scheme: dark;
 	--bg-primary: #201f1d;

@@ -12,7 +12,7 @@ O pacote de um plugin exporta por padrão o resultado de `definePlugin(...)`, de
 3. **Ativar (sob demanda).** Na primeira execução de um comando, na primeira vez que uma tela aparece ou logo de início com `activation: "startup"`, o Pitaya espera `load()`, se houver, e depois `activate(ctx)` da definição e da implementação carregada.
 4. **Desligar.** Todos os registros, as inscrições (`onChange`, `onFileEvent`, ...) e a limpeza devolvida por `activate` são descartados juntos.
 
-```ts
+```ts src/index.ts
 export default definePlugin({
 	manifest: manifest as PluginManifest,
 	activation: "startup",

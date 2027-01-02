@@ -1,0 +1,55 @@
+---
+title: Como importar do Obsidian
+description: Traga um cofre do Obsidian com as notas, os canvas, os temas, os plugins e os atalhos do teclado.
+---
+
+O Pitaya lê os mesmos arquivos Markdown que o Obsidian, então há dois jeitos de continuar com as suas notas. O Obsidian não precisa estar instalado, e as configurações dele ficam como estão nos dois.
+
+| | Importar o cofre | Abrir o próprio cofre |
+| --- | --- | --- |
+| Comando | **Import from Obsidian…** | **Use Obsidian Settings of This Vault…** |
+| Notas | Uma cópia, em uma pasta do seu cofre | Os mesmos arquivos que o Obsidian usa |
+| Configurações | Vêm com a importação | Vêm quando você usa o comando |
+
+## Importe um cofre
+
+1. Escolha **Import from Another App…** no menu File e depois **Obsidian**, ou **Import from Obsidian…** na paleta de comandos.
+2. Escolha a pasta do cofre.
+3. Confira o nome da pasta nova e selecione **Import**.
+
+**Put attachments and daily notes where Obsidian did** traz também as pastas de anexos novos e de notas diárias.
+
+A importação roda em segundo plano. A barra de status mostra quanto falta, e **See Result** diz no fim o que veio e o que não veio. Se você cancelar, o que já veio fica, mas os temas, os plugins e as configurações só vêm no fim.
+
+## O que vem junto
+
+- **Notas e arquivos**, com os links corrigidos para a pasta nova.
+- **[Canvas](/pt/workspace/canvas)**, com as notas e as imagens dos cartões.
+- **Temas**, convertidos para o Pitaya, e a aparência que você usava. Onde as configurações do cofre sincronizam, a aparência não muda.
+- **Plugins**, que ficam desligados até você ligá-los. Nem todos funcionam no Pitaya.
+- **Modelos, favoritos, tipos de propriedades** e as opções do [grafo](/pt/workspace/graph).
+- **Atalhos do teclado**, como explicado abaixo.
+
+O que você já escolheu no Pitaya sempre fica.
+
+## Atalhos do teclado
+
+O Pitaya traz os atalhos que você mudou no Obsidian, para os comandos que os dois apps têm, como negrito, a troca rápida de notas ou dividir uma aba. Eles ficam em **Settings > Hotkeys**. O resultado lista os que ficaram diferentes ou não vieram:
+
+- Atalhos de comandos que o Pitaya não tem, e os de plugins.
+- Atalhos de comandos que você já tinha mudado no Pitaya, e teclas que você já tinha dado a outro comando.
+- Atalhos com `⇧` e um número ou sinal, porque dependem do teclado.
+- Um segundo atalho do mesmo comando. Cada comando fica com o primeiro.
+- Todos eles, em um cofre que sincroniza os atalhos, porque mudariam para todo mundo.
+
+Um atalho que você tirou no Obsidian não muda nada no Pitaya. Se um atalho novo também aciona outro comando, o resultado e a página Hotkeys avisam.
+
+## O que fica de fora
+
+Snippets de CSS não vêm. As consultas do Dataview precisam do plugin dele, os comandos do Templater ficam como texto, e só notas podem ser favoritas.
+
+## Veja também
+
+- [Canvas](/pt/workspace/canvas)
+- [Como importar do Notion](/pt/workspace/importing-from-notion)
+- [Temas](/pt/themes/overview)
